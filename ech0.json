@@ -1,7 +1,8 @@
 {
   "format": 1,
   "name": "artifacts",
-  "version": "2.8.0",
+  "version": "2.8.1",
+  "repository": "https://github.com/NIX-AUTOMATION/ech0-plugin-artifacts",
   "author": "nix",
   "type": "plugin",
   "api": 4,

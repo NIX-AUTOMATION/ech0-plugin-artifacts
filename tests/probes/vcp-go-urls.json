@@ -1,7 +1,7 @@
 [
  {"url": "http://visor-ds.localhost:8767/", "origin": "http://visor-ds.localhost:8767"},
  {"url": "http://visor-ds.localhost:8767/a/b?x=1#y", "origin": "http://visor-ds.localhost:8767"},
- {"url": "https://visor-ds.hector-ramos.nix-ai.com/", "origin": "https://visor-ds.hector-ramos.nix-ai.com"},
+ {"url": "https://visor-ds.ana-lopez.nix-ai.com/", "origin": "https://visor-ds.ana-lopez.nix-ai.com"},
  {"url": "http://localhost:8766/", "origin": "http://localhost:8766"},
  {"url": "http://127.0.0.1:8766/#mcp", "origin": "http://127.0.0.1:8766"},
  {"url": "http://127.0.0.1:8767/app/visor-ds/", "origin": "http://127.0.0.1:8767"},
@@ -17,7 +17,7 @@
  {"url": "http://visor-ds.local\thost:8767/", "origin": null},
  {"url": "http://visor-ds.localhost:08767/", "origin": null},
  {"url": "http://visor-ds.localhost:80/", "origin": null},
- {"url": "https://x.hector-ramos.nix-ai.com:443/", "origin": null},
+ {"url": "https://x.ana-lopez.nix-ai.com:443/", "origin": null},
  {"url": "http://visor-ds.localhost.:8767/", "origin": null},
  {"url": "http://%76isor-ds.localhost:8767/", "origin": null},
  {"url": "http://0x7f.1:8766/", "origin": null},

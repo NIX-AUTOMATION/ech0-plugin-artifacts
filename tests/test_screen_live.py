@@ -123,11 +123,11 @@ def test_the_picture_comes_from_where_computer_screen_says(tmp_path):
 
 
 def test_the_band_keeps_share_and_the_page_controls_only_when_it_can(tmp_path):
-    out = draw(tmp_path, share={"public_url": "https://hector.nix.cm/s/abc"},
+    out = draw(tmp_path, share={"public_url": "https://ana.nix.cm/s/abc"},
                actions=[{"screen": "refresh", "look": True}])
     end = out["steps"][0]["end"]
     assert [n["a"].get("label") for n in find(end, "gr-popover")] == ["Compartir Computer Screen"]
-    assert "hector.nix.cm/s/abc" in words(end) and not find(end, "gr-menu-item")
+    assert "ana.nix.cm/s/abc" in words(end) and not find(end, "gr-menu-item")
     # Without the computer's hands here (no Computadora): the picture is only to look at.
     lone = draw(tmp_path, remote={"on": False, "disponible": False})
     assert "Solo ver." in words(lone["page"]) and "Controlar" not in words(lone["page"])
@@ -275,7 +275,7 @@ def test_on_the_computer_it_shows_there_is_nothing_to_control(tmp_path):
 
 def test_without_a_live_view_the_page_says_so(tmp_path):
     """A Computer Screen from before live_view.get (404), or none here: the shared link still shows the screen."""
-    link = "https://hector.nix.cm/s/abc"
+    link = "https://ana.nix.cm/s/abc"
     for where in ("missing", {"stream": None, "frame": None, "lasts": None}):
         page = draw(tmp_path, where=where, share={"public_url": link})["page"]
         assert not pictures(page)

@@ -3002,7 +3002,7 @@ def test_a_flat_name_needs_a_web_zone():
 
 @pytest.mark.parametrize("zone, parts", [
     ("ana.nix-ai.com", ("ana", "nix-ai.com")),
-    ("hector-ramos.nix-ai.com", ("hector-ramos", "nix-ai.com")),
+    ("ana-lopez.nix-ai.com", ("ana-lopez", "nix-ai.com")),
     ("nodot", None),
     (".nix-ai.com", None),
     ("ana.", None),

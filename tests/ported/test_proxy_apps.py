@@ -143,11 +143,11 @@ def test_desde_fuera_solo_las_publicadas(entorno):
     g, puerto, tmp, _ = entorno
     g.start("eco", f'"{PY}" eco.py', str(tmp))
     fuera = "Cf-Connecting-Ip: 1.2.3.4\r\n"
-    assert get(puerto, "/app/eco/", host="hector.nix-ai.com", extra=fuera).startswith(b"HTTP/1.1 404")
+    assert get(puerto, "/app/eco/", host="ana.nix-ai.com", extra=fuera).startswith(b"HTTP/1.1 404")
     # Un Host de loopback con la marca del túnel sigue siendo de fuera.
     assert get(puerto, "/app/eco/", extra=fuera).startswith(b"HTTP/1.1 404")
     entorno[3]["public"].add("eco")
-    r = get(puerto, "/app/eco/", host="hector.nix-ai.com", extra=fuera)
+    r = get(puerto, "/app/eco/", host="ana.nix-ai.com", extra=fuera)
     assert b" 200 " in r.split(b"\r\n")[0] + b" "
 
 
@@ -178,7 +178,7 @@ def test_por_el_tunel_la_app_sigue_sin_origen(entorno):
     g.start("eco", f'"{PY}" eco.py', str(tmp))
     entorno[3]["public"].add("eco")
 
-    politica = csp(get(puerto, "/app/eco/", host="hector.nix-ai.com", extra="Cf-Connecting-Ip: 1.2.3.4\r\n"))
+    politica = csp(get(puerto, "/app/eco/", host="ana.nix-ai.com", extra="Cf-Connecting-Ip: 1.2.3.4\r\n"))
 
     assert politica.startswith("sandbox ")
     assert "allow-same-origin" not in politica.split()
@@ -229,7 +229,7 @@ def test_websocket(entorno):
     ("localhost:{p}", [], "10.0.0.5", False),
     ("127.0.0.1:{p}", [], None, False),
     ("127.0.0.1:{p}", [("Cf-Connecting-Ip", "1.2.3.4")], "127.0.0.1", False),
-    ("hector.nix-ai.com", [], "127.0.0.1", False),
+    ("ana.nix-ai.com", [], "127.0.0.1", False),
     ("127.0.0.1:1", [], "127.0.0.1", False),
 ])
 def test_es_local_needs_a_loopback_peer(host, headers, peer, local):

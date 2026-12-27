@@ -53,7 +53,7 @@ class Memory:
         self.events = [
             {"id": "e1", "pos": 1, "at": "2026-12-19T10:00:00Z", "actor": "user", "kind": "message", "text": "Hola"},
             {"id": "e2", "pos": 2, "at": "2026-12-19T10:00:05Z", "actor": "tool", "kind": "tool", "text": "ran"},
-            {"id": "e3", "pos": 3, "at": "2026-12-19T10:00:09Z", "actor": "agent", "kind": "message", "text": "Hola, Hector"},
+            {"id": "e3", "pos": 3, "at": "2026-12-19T10:00:09Z", "actor": "agent", "kind": "message", "text": "Hola, Ana"},
         ]
 
     def table(self) -> dict:
@@ -147,7 +147,7 @@ def test_a_call_answers_only_within_what_applies_and_reads_as_the_artifact(tmp_p
         _person(h, "panel.grant", {"name": "ventas", "granted": {"wants": ["conversation.read"]}})
         answer = _person(h, "panel.call", call)
         assert answer == {"result": [{"who": "person", "text": "Hola", "at": "2026-12-19T10:00:00Z"},
-                                     {"who": "agent", "text": "Hola, Hector", "at": "2026-12-19T10:00:09Z"}]}
+                                     {"who": "agent", "text": "Hola, Ana", "at": "2026-12-19T10:00:09Z"}]}
         asked = h.calls_to("nix.memory", "events.list")[-1]
         assert asked.requester == {"who": "agent", "via": "artifact", "artifact": "ventas"}
         assert asked.arguments["subject"] == "ventas"

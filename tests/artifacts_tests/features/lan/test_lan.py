@@ -157,7 +157,7 @@ def test_asks_unicast():
 
 
 @pytest.mark.parametrize("hostname, label", [
-    ("Hectors-MacBook-Pro.local", "hectors-macbook-pro"),
+    ("Anas-MacBook-Pro.local", "anas-macbook-pro"),
     ("mini.local", "mini"),
     ("Mini.LOCAL", "mini"),
     ("mini", None),

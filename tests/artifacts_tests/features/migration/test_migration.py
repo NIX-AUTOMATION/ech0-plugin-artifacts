@@ -1,6 +1,6 @@
 """The migration of the old artifacts into the store (S-021-b).
 
-`_fake_install` copies the inventory read on Hector's Mac on 2026-09-26:
+`_fake_install` copies the inventory read on a real Mac on 2026-09-26:
 the old apps folder, CodeWorld, the reminders app, the Remote Computer's
 folder, loose files, the custom tools that address apps by name, apps.json,
 a git repo outside the app data folder (Artifact Studio) and a folder inside
@@ -85,7 +85,7 @@ def _repo_commit(folder: Path, paths, message=b"First"):
     repo = Repo(str(folder))
     repo.hooks.clear()
     repo.get_worktree().stage(paths)
-    return repo.get_worktree().commit(message=message, author=b"Hector <h@x>", committer=b"Hector <h@x>",
+    return repo.get_worktree().commit(message=message, author=b"Ana <a@x>", committer=b"Ana <a@x>",
                                       no_verify=True, sign=False, config=repo.get_config())
 
 
