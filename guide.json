@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "steps": [
+    {"title": {"es": "Qué hace", "en": "What it does"},
+     "text": {"es": "Aquí vive lo que tu IA crea para ti: páginas, apps y archivos. Tu IA los crea y los cambia, y cada cambio queda guardado.", "en": "What your AI makes for you lives here: pages, apps and files. Your AI makes and changes them, and every change is kept."},
+     "place": "/v1/artifacts"},
+    {"title": {"es": "Cómo usarlo", "en": "How to use it"},
+     "text": {"es": "Pídele a tu IA una página o una app. Tócala para abrirla en grande, fíjala arriba o guárdala en un grupo. Tú decides si alguien más la ve.", "en": "Ask your AI for a page or an app. Tap it to open it full size, pin it on top or keep it in a group. You decide whether anyone else sees it."},
+     "place": "/v1/artifacts"}
+  ]
+}

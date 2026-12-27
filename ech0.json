@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "name": "artifacts",
+  "version": "2.8.0",
+  "author": "nix",
+  "type": "plugin",
+  "api": 4,
+  "ech0": "0.35.0",
+  "title": {
+    "es": "Artefactos",
+    "en": "Artifacts"
+  },
+  "summary": {
+    "es": "Lo que tu IA crea para ti: páginas, apps y archivos.",
+    "en": "What your AI makes for you: pages, apps and files."
+  },
+  "description": {
+    "es": "Tu IA crea y cambia tus artefactos y te los muestra; cada cambio queda guardado. Tú los ordenas en grupos y fijas los que más usas.",
+    "en": "Your AI makes and changes your artifacts and shows them to you; every change is kept. You sort them into groups and pin the ones you use most."
+  },
+  "licence": "MIT",
+  "price": {
+    "model": "free"
+  },
+  "permissions": {},
+  "start": {
+    "runtime": "python",
+    "args": [
+      "-m",
+      "ech0_plugin"
+    ]
+  },
+  "provides": [
+    [
+      "nix.artifacts",
+      1
+    ],
+    [
+      "nix.tools",
+      1
+    ],
+    [
+      "nix.sync",
+      1
+    ]
+  ],
+  "consumes": [
+    [
+      "nix.publish",
+      1,
+      "optional"
+    ],
+    [
+      "nix.entry",
+      1,
+      "optional"
+    ],
+    [
+      "nix.account",
+      1,
+      "optional"
+    ],
+    [
+      "nix.marketplace",
+      1,
+      "optional"
+    ],
+    [
+      "nix.journal",
+      1,
+      "optional"
+    ],
+    [
+      "nix.live",
+      1,
+      "optional"
+    ]
+  ],
+  "events": [
+    "ArtifactDeleted",
+    "PublicationChanged",
+    "OwnerSignedIn",
+    "OwnerSignedOut",
+    "PlanChanged",
+    "PackageChanged",
+    "PluginsChanged",
+    "OwnDomainChanged"
+  ],
+  "publishes": [
+    "ArtifactDeleted"
+  ],
+  "platforms": [
+    "macos",
+    "linux",
+    "windows"
+  ],
+  "http": [
+    {
+      "prefix": "/artifacts",
+      "gate": "owner"
+    },
+    {
+      "prefix": "/apps",
+      "gate": "owner"
+    },
+    {
+      "prefix": "/canvas",
+      "gate": "owner"
+    },
+    {
+      "prefix": "/lan",
+      "gate": "owner"
+    },
+    {
+      "prefix": "/.ech0/vcp.js",
+      "gate": "public"
+    },
+    {
+      "prefix": "/.ech0/panel.js",
+      "gate": "public"
+    },
+    {
+      "path": "/.ech0/vcp/next",
+      "gate": "owner",
+      "stream": true
+    },
+    {
+      "prefix": "/.ech0/vcp",
+      "gate": "owner"
+    }
+  ],
+  "full_access": {
+    "panel": "ui/screen.js"
+  },
+  "privileges": {
+    "tools": [
+      "artifacts",
+      "artifacts_show",
+      "artifacts_delete",
+      "artifacts_create",
+      "artifacts_write",
+      "serve",
+      "serve_status",
+      "serve_remove"
+    ],
+    "ech0_instructions": true,
+    "screens": [
+      "artifacts"
+    ]
+  },
+  "placement": {
+    "order": 30,
+    "icon": "mark-artifacts",
+    "stays": {
+      "es": "Tus artefactos se quedan en tu computadora; para crearlos y editarlos, vuelve a instalar Artefactos.",
+      "en": "Your artifacts stay on your computer; to make and change them, install Artifacts again."
+    },
+    "screens": {
+      "artifacts": {
+        "commands": [
+          {
+            "label": {
+              "es": "Artefactos",
+              "en": "Artifacts"
+            },
+            "keywords": {
+              "es": "Todo lo que hizo tu agente",
+              "en": "Everything your agent made"
+            },
+            "order": 70,
+            "always": true
+          }
+        ]
+      }
+    }
+  }
+}

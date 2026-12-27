@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "contracts": [{
+    "name": "nix.artifacts", "version": 1,
+    "summary": {"es": "Artefactos: tus artefactos y las apps que corren", "en": "Artifacts: your artifacts and the apps that run"},
+    "operations": [
+      {"name": "artifacts.list", "kind": "read", "callers": ["screens", "*"]},
+      {"name": "artifacts.delete", "kind": "write", "echo": "kind", "fields": {"name": {"type": "text", "max": 1000, "lines": false, "nullable": true}}},
+      {"name": "apps.list", "kind": "read", "callers": ["screens", "*"]},
+      {"name": "apps.logs", "kind": "read", "callers": ["screens", "*"], "fields": {"name": {"type": "text", "max": 1000, "lines": false, "nullable": true}}},
+      {"name": "artifacts.present", "kind": "write", "echo": "kind", "fields": {"name": {"type": "text", "max": 1000, "lines": false, "nullable": true}, "on": {"type": "bool", "nullable": true}}},
+      {"name": "artifacts.reveal", "kind": "write", "echo": "kind", "fields": {"name": {"type": "text", "max": 1000, "lines": false, "nullable": true}}},
+      {"name": "artifacts.fold", "kind": "write", "echo": "kind", "summary": {"es": "Convertir un archivo suelto en artefacto", "en": "Turn a loose file into an artifact"}, "fields": {"name": {"type": "text", "max": 1000, "lines": false, "nullable": true}}},
+      {"name": "apps.start", "kind": "write", "echo": "kind", "fields": {"name": {"type": "text", "max": 1000, "lines": false, "nullable": true}}},
+      {"name": "apps.stop", "kind": "write", "echo": "kind", "fields": {"name": {"type": "text", "max": 1000, "lines": false, "nullable": true}}},
+      {"name": "apps.set_mode", "kind": "write", "echo": "kind", "fields": {"name": {"type": "text", "max": 1000, "lines": false, "nullable": true}, "mode": {"type": "text", "max": 64, "lines": false, "nullable": true}}},
+      {"name": "apps.reveal", "kind": "write", "echo": "kind", "fields": {"name": {"type": "text", "max": 1000, "lines": false, "nullable": true}}},
+      {"name": "artifacts.pin", "kind": "write", "echo": "kind", "fields": {"name": {"type": "text", "max": 1000, "lines": false, "nullable": true}, "pinned": {"type": "bool", "nullable": true}}},
+      {"name": "artifacts.set_group", "kind": "write", "echo": "kind", "fields": {"name": {"type": "text", "max": 1000, "lines": false, "nullable": true}, "group": {"type": "text", "max": 200, "lines": false, "nullable": true}}},
+      {"name": "artifacts.groups.list", "kind": "read", "callers": ["screens", "*"]},
+      {"name": "artifacts.groups.create", "kind": "write", "echo": "kind", "fields": {"name": {"type": "text", "max": 1000, "nullable": true}}},
+      {"name": "artifacts.groups.rename", "kind": "write", "echo": "kind", "fields": {"id": {"type": "text", "max": 200, "lines": false, "nullable": true}, "name": {"type": "text", "max": 1000, "nullable": true}}},
+      {"name": "artifacts.groups.delete", "kind": "write", "echo": "kind", "fields": {"id": {"type": "text", "max": 200, "lines": false, "nullable": true}}},
+      {"name": "canvas.get", "kind": "read", "callers": ["screens", "*"]},
+      {"name": "apps.remove", "kind": "write", "echo": "kind", "fields": {"name": {"type": "text", "max": 1000, "lines": false, "nullable": true}}},
+      {"name": "apps.wake", "kind": "write", "echo": "kind", "fields": {"name": {"type": "text", "max": 1000, "lines": false, "nullable": true}}},
+      {"name": "apps.agent", "kind": "write", "echo": "none", "max_body": 2097152, "fields": {"request": {"type": "object", "max_bytes": 1048576, "nullable": true}}},
+      {"name": "view.ask", "kind": "write", "echo": "none", "max_body": 2097152, "fields": {"request": {"type": "object", "max_bytes": 1048576, "nullable": true}}},
+      {"name": "view.present", "kind": "write", "echo": "none", "max_body": 2097152, "fields": {"request": {"type": "object", "max_bytes": 1048576, "nullable": true}}},
+      {"name": "artifacts.create", "kind": "write", "callers": ["screens", "+"], "echo": "kind", "max_body": 2097152, "summary": {"es": "Crear un artefacto", "en": "Create an artifact"}, "fields": {"name": {"type": "text", "max": 1000, "lines": false, "nullable": true}, "title": {"type": "text", "max": 1000, "nullable": true}, "page": {"type": "any", "max_bytes": 1048576, "nullable": true}, "language": {"type": "text", "max": 64, "lines": false, "nullable": true}}},
+      {"name": "artifacts.write", "kind": "write", "callers": ["screens", "+"], "echo": "kind", "max_body": 2097152, "summary": {"es": "Escribir un archivo de un artefacto", "en": "Write a file of an artifact"}, "fields": {"name": {"type": "text", "max": 1000, "lines": false, "nullable": true}, "path": {"type": "text", "max": 1000, "lines": false, "nullable": true}, "content": {"type": "any", "max_bytes": 1048576, "nullable": true}, "message": {"type": "text", "max": 1000, "nullable": true}}},
+      {"name": "artifacts.show", "kind": "write", "callers": ["screens", "+"], "echo": "kind", "summary": {"es": "Mostrar un artefacto en el Canvas", "en": "Show an artifact in the Canvas"}, "fields": {"name": {"type": "text", "max": 1000, "lines": false, "nullable": true}}},
+      {"name": "panel.grants.get", "kind": "read", "callers": ["screens"], "fields": {"name": {"type": "text", "max": 64, "lines": false, "nullable": true}}},
+      {"name": "panel.grant", "kind": "write", "echo": "none", "fields": {"name": {"type": "text", "max": 64, "lines": false}, "granted": {"type": "object", "max_bytes": 8192, "nullable": true}}},
+      {"name": "panel.revoke", "kind": "write", "echo": "none", "fields": {"name": {"type": "text", "max": 64, "lines": false}, "scope": {"type": "text", "max": 300, "lines": false, "nullable": true}}},
+      {"name": "panel.call", "kind": "write", "echo": "none", "fields": {"name": {"type": "text", "max": 64, "lines": false}, "subject": {"type": "text", "max": 1000, "lines": false, "nullable": true}, "method": {"type": "enum", "values": ["conversation.messages", "topic.get", "agent.status", "files.list", "files.get", "tools.run", "chat.suggest"]}, "arguments": {"type": "object", "max_bytes": 65536, "nullable": true}}},
+      {"name": "panel.confirm", "kind": "write", "echo": "none", "fields": {"ticket": {"type": "text", "max": 64, "lines": false}}}
+    ]
+  }]
+}

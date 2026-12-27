@@ -1,0 +1,610 @@
+{
+"page": {
+"a": {},
+"c": [
+{
+"a": {
+"style": "padding-top:24px"
+},
+"c": [
+{
+"a": {},
+"c": [
+{
+"a": {
+"gap": "40"
+},
+"c": [
+{
+"a": {
+"heading": "Computer Screen",
+"icon": "app",
+"interactive": ""
+},
+"c": [
+{
+"a": {
+"slot": "sub"
+},
+"c": [
+{
+"a": {
+"name": "lock",
+"style": "--gr-icon-size:14px;vertical-align:-2px;margin-right:6px"
+},
+"c": [],
+"t": "gr-icon"
+},
+"Privada"
+],
+"t": "span"
+},
+{
+"a": {
+"slot": "sub"
+},
+"c": [
+"Tu computadora, en vivo · viene con ECH0"
+],
+"t": "span"
+}
+],
+"t": "gr-preview-row"
+},
+{
+"a": {
+"gap": "12"
+},
+"c": [
+{
+"a": {
+"count": "1"
+},
+"c": [
+"Fijados"
+],
+"t": "gr-section-title"
+},
+{
+"a": {
+"gap": "12"
+},
+"c": [
+{
+"a": {
+"heading": "Notas",
+"icon": "folder",
+"interactive": "",
+"src": "/artifacts/notas"
+},
+"c": [
+{
+"a": {
+"slot": "sub"
+},
+"c": [
+{
+"a": {
+"name": "globe",
+"style": "--gr-icon-size:14px;vertical-align:-2px;margin-right:6px"
+},
+"c": [],
+"t": "gr-icon"
+},
+"Público"
+],
+"t": "span"
+},
+{
+"a": {
+"slot": "sub"
+},
+"c": [
+"Editado el 14 nov"
+],
+"t": "span"
+},
+{
+"a": {
+"slot": "end"
+},
+"c": [
+{
+"a": {
+"clear": "",
+"label": "Acciones de Notas",
+"placement": "bottom-end"
+},
+"c": [
+{
+"a": {
+"aria-label": "Acciones de Notas",
+"shape": "circle",
+"slot": "trigger",
+"variant": "text"
+},
+"c": [
+"⋯"
+],
+"t": "gr-button"
+},
+{
+"a": {
+"value": "fijar"
+},
+"c": [
+{
+"a": {
+"name": "pin",
+"slot": "start"
+},
+"c": [],
+"t": "gr-icon"
+},
+"Quitar de fijados"
+],
+"t": "gr-menu-item"
+},
+{
+"a": {
+"value": "mover"
+},
+"c": [
+{
+"a": {
+"name": "move",
+"slot": "start"
+},
+"c": [],
+"t": "gr-icon"
+},
+"Mover a un grupo…"
+],
+"t": "gr-menu-item"
+},
+{
+"a": {
+"value": "carpeta"
+},
+"c": [
+{
+"a": {
+"name": "folder",
+"slot": "start"
+},
+"c": [],
+"t": "gr-icon"
+},
+"Mostrar en la carpeta"
+],
+"t": "gr-menu-item"
+},
+{
+"a": {},
+"c": [],
+"t": "gr-menu-separator"
+},
+{
+"a": {
+"danger": "",
+"value": "borrar"
+},
+"c": [
+{
+"a": {
+"name": "trash",
+"slot": "start"
+},
+"c": [],
+"t": "gr-icon"
+},
+"Borrar"
+],
+"t": "gr-menu-item"
+}
+],
+"t": "gr-menu"
+}
+],
+"t": "span"
+}
+],
+"t": "gr-preview-row"
+}
+],
+"t": "gr-stack"
+}
+],
+"t": "gr-stack"
+},
+{
+"a": {
+"gap": "12"
+},
+"c": [
+{
+"a": {
+"count": "1"
+},
+"c": [
+"Grupos"
+],
+"t": "gr-section-title"
+},
+{
+"a": {
+"gap": "12"
+},
+"c": [
+{
+"a": {
+"heading": "Clientes",
+"icon": "folder",
+"interactive": "",
+"src": "/artifacts/plan"
+},
+"c": [
+{
+"a": {
+"slot": "sub"
+},
+"c": [
+{
+"a": {
+"name": "folder",
+"style": "--gr-icon-size:14px;vertical-align:-2px;margin-right:6px"
+},
+"c": [],
+"t": "gr-icon"
+},
+"Grupo · 1 artefacto"
+],
+"t": "span"
+},
+{
+"a": {
+"slot": "sub"
+},
+"c": [
+"Editado el 14 nov"
+],
+"t": "span"
+}
+],
+"t": "gr-preview-row"
+}
+],
+"t": "gr-stack"
+}
+],
+"t": "gr-stack"
+},
+{
+"a": {
+"gap": "12"
+},
+"c": [
+{
+"a": {
+"count": "2"
+},
+"c": [
+"Recientes"
+],
+"t": "gr-section-title"
+},
+{
+"a": {
+"gap": "12"
+},
+"c": [
+{
+"a": {
+"heading": "Informe",
+"icon": "folder",
+"interactive": "",
+"src": "/artifacts/informe"
+},
+"c": [
+{
+"a": {
+"slot": "sub"
+},
+"c": [
+{
+"a": {
+"name": "lock",
+"style": "--gr-icon-size:14px;vertical-align:-2px;margin-right:6px"
+},
+"c": [],
+"t": "gr-icon"
+},
+"Solo tú"
+],
+"t": "span"
+},
+{
+"a": {
+"slot": "sub"
+},
+"c": [
+"Editado el 14 nov"
+],
+"t": "span"
+},
+{
+"a": {
+"slot": "end"
+},
+"c": [
+{
+"a": {
+"clear": "",
+"label": "Acciones de Informe",
+"placement": "bottom-end"
+},
+"c": [
+{
+"a": {
+"aria-label": "Acciones de Informe",
+"shape": "circle",
+"slot": "trigger",
+"variant": "text"
+},
+"c": [
+"⋯"
+],
+"t": "gr-button"
+},
+{
+"a": {
+"value": "fijar"
+},
+"c": [
+{
+"a": {
+"name": "pin",
+"slot": "start"
+},
+"c": [],
+"t": "gr-icon"
+},
+"Fijar arriba"
+],
+"t": "gr-menu-item"
+},
+{
+"a": {
+"value": "mover"
+},
+"c": [
+{
+"a": {
+"name": "move",
+"slot": "start"
+},
+"c": [],
+"t": "gr-icon"
+},
+"Mover a un grupo…"
+],
+"t": "gr-menu-item"
+},
+{
+"a": {
+"value": "carpeta"
+},
+"c": [
+{
+"a": {
+"name": "folder",
+"slot": "start"
+},
+"c": [],
+"t": "gr-icon"
+},
+"Mostrar en la carpeta"
+],
+"t": "gr-menu-item"
+},
+{
+"a": {},
+"c": [],
+"t": "gr-menu-separator"
+},
+{
+"a": {
+"danger": "",
+"value": "borrar"
+},
+"c": [
+{
+"a": {
+"name": "trash",
+"slot": "start"
+},
+"c": [],
+"t": "gr-icon"
+},
+"Borrar"
+],
+"t": "gr-menu-item"
+}
+],
+"t": "gr-menu"
+}
+],
+"t": "span"
+}
+],
+"t": "gr-preview-row"
+},
+{
+"a": {
+"heading": "foto.png",
+"icon": "camera",
+"interactive": ""
+},
+"c": [
+{
+"a": {
+"alt": "",
+"loading": "lazy",
+"slot": "preview",
+"src": "/artifacts/foto.png"
+},
+"c": [],
+"t": "img"
+},
+{
+"a": {
+"slot": "sub"
+},
+"c": [
+{
+"a": {
+"name": "lock",
+"style": "--gr-icon-size:14px;vertical-align:-2px;margin-right:6px"
+},
+"c": [],
+"t": "gr-icon"
+},
+"Solo tú"
+],
+"t": "span"
+},
+{
+"a": {
+"slot": "sub"
+},
+"c": [
+"Editado el 14 nov"
+],
+"t": "span"
+},
+{
+"a": {
+"slot": "end"
+},
+"c": [
+{
+"a": {
+"clear": "",
+"label": "Acciones de foto.png",
+"placement": "bottom-end"
+},
+"c": [
+{
+"a": {
+"aria-label": "Acciones de foto.png",
+"shape": "circle",
+"slot": "trigger",
+"variant": "text"
+},
+"c": [
+"⋯"
+],
+"t": "gr-button"
+},
+{
+"a": {
+"value": "fijar"
+},
+"c": [
+{
+"a": {
+"name": "pin",
+"slot": "start"
+},
+"c": [],
+"t": "gr-icon"
+},
+"Fijar arriba"
+],
+"t": "gr-menu-item"
+},
+{
+"a": {
+"value": "mover"
+},
+"c": [
+{
+"a": {
+"name": "move",
+"slot": "start"
+},
+"c": [],
+"t": "gr-icon"
+},
+"Mover a un grupo…"
+],
+"t": "gr-menu-item"
+},
+{
+"a": {
+"value": "carpeta"
+},
+"c": [
+{
+"a": {
+"name": "folder",
+"slot": "start"
+},
+"c": [],
+"t": "gr-icon"
+},
+"Mostrar en la carpeta"
+],
+"t": "gr-menu-item"
+},
+{
+"a": {},
+"c": [],
+"t": "gr-menu-separator"
+},
+{
+"a": {
+"danger": "",
+"value": "borrar"
+},
+"c": [
+{
+"a": {
+"name": "trash",
+"slot": "start"
+},
+"c": [],
+"t": "gr-icon"
+},
+"Borrar"
+],
+"t": "gr-menu-item"
+}
+],
+"t": "gr-menu"
+}
+],
+"t": "span"
+}
+],
+"t": "gr-preview-row"
+}
+],
+"t": "gr-stack"
+}
+],
+"t": "gr-stack"
+}
+],
+"t": "gr-stack"
+}
+],
+"t": "div"
+}
+],
+"t": "div"
+}
+],
+"t": "main"
+}
+}

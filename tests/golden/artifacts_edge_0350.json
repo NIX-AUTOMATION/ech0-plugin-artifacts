@@ -1,0 +1,643 @@
+{
+ "this computer: a folder artifact's page": {
+  "status": "HTTP/1.1 200 OK",
+  "headers": [
+   [
+    "Content-Type",
+    "text/html; charset=utf-8"
+   ],
+   [
+    "Content-Length",
+    "101"
+   ],
+   [
+    "X-Content-Type-Options",
+    "nosniff"
+   ],
+   [
+    "Cache-Control",
+    "no-cache"
+   ],
+   [
+    "Vary",
+    "Sec-Fetch-Dest"
+   ],
+   [
+    "Connection",
+    "close"
+   ]
+  ],
+  "body": {
+   "text": "<p>site</p>\n<script src=\"http://site.localhost:<port>/.ech0/vcp.js\" data-ech0-panel=\"\" defer></script>"
+  }
+ },
+ "this computer: its stylesheet": {
+  "status": "HTTP/1.1 200 OK",
+  "headers": [
+   [
+    "Content-Type",
+    "text/css; charset=utf-8"
+   ],
+   [
+    "Content-Length",
+    "20"
+   ],
+   [
+    "X-Content-Type-Options",
+    "nosniff"
+   ],
+   [
+    "Cache-Control",
+    "no-cache"
+   ],
+   [
+    "Connection",
+    "close"
+   ]
+  ],
+  "body": {
+   "text": "body { color: red }\n"
+  }
+ },
+ "this computer: its picture": {
+  "status": "HTTP/1.1 200 OK",
+  "headers": [
+   [
+    "Content-Type",
+    "image/png"
+   ],
+   [
+    "Content-Length",
+    "20"
+   ],
+   [
+    "X-Content-Type-Options",
+    "nosniff"
+   ],
+   [
+    "Cache-Control",
+    "no-cache"
+   ],
+   [
+    "Connection",
+    "close"
+   ]
+  ],
+  "body": {
+   "bytes": 20,
+   "sha256": "8b29ed459764d4f35ad8903d0bcb9107f5bd8db4647c830622b3bdd9003d91b7"
+  }
+ },
+ "this computer: a file that is not there": {
+  "status": "HTTP/1.1 404 Not Found",
+  "headers": [
+   [
+    "Content-Type",
+    "text/plain; charset=utf-8"
+   ],
+   [
+    "Content-Length",
+    "10"
+   ],
+   [
+    "Connection",
+    "close"
+   ]
+  ],
+  "body": {
+   "text": "Not found."
+  }
+ },
+ "this computer: the built-in viewer": {
+  "status": "HTTP/1.1 200 OK",
+  "headers": [
+   [
+    "Content-Type",
+    "text/html; charset=utf-8"
+   ],
+   [
+    "Content-Length",
+    "13027"
+   ],
+   [
+    "Cache-Control",
+    "no-cache"
+   ],
+   [
+    "X-Content-Type-Options",
+    "nosniff"
+   ],
+   [
+    "Content-Security-Policy",
+    "default-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'sha256-KCrWD+6KVWcm2nK1ovYzca+VSQURoIRfM1YOkSCckUw='; connect-src 'self'; img-src 'self'; media-src 'self'"
+   ],
+   [
+    "Vary",
+    "Sec-Fetch-Dest"
+   ],
+   [
+    "Connection",
+    "close"
+   ]
+  ],
+  "body": {
+   "text": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Notes · ECH0</title>\n<style>/* Graphite tokens — generated from tokens/tokens.json. Do not edit by hand. */\n:root, [data-theme=\"noche\"] {\n  color-scheme: dark;\n  --ground-top: #1b1c1e;\n  --ground-mid: #141516;\n  --ground-low: #0e0f10;\n  --paper: #101010;\n  --panel: #161616;\n  --surface: #1a1a1a;\n  --text: #f4f3f1;\n  --text-soft: #c0beba;\n  --text-quiet: #9a9894;\n  --on-ink: #131312;\n  --line: rgba(244, 243, 241, 0.14);\n  --fill: rgba(244, 243, 241, 0.07);\n  --hover: rgba(244, 243, 241, 0.05);\n  --track: rgba(244, 243, 241, 0.08);\n  --live: #86cfae;\n  --on-live: #10231a;\n  --good: #7cc79a;\n  --bad: #e48b78;\n  --seam: #758af0;\n  --chart-1: #807c78;\n  --chart-2: #86a7cc;\n  --chart-3: #7cc79a;\n  --chart-4: #e0b768;\n  --accent-azul: #8fb8e8;\n  --accent-menta: #86cfae;\n  --accent-lavanda: #b4a5ec;\n  --accent-durazno: #eeb28f;\n  --accent-rosa: #eba6c4;\n  --shadow-lift: none;\n  --backdrop-base: #000000;\n  --backdrop-top: #2e2922;\n  --backdrop-arch: #7f735d;\n  --backdrop-arch-fade: #564e4199;\n  --backdrop-rim: #d2c6b459;\n  --backdrop-fade-end: 65%;\n  --backdrop-arch-width: 210%;\n  --backdrop-arch-height: 65cqh;\n  --backdrop-arch-position: top;\n  --backdrop-color-direction: top;\n  --backdrop-motion: breathe;\n  --backdrop-motion-duration: 24s;\n  --field-label-mode: label;\n  --backdrop-ink: #2a251fcc;\n  --frame-line: var(--line);\n  --frame-edge: 1px;\n  --frame-blur: none;\n}\n[data-theme=\"dia\"] {\n  color-scheme: light;\n  --ground-top: #f4f4f2;\n  --ground-mid: #ebebe8;\n  --ground-low: #dfe0de;\n  --paper: #f5f5f5;\n  --panel: #fafafa;\n  --surface: #ffffff;\n  --text: #1a1a1a;\n  --text-soft: #5a5854;\n  --text-quiet: #656360;\n  --on-ink: #ffffff;\n  --line: rgba(26, 26, 26, 0.14);\n  --fill: rgba(26, 26, 26, 0.07);\n  --hover: rgba(26, 26, 26, 0.05);\n  --track: rgba(26, 26, 26, 0.08);\n  --live: #388e67;\n  --on-live: #10231a;\n  --good: #2a7047;\n  --bad: #ad3e2d;\n  --seam: #5568ea;\n  --chart-1: #8f8b86;\n  --chart-2: #5a7596;\n  --chart-3: #3d8a5c;\n  --chart-4: #b98a3a;\n  --accent-azul: #3881d6;\n  --accent-menta: #388e67;\n  --accent-lavanda: #866de0;\n  --accent-durazno: #cd5f1f;\n  --accent-rosa: #d74c88;\n  --shadow-lift: 0 1px 3px rgba(26, 26, 26, 0.14);\n  --backdrop-base: #f1ede8;\n  --backdrop-top: #ddd4c7;\n  --backdrop-arch: #a99980;\n  --backdrop-arch-fade: #c8baa6a6;\n  --backdrop-rim: #ffffff8c;\n  --backdrop-fade-end: 65%;\n  --backdrop-arch-width: 210%;\n  --backdrop-arch-height: 65cqh;\n  --backdrop-arch-position: top;\n  --backdrop-color-direction: top;\n  --backdrop-motion: breathe;\n  --backdrop-motion-duration: 24s;\n  --field-label-mode: label;\n  --backdrop-ink: #6b6255;\n  --frame-line: var(--line);\n  --frame-edge: 1px;\n  --frame-blur: none;\n}\n@media (prefers-color-scheme: light) {\n  :root:not([data-theme=\"noche\"]) {\n    color-scheme: light;\n    --ground-top: #f4f4f2;\n    --ground-mid: #ebebe8;\n    --ground-low: #dfe0de;\n    --paper: #f5f5f5;\n    --panel: #fafafa;\n    --surface: #ffffff;\n    --text: #1a1a1a;\n    --text-soft: #5a5854;\n    --text-quiet: #656360;\n    --on-ink: #ffffff;\n    --line: rgba(26, 26, 26, 0.14);\n    --fill: rgba(26, 26, 26, 0.07);\n    --hover: rgba(26, 26, 26, 0.05);\n    --track: rgba(26, 26, 26, 0.08);\n    --live: #388e67;\n    --on-live: #10231a;\n    --good: #2a7047;\n    --bad: #ad3e2d;\n    --seam: #5568ea;\n    --chart-1: #8f8b86;\n    --chart-2: #5a7596;\n    --chart-3: #3d8a5c;\n    --chart-4: #b98a3a;\n    --accent-azul: #3881d6;\n    --accent-menta: #388e67;\n    --accent-lavanda: #866de0;\n    --accent-durazno: #cd5f1f;\n    --accent-rosa: #d74c88;\n    --shadow-lift: 0 1px 3px rgba(26, 26, 26, 0.14);\n    --backdrop-base: #f1ede8;\n    --backdrop-top: #ddd4c7;\n    --backdrop-arch: #a99980;\n    --backdrop-arch-fade: #c8baa6a6;\n    --backdrop-rim: #ffffff8c;\n    --backdrop-fade-end: 65%;\n    --backdrop-arch-width: 210%;\n    --backdrop-arch-height: 65cqh;\n    --backdrop-arch-position: top;\n    --backdrop-color-direction: top;\n    --backdrop-motion: breathe;\n    --backdrop-motion-duration: 24s;\n    --field-label-mode: label;\n    --backdrop-ink: #6b6255;\n    --frame-line: var(--line);\n    --frame-edge: 1px;\n    --frame-blur: none;\n  }\n}\n[data-surface=\"glass\"], [data-surface=\"glass\"] [data-theme=\"noche\"] {\n  --frame-line: transparent;\n  --frame-edge: 0px;\n  --frame-line-hover: transparent;\n  --frame-blur: blur(20px) saturate(1.25);\n  --frame-fill: color-mix(in oklab, #ffffff 3.5%, transparent);\n  --frame-fill-hover: color-mix(in oklab, #ffffff 6%, transparent);\n  --frame-fill-float: color-mix(in oklab, #141416 42%, transparent);\n}\n[data-surface=\"glass\"][data-theme=\"dia\"], [data-surface=\"glass\"] [data-theme=\"dia\"] {\n  --frame-line: transparent;\n  --frame-edge: 0px;\n  --frame-line-hover: transparent;\n  --frame-blur: blur(20px) saturate(1.25);\n  --frame-fill: color-mix(in oklab, #ffffff 52%, transparent);\n  --frame-fill-hover: color-mix(in oklab, #ffffff 70%, transparent);\n  --frame-fill-float: color-mix(in oklab, #ffffff 80%, transparent);\n}\n@media (prefers-color-scheme: light) {\n  [data-surface=\"glass\"]:not([data-theme=\"noche\"]) {\n    --frame-line: transparent;\n    --frame-edge: 0px;\n    --frame-line-hover: transparent;\n    --frame-blur: blur(20px) saturate(1.25);\n    --frame-fill: color-mix(in oklab, #ffffff 52%, transparent);\n    --frame-fill-hover: color-mix(in oklab, #ffffff 70%, transparent);\n    --frame-fill-float: color-mix(in oklab, #ffffff 80%, transparent);\n  }\n}\n:root {\n  --space-2: 0.125rem;\n  --space-6: 0.375rem;\n  --space-8: 0.5rem;\n  --space-12: 0.75rem;\n  --space-14: 0.875rem;\n  --space-20: 1.25rem;\n  --space-28: 1.75rem;\n  --space-40: 2.5rem;\n  --space-56: 3.5rem;\n  --space-72: 4.5rem;\n  --radius-row: 8px;\n  --radius-row-lg: 10px;\n  --radius-chip: 12px;\n  --radius-pill: 999px;\n  --side-width: 248px;\n  --main-width: 760px;\n  --lead-width: 520px;\n  --avatar: 34px;\n  --dot: 7px;\n  --call-button: 64px;\n  --menu-glyph: 26px;\n  --font-sans: \"PP Neue Montreal\", \"Inter\", \"Helvetica Neue\", Helvetica, Arial, sans-serif;\n  --font-mono: ui-monospace, Menlo, monospace;\n  --gr-text-caption2: max(11px, 0.6875rem);\n  --gr-text-caption: max(11px, 0.6875rem);\n  --gr-text-footnote: max(11px, 0.75rem);\n  --gr-text-subhead: max(11px, 0.8125rem);\n  --gr-text-callout: 0.875rem;\n  --gr-text-body: 0.9375rem;\n  --gr-text-headline: 1rem;\n  --gr-text-title3: 1.0625rem;\n  --gr-text-title2: 1.375rem;\n  --gr-text-title1: 1.625rem;\n  --gr-text-large-title: 2.125rem;\n  --gr-leading-caption2: 1.182;\n  --gr-leading-caption: 1.333;\n  --gr-leading-footnote: 1.385;\n  --gr-leading-subhead: 1.333;\n  --gr-leading-callout: 1.312;\n  --gr-leading-body: 1.294;\n  --gr-leading-headline: 1.294;\n  --gr-leading-title3: 1.25;\n  --gr-leading-title2: 1.273;\n  --gr-leading-title1: 1.214;\n  --gr-leading-large-title: 1.206;\n  --gr-text-input-min: 0px;\n  --gr-touch-target: 44px;\n  --focus-ring: 2px solid var(--text);\n  --focus-offset: 2px;\n  --ease: cubic-bezier(.2, .7, .2, 1);\n  --dur-fast: 180ms;\n  --dur-base: 250ms;\n}\n/* Touch: the phone's own text size is the base (Dynamic Type through -apple-system-body on iOS and iPadOS; 106.25% = 17px\n   elsewhere, which follows Android's font scale). Zero specificity, so a page that sets its own root font wins. */\n@media (pointer: coarse) {\n  :where(:root) {\n    font-size: 106.25%;\n    font: -apple-system-body;\n    font-family: var(--font-sans);\n    -webkit-text-size-adjust: 100%;\n    text-size-adjust: 100%;\n  }\n  :root {\n    --gr-text-caption2: max(11px, calc(11rem / 17));\n    --gr-text-caption: max(11px, calc(12rem / 17));\n    --gr-text-footnote: max(11px, calc(13rem / 17));\n    --gr-text-subhead: calc(15rem / 17);\n    --gr-text-callout: calc(16rem / 17);\n    --gr-text-body: calc(17rem / 17);\n    --gr-text-headline: calc(17rem / 17);\n    --gr-text-title3: calc(20rem / 17);\n    --gr-text-title2: calc(22rem / 17);\n    --gr-text-title1: calc(28rem / 17);\n    --gr-text-large-title: calc(34rem / 17);\n    --gr-text-input-min: 16px;\n  }\n}\n\nhtml { background: var(--paper); }\nbody { margin: 0; min-height: 100vh; color: var(--text); font: 300 16px/1.6 var(--font-sans); -webkit-font-smoothing: antialiased; }\nmain { box-sizing: border-box; max-width: 48rem; margin: 0 auto; padding: 24px 16px; overflow-wrap: anywhere; }\nmain.image, main.video { max-width: none; min-height: 100vh; display: grid; place-items: center; }\nimg, video { display: block; max-width: 100%; max-height: calc(100vh - 48px); height: auto; }\npre { white-space: pre-wrap; margin: 0; font: 13px/1.6 var(--font-mono); }\ncode { font: 13px var(--font-mono); }\nh1, h2, h3, h4 { font-weight: 400; line-height: 1.25; }\na { color: var(--text); }\n</style>\n</head>\n<body>\n<main class=\"markdown\">\n<pre id=\"ech0-source\"># Notes\n\nA line.\n</pre>\n<article id=\"ech0-doc\"></article>\n</main>\n<script>// Markdown a nodos del DOM.\n//\n// Nunca usa innerHTML: el texto viene de la salida de un agente, y construir\n// los nodos a mano hace imposible que una respuesta inyecte HTML. Cubre lo que\n// un agente escribe de verdad —encabezados, listas, codigo, negrita, tablas—\n// y deja pasar el resto como texto.\n\nfunction inline(texto, destino) {\n  // `codigo`, **fuerte**, *enfasis*. Se recorre una vez, en ese orden de\n  // prioridad: lo que va dentro de comillas invertidas no se re-interpreta.\n  const patron = /`([^`]+)`|\\*\\*([^*]+)\\*\\*|\\*([^*\\n]+)\\*|__([^_]+)__/g;\n  let ultimo = 0;\n  let m;\n  while ((m = patron.exec(texto)) !== null) {\n    if (m.index > ultimo) {\n      destino.append(document.createTextNode(texto.slice(ultimo, m.index)));\n    }\n    let nodo;\n    if (m[1] !== undefined) {\n      nodo = document.createElement(\"code\");\n      nodo.textContent = m[1];\n    } else if (m[2] !== undefined || m[4] !== undefined) {\n      nodo = document.createElement(\"strong\");\n      nodo.textContent = m[2] !== undefined ? m[2] : m[4];\n    } else {\n      nodo = document.createElement(\"em\");\n      nodo.textContent = m[3];\n    }\n    destino.append(nodo);\n    ultimo = patron.lastIndex;\n  }\n  if (ultimo < texto.length) {\n    destino.append(document.createTextNode(texto.slice(ultimo)));\n  }\n  return destino;\n}\n\nfunction markdown(texto) {\n  const raiz = document.createDocumentFragment();\n  const lineas = String(texto).split(\"\\n\");\n  let i = 0;\n\n  const parrafo = [];\n  const cerrarParrafo = () => {\n    if (!parrafo.length) return;\n    const p = document.createElement(\"p\");\n    inline(parrafo.join(\"\\n\"), p);\n    raiz.append(p);\n    parrafo.length = 0;\n  };\n\n  while (i < lineas.length) {\n    const linea = lineas[i];\n\n    // Bloque de codigo: se copia literal, sin interpretar nada dentro.\n    const valla = linea.match(/^\\s*(`{3,})(.*)$/);\n    if (valla) {\n      cerrarParrafo();\n      const cierre = valla[1];\n      const cuerpo = [];\n      i++;\n      while (i < lineas.length && !lineas[i].trimStart().startsWith(cierre)) {\n        cuerpo.push(lineas[i]);\n        i++;\n      }\n      i++;\n      const pre = document.createElement(\"pre\");\n      const code = document.createElement(\"code\");\n      code.textContent = cuerpo.join(\"\\n\");\n      pre.append(code);\n      raiz.append(pre);\n      continue;\n    }\n\n    const titulo = linea.match(/^(#{1,6})\\s+(.*)$/);\n    if (titulo) {\n      cerrarParrafo();\n      // Se degrada a h4-h6: dentro de un mensaje no compiten con el h1 de la\n      // pagina, y un h1 de agente no es un titulo de documento.\n      const nivel = Math.min(6, 3 + titulo[1].length);\n      const h = document.createElement(\"h\" + nivel);\n      inline(titulo[2], h);\n      raiz.append(h);\n      i++;\n      continue;\n    }\n\n    const punto = linea.match(/^\\s*([-*+]|\\d+[.)])\\s+(.*)$/);\n    if (punto) {\n      cerrarParrafo();\n      const ordenada = /\\d/.test(punto[1]);\n      const lista = document.createElement(ordenada ? \"ol\" : \"ul\");\n      while (i < lineas.length) {\n        const otro = lineas[i].match(/^\\s*([-*+]|\\d+[.)])\\s+(.*)$/);\n        if (!otro) break;\n        const li = document.createElement(\"li\");\n        inline(otro[2], li);\n        lista.append(li);\n        i++;\n      }\n      raiz.append(lista);\n      continue;\n    }\n\n    if (!linea.trim()) {\n      cerrarParrafo();\n      i++;\n      continue;\n    }\n\n    parrafo.push(linea);\n    i++;\n  }\n  cerrarParrafo();\n  return raiz;\n}\n\nif (typeof module !== \"undefined\") module.exports = { markdown, inline };\n\n// ECH0's built-in viewer (bridge.serve_viewer): a Markdown file's page. The\n// server escapes the file's text into #ech0-source; this renders it into\n// #ech0-doc with markdown.js, element and text nodes only, then hides the\n// source. It fetches nothing (the canvas frame has an opaque origin) and\n// runs inline after markdown.js, by its hash in the page's CSP.\n(function () {\n  const source = document.getElementById(\"ech0-source\");\n  const doc = document.getElementById(\"ech0-doc\");\n  if (!source || !doc) return;\n  doc.append(markdown(source.textContent));\n  source.hidden = true;\n})();\n</script>\n</body>\n</html>\n<script src=\"http://notes.localhost:<port>/.ech0/vcp.js\" data-ech0-panel=\"\" defer></script>"
+  }
+ },
+ "this computer: a private one is the owner's": {
+  "status": "HTTP/1.1 200 OK",
+  "headers": [
+   [
+    "Content-Type",
+    "text/html; charset=utf-8"
+   ],
+   [
+    "Content-Length",
+    "13"
+   ],
+   [
+    "X-Content-Type-Options",
+    "nosniff"
+   ],
+   [
+    "Cache-Control",
+    "no-cache"
+   ],
+   [
+    "Vary",
+    "Sec-Fetch-Dest"
+   ],
+   [
+    "Connection",
+    "close"
+   ]
+  ],
+  "body": {
+   "text": "<p>draft</p>\n"
+  }
+ },
+ "this computer: a missing name": {
+  "status": "HTTP/1.1 404 Not Found",
+  "headers": [
+   [
+    "Content-Type",
+    "text/html; charset=utf-8"
+   ],
+   [
+    "Content-Length",
+    "10525"
+   ],
+   [
+    "Cache-Control",
+    "no-store"
+   ],
+   [
+    "X-Content-Type-Options",
+    "nosniff"
+   ],
+   [
+    "Content-Security-Policy",
+    "default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; connect-src 'self'"
+   ],
+   [
+    "Vary",
+    "Sec-Fetch-Dest"
+   ],
+   [
+    "Connection",
+    "close"
+   ]
+  ],
+  "body": {
+   "text": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Nothing here · ECH0</title><style>/* Graphite tokens — generated from tokens/tokens.json. Do not edit by hand. */\n:root, [data-theme=\"noche\"] {\n  color-scheme: dark;\n  --ground-top: #1b1c1e;\n  --ground-mid: #141516;\n  --ground-low: #0e0f10;\n  --paper: #101010;\n  --panel: #161616;\n  --surface: #1a1a1a;\n  --text: #f4f3f1;\n  --text-soft: #c0beba;\n  --text-quiet: #9a9894;\n  --on-ink: #131312;\n  --line: rgba(244, 243, 241, 0.14);\n  --fill: rgba(244, 243, 241, 0.07);\n  --hover: rgba(244, 243, 241, 0.05);\n  --track: rgba(244, 243, 241, 0.08);\n  --live: #86cfae;\n  --on-live: #10231a;\n  --good: #7cc79a;\n  --bad: #e48b78;\n  --seam: #758af0;\n  --chart-1: #807c78;\n  --chart-2: #86a7cc;\n  --chart-3: #7cc79a;\n  --chart-4: #e0b768;\n  --accent-azul: #8fb8e8;\n  --accent-menta: #86cfae;\n  --accent-lavanda: #b4a5ec;\n  --accent-durazno: #eeb28f;\n  --accent-rosa: #eba6c4;\n  --shadow-lift: none;\n  --backdrop-base: #000000;\n  --backdrop-top: #2e2922;\n  --backdrop-arch: #7f735d;\n  --backdrop-arch-fade: #564e4199;\n  --backdrop-rim: #d2c6b459;\n  --backdrop-fade-end: 65%;\n  --backdrop-arch-width: 210%;\n  --backdrop-arch-height: 65cqh;\n  --backdrop-arch-position: top;\n  --backdrop-color-direction: top;\n  --backdrop-motion: breathe;\n  --backdrop-motion-duration: 24s;\n  --field-label-mode: label;\n  --backdrop-ink: #2a251fcc;\n  --frame-line: var(--line);\n  --frame-edge: 1px;\n  --frame-blur: none;\n}\n[data-theme=\"dia\"] {\n  color-scheme: light;\n  --ground-top: #f4f4f2;\n  --ground-mid: #ebebe8;\n  --ground-low: #dfe0de;\n  --paper: #f5f5f5;\n  --panel: #fafafa;\n  --surface: #ffffff;\n  --text: #1a1a1a;\n  --text-soft: #5a5854;\n  --text-quiet: #656360;\n  --on-ink: #ffffff;\n  --line: rgba(26, 26, 26, 0.14);\n  --fill: rgba(26, 26, 26, 0.07);\n  --hover: rgba(26, 26, 26, 0.05);\n  --track: rgba(26, 26, 26, 0.08);\n  --live: #388e67;\n  --on-live: #10231a;\n  --good: #2a7047;\n  --bad: #ad3e2d;\n  --seam: #5568ea;\n  --chart-1: #8f8b86;\n  --chart-2: #5a7596;\n  --chart-3: #3d8a5c;\n  --chart-4: #b98a3a;\n  --accent-azul: #3881d6;\n  --accent-menta: #388e67;\n  --accent-lavanda: #866de0;\n  --accent-durazno: #cd5f1f;\n  --accent-rosa: #d74c88;\n  --shadow-lift: 0 1px 3px rgba(26, 26, 26, 0.14);\n  --backdrop-base: #f1ede8;\n  --backdrop-top: #ddd4c7;\n  --backdrop-arch: #a99980;\n  --backdrop-arch-fade: #c8baa6a6;\n  --backdrop-rim: #ffffff8c;\n  --backdrop-fade-end: 65%;\n  --backdrop-arch-width: 210%;\n  --backdrop-arch-height: 65cqh;\n  --backdrop-arch-position: top;\n  --backdrop-color-direction: top;\n  --backdrop-motion: breathe;\n  --backdrop-motion-duration: 24s;\n  --field-label-mode: label;\n  --backdrop-ink: #6b6255;\n  --frame-line: var(--line);\n  --frame-edge: 1px;\n  --frame-blur: none;\n}\n@media (prefers-color-scheme: light) {\n  :root:not([data-theme=\"noche\"]) {\n    color-scheme: light;\n    --ground-top: #f4f4f2;\n    --ground-mid: #ebebe8;\n    --ground-low: #dfe0de;\n    --paper: #f5f5f5;\n    --panel: #fafafa;\n    --surface: #ffffff;\n    --text: #1a1a1a;\n    --text-soft: #5a5854;\n    --text-quiet: #656360;\n    --on-ink: #ffffff;\n    --line: rgba(26, 26, 26, 0.14);\n    --fill: rgba(26, 26, 26, 0.07);\n    --hover: rgba(26, 26, 26, 0.05);\n    --track: rgba(26, 26, 26, 0.08);\n    --live: #388e67;\n    --on-live: #10231a;\n    --good: #2a7047;\n    --bad: #ad3e2d;\n    --seam: #5568ea;\n    --chart-1: #8f8b86;\n    --chart-2: #5a7596;\n    --chart-3: #3d8a5c;\n    --chart-4: #b98a3a;\n    --accent-azul: #3881d6;\n    --accent-menta: #388e67;\n    --accent-lavanda: #866de0;\n    --accent-durazno: #cd5f1f;\n    --accent-rosa: #d74c88;\n    --shadow-lift: 0 1px 3px rgba(26, 26, 26, 0.14);\n    --backdrop-base: #f1ede8;\n    --backdrop-top: #ddd4c7;\n    --backdrop-arch: #a99980;\n    --backdrop-arch-fade: #c8baa6a6;\n    --backdrop-rim: #ffffff8c;\n    --backdrop-fade-end: 65%;\n    --backdrop-arch-width: 210%;\n    --backdrop-arch-height: 65cqh;\n    --backdrop-arch-position: top;\n    --backdrop-color-direction: top;\n    --backdrop-motion: breathe;\n    --backdrop-motion-duration: 24s;\n    --field-label-mode: label;\n    --backdrop-ink: #6b6255;\n    --frame-line: var(--line);\n    --frame-edge: 1px;\n    --frame-blur: none;\n  }\n}\n[data-surface=\"glass\"], [data-surface=\"glass\"] [data-theme=\"noche\"] {\n  --frame-line: transparent;\n  --frame-edge: 0px;\n  --frame-line-hover: transparent;\n  --frame-blur: blur(20px) saturate(1.25);\n  --frame-fill: color-mix(in oklab, #ffffff 3.5%, transparent);\n  --frame-fill-hover: color-mix(in oklab, #ffffff 6%, transparent);\n  --frame-fill-float: color-mix(in oklab, #141416 42%, transparent);\n}\n[data-surface=\"glass\"][data-theme=\"dia\"], [data-surface=\"glass\"] [data-theme=\"dia\"] {\n  --frame-line: transparent;\n  --frame-edge: 0px;\n  --frame-line-hover: transparent;\n  --frame-blur: blur(20px) saturate(1.25);\n  --frame-fill: color-mix(in oklab, #ffffff 52%, transparent);\n  --frame-fill-hover: color-mix(in oklab, #ffffff 70%, transparent);\n  --frame-fill-float: color-mix(in oklab, #ffffff 80%, transparent);\n}\n@media (prefers-color-scheme: light) {\n  [data-surface=\"glass\"]:not([data-theme=\"noche\"]) {\n    --frame-line: transparent;\n    --frame-edge: 0px;\n    --frame-line-hover: transparent;\n    --frame-blur: blur(20px) saturate(1.25);\n    --frame-fill: color-mix(in oklab, #ffffff 52%, transparent);\n    --frame-fill-hover: color-mix(in oklab, #ffffff 70%, transparent);\n    --frame-fill-float: color-mix(in oklab, #ffffff 80%, transparent);\n  }\n}\n:root {\n  --space-2: 0.125rem;\n  --space-6: 0.375rem;\n  --space-8: 0.5rem;\n  --space-12: 0.75rem;\n  --space-14: 0.875rem;\n  --space-20: 1.25rem;\n  --space-28: 1.75rem;\n  --space-40: 2.5rem;\n  --space-56: 3.5rem;\n  --space-72: 4.5rem;\n  --radius-row: 8px;\n  --radius-row-lg: 10px;\n  --radius-chip: 12px;\n  --radius-pill: 999px;\n  --side-width: 248px;\n  --main-width: 760px;\n  --lead-width: 520px;\n  --avatar: 34px;\n  --dot: 7px;\n  --call-button: 64px;\n  --menu-glyph: 26px;\n  --font-sans: \"PP Neue Montreal\", \"Inter\", \"Helvetica Neue\", Helvetica, Arial, sans-serif;\n  --font-mono: ui-monospace, Menlo, monospace;\n  --gr-text-caption2: max(11px, 0.6875rem);\n  --gr-text-caption: max(11px, 0.6875rem);\n  --gr-text-footnote: max(11px, 0.75rem);\n  --gr-text-subhead: max(11px, 0.8125rem);\n  --gr-text-callout: 0.875rem;\n  --gr-text-body: 0.9375rem;\n  --gr-text-headline: 1rem;\n  --gr-text-title3: 1.0625rem;\n  --gr-text-title2: 1.375rem;\n  --gr-text-title1: 1.625rem;\n  --gr-text-large-title: 2.125rem;\n  --gr-leading-caption2: 1.182;\n  --gr-leading-caption: 1.333;\n  --gr-leading-footnote: 1.385;\n  --gr-leading-subhead: 1.333;\n  --gr-leading-callout: 1.312;\n  --gr-leading-body: 1.294;\n  --gr-leading-headline: 1.294;\n  --gr-leading-title3: 1.25;\n  --gr-leading-title2: 1.273;\n  --gr-leading-title1: 1.214;\n  --gr-leading-large-title: 1.206;\n  --gr-text-input-min: 0px;\n  --gr-touch-target: 44px;\n  --focus-ring: 2px solid var(--text);\n  --focus-offset: 2px;\n  --ease: cubic-bezier(.2, .7, .2, 1);\n  --dur-fast: 180ms;\n  --dur-base: 250ms;\n}\n/* Touch: the phone's own text size is the base (Dynamic Type through -apple-system-body on iOS and iPadOS; 106.25% = 17px\n   elsewhere, which follows Android's font scale). Zero specificity, so a page that sets its own root font wins. */\n@media (pointer: coarse) {\n  :where(:root) {\n    font-size: 106.25%;\n    font: -apple-system-body;\n    font-family: var(--font-sans);\n    -webkit-text-size-adjust: 100%;\n    text-size-adjust: 100%;\n  }\n  :root {\n    --gr-text-caption2: max(11px, calc(11rem / 17));\n    --gr-text-caption: max(11px, calc(12rem / 17));\n    --gr-text-footnote: max(11px, calc(13rem / 17));\n    --gr-text-subhead: calc(15rem / 17);\n    --gr-text-callout: calc(16rem / 17);\n    --gr-text-body: calc(17rem / 17);\n    --gr-text-headline: calc(17rem / 17);\n    --gr-text-title3: calc(20rem / 17);\n    --gr-text-title2: calc(22rem / 17);\n    --gr-text-title1: calc(28rem / 17);\n    --gr-text-large-title: calc(34rem / 17);\n    --gr-text-input-min: 16px;\n  }\n}\n\nhtml { background: var(--paper); }\nbody { margin: 0; color: var(--text); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }\n.page { min-height: 100vh; min-height: 100dvh; box-sizing: border-box; padding: 28px 20px; display: grid;\n  grid-template-rows: auto 1fr auto; justify-items: center; gap: 24px; }\n.brand { font-size: 13px; font-weight: 300; letter-spacing: .32em; text-transform: uppercase; padding-left: .32em; }\nmain { align-self: center; box-sizing: border-box; width: 100%; max-width: var(--lead-width, 520px); min-width: 0;\n  overflow-wrap: anywhere; text-align: center; }\n.footer { font-size: 11px; font-weight: 300; letter-spacing: .08em; color: var(--text-quiet); }\nh1 { margin: 0 0 18px; font-size: clamp(30px, 5vw, 44px); font-weight: 300; line-height: 1.1; letter-spacing: -.01em; }\np { margin: 0 0 12px; font-size: 16px; font-weight: 300; line-height: 1.6; color: var(--text-soft); }\np.error { color: var(--bad); }\nform { display: grid; gap: 0; margin-top: 28px; text-align: left; }\nlabel { display: block; margin: 20px 0 8px; font-size: 11px; font-weight: 300; letter-spacing: .12em;\n  text-transform: uppercase; color: var(--text-soft); }\ninput { box-sizing: border-box; width: 100%; padding: 8px 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0;\n  background: none; color: var(--text); font: inherit; font-size: 16px; font-weight: 300; outline: none; }\ninput:focus { border-bottom-color: var(--text); }\n.actions { display: flex; flex-direction: row-reverse; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 32px; }\nbutton, .button { display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: var(--radius-pill, 999px);\n  padding: 7px 20px; font: inherit; font-size: 13px; font-weight: 400; letter-spacing: .02em; cursor: pointer;\n  text-decoration: none; white-space: nowrap; }\n.primary { background: var(--text); color: var(--on-ink); }\n.primary:hover { opacity: .85; }\n.quiet { background: none; color: var(--text-soft); font-weight: 300; }\n.quiet:hover { color: var(--text); }\na { color: var(--text); }\n:focus-visible { outline: var(--focus-ring, 2px solid currentColor); outline-offset: var(--focus-offset, 2px); }\ncode { font-family: var(--font-mono); font-size: 13px; }\n</style></head><body><div class=\"page\"><header class=\"brand\">ECH0</header><main><h1>Nothing here</h1>\n<p>ECH0 has no artifact at this address (ghost).</p>\n</main><footer class=\"footer\">by NIX</footer></div></body></html>"
+  }
+ },
+ "this computer: a reserved name": {
+  "status": "HTTP/1.1 404 Not Found",
+  "headers": [
+   [
+    "Content-Type",
+    "text/html; charset=utf-8"
+   ],
+   [
+    "Content-Length",
+    "10547"
+   ],
+   [
+    "Cache-Control",
+    "no-store"
+   ],
+   [
+    "X-Content-Type-Options",
+    "nosniff"
+   ],
+   [
+    "Content-Security-Policy",
+    "default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; connect-src 'self'"
+   ],
+   [
+    "Vary",
+    "Sec-Fetch-Dest"
+   ],
+   [
+    "Connection",
+    "close"
+   ]
+  ],
+  "body": {
+   "text": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Reserved address · ECH0</title><style>/* Graphite tokens — generated from tokens/tokens.json. Do not edit by hand. */\n:root, [data-theme=\"noche\"] {\n  color-scheme: dark;\n  --ground-top: #1b1c1e;\n  --ground-mid: #141516;\n  --ground-low: #0e0f10;\n  --paper: #101010;\n  --panel: #161616;\n  --surface: #1a1a1a;\n  --text: #f4f3f1;\n  --text-soft: #c0beba;\n  --text-quiet: #9a9894;\n  --on-ink: #131312;\n  --line: rgba(244, 243, 241, 0.14);\n  --fill: rgba(244, 243, 241, 0.07);\n  --hover: rgba(244, 243, 241, 0.05);\n  --track: rgba(244, 243, 241, 0.08);\n  --live: #86cfae;\n  --on-live: #10231a;\n  --good: #7cc79a;\n  --bad: #e48b78;\n  --seam: #758af0;\n  --chart-1: #807c78;\n  --chart-2: #86a7cc;\n  --chart-3: #7cc79a;\n  --chart-4: #e0b768;\n  --accent-azul: #8fb8e8;\n  --accent-menta: #86cfae;\n  --accent-lavanda: #b4a5ec;\n  --accent-durazno: #eeb28f;\n  --accent-rosa: #eba6c4;\n  --shadow-lift: none;\n  --backdrop-base: #000000;\n  --backdrop-top: #2e2922;\n  --backdrop-arch: #7f735d;\n  --backdrop-arch-fade: #564e4199;\n  --backdrop-rim: #d2c6b459;\n  --backdrop-fade-end: 65%;\n  --backdrop-arch-width: 210%;\n  --backdrop-arch-height: 65cqh;\n  --backdrop-arch-position: top;\n  --backdrop-color-direction: top;\n  --backdrop-motion: breathe;\n  --backdrop-motion-duration: 24s;\n  --field-label-mode: label;\n  --backdrop-ink: #2a251fcc;\n  --frame-line: var(--line);\n  --frame-edge: 1px;\n  --frame-blur: none;\n}\n[data-theme=\"dia\"] {\n  color-scheme: light;\n  --ground-top: #f4f4f2;\n  --ground-mid: #ebebe8;\n  --ground-low: #dfe0de;\n  --paper: #f5f5f5;\n  --panel: #fafafa;\n  --surface: #ffffff;\n  --text: #1a1a1a;\n  --text-soft: #5a5854;\n  --text-quiet: #656360;\n  --on-ink: #ffffff;\n  --line: rgba(26, 26, 26, 0.14);\n  --fill: rgba(26, 26, 26, 0.07);\n  --hover: rgba(26, 26, 26, 0.05);\n  --track: rgba(26, 26, 26, 0.08);\n  --live: #388e67;\n  --on-live: #10231a;\n  --good: #2a7047;\n  --bad: #ad3e2d;\n  --seam: #5568ea;\n  --chart-1: #8f8b86;\n  --chart-2: #5a7596;\n  --chart-3: #3d8a5c;\n  --chart-4: #b98a3a;\n  --accent-azul: #3881d6;\n  --accent-menta: #388e67;\n  --accent-lavanda: #866de0;\n  --accent-durazno: #cd5f1f;\n  --accent-rosa: #d74c88;\n  --shadow-lift: 0 1px 3px rgba(26, 26, 26, 0.14);\n  --backdrop-base: #f1ede8;\n  --backdrop-top: #ddd4c7;\n  --backdrop-arch: #a99980;\n  --backdrop-arch-fade: #c8baa6a6;\n  --backdrop-rim: #ffffff8c;\n  --backdrop-fade-end: 65%;\n  --backdrop-arch-width: 210%;\n  --backdrop-arch-height: 65cqh;\n  --backdrop-arch-position: top;\n  --backdrop-color-direction: top;\n  --backdrop-motion: breathe;\n  --backdrop-motion-duration: 24s;\n  --field-label-mode: label;\n  --backdrop-ink: #6b6255;\n  --frame-line: var(--line);\n  --frame-edge: 1px;\n  --frame-blur: none;\n}\n@media (prefers-color-scheme: light) {\n  :root:not([data-theme=\"noche\"]) {\n    color-scheme: light;\n    --ground-top: #f4f4f2;\n    --ground-mid: #ebebe8;\n    --ground-low: #dfe0de;\n    --paper: #f5f5f5;\n    --panel: #fafafa;\n    --surface: #ffffff;\n    --text: #1a1a1a;\n    --text-soft: #5a5854;\n    --text-quiet: #656360;\n    --on-ink: #ffffff;\n    --line: rgba(26, 26, 26, 0.14);\n    --fill: rgba(26, 26, 26, 0.07);\n    --hover: rgba(26, 26, 26, 0.05);\n    --track: rgba(26, 26, 26, 0.08);\n    --live: #388e67;\n    --on-live: #10231a;\n    --good: #2a7047;\n    --bad: #ad3e2d;\n    --seam: #5568ea;\n    --chart-1: #8f8b86;\n    --chart-2: #5a7596;\n    --chart-3: #3d8a5c;\n    --chart-4: #b98a3a;\n    --accent-azul: #3881d6;\n    --accent-menta: #388e67;\n    --accent-lavanda: #866de0;\n    --accent-durazno: #cd5f1f;\n    --accent-rosa: #d74c88;\n    --shadow-lift: 0 1px 3px rgba(26, 26, 26, 0.14);\n    --backdrop-base: #f1ede8;\n    --backdrop-top: #ddd4c7;\n    --backdrop-arch: #a99980;\n    --backdrop-arch-fade: #c8baa6a6;\n    --backdrop-rim: #ffffff8c;\n    --backdrop-fade-end: 65%;\n    --backdrop-arch-width: 210%;\n    --backdrop-arch-height: 65cqh;\n    --backdrop-arch-position: top;\n    --backdrop-color-direction: top;\n    --backdrop-motion: breathe;\n    --backdrop-motion-duration: 24s;\n    --field-label-mode: label;\n    --backdrop-ink: #6b6255;\n    --frame-line: var(--line);\n    --frame-edge: 1px;\n    --frame-blur: none;\n  }\n}\n[data-surface=\"glass\"], [data-surface=\"glass\"] [data-theme=\"noche\"] {\n  --frame-line: transparent;\n  --frame-edge: 0px;\n  --frame-line-hover: transparent;\n  --frame-blur: blur(20px) saturate(1.25);\n  --frame-fill: color-mix(in oklab, #ffffff 3.5%, transparent);\n  --frame-fill-hover: color-mix(in oklab, #ffffff 6%, transparent);\n  --frame-fill-float: color-mix(in oklab, #141416 42%, transparent);\n}\n[data-surface=\"glass\"][data-theme=\"dia\"], [data-surface=\"glass\"] [data-theme=\"dia\"] {\n  --frame-line: transparent;\n  --frame-edge: 0px;\n  --frame-line-hover: transparent;\n  --frame-blur: blur(20px) saturate(1.25);\n  --frame-fill: color-mix(in oklab, #ffffff 52%, transparent);\n  --frame-fill-hover: color-mix(in oklab, #ffffff 70%, transparent);\n  --frame-fill-float: color-mix(in oklab, #ffffff 80%, transparent);\n}\n@media (prefers-color-scheme: light) {\n  [data-surface=\"glass\"]:not([data-theme=\"noche\"]) {\n    --frame-line: transparent;\n    --frame-edge: 0px;\n    --frame-line-hover: transparent;\n    --frame-blur: blur(20px) saturate(1.25);\n    --frame-fill: color-mix(in oklab, #ffffff 52%, transparent);\n    --frame-fill-hover: color-mix(in oklab, #ffffff 70%, transparent);\n    --frame-fill-float: color-mix(in oklab, #ffffff 80%, transparent);\n  }\n}\n:root {\n  --space-2: 0.125rem;\n  --space-6: 0.375rem;\n  --space-8: 0.5rem;\n  --space-12: 0.75rem;\n  --space-14: 0.875rem;\n  --space-20: 1.25rem;\n  --space-28: 1.75rem;\n  --space-40: 2.5rem;\n  --space-56: 3.5rem;\n  --space-72: 4.5rem;\n  --radius-row: 8px;\n  --radius-row-lg: 10px;\n  --radius-chip: 12px;\n  --radius-pill: 999px;\n  --side-width: 248px;\n  --main-width: 760px;\n  --lead-width: 520px;\n  --avatar: 34px;\n  --dot: 7px;\n  --call-button: 64px;\n  --menu-glyph: 26px;\n  --font-sans: \"PP Neue Montreal\", \"Inter\", \"Helvetica Neue\", Helvetica, Arial, sans-serif;\n  --font-mono: ui-monospace, Menlo, monospace;\n  --gr-text-caption2: max(11px, 0.6875rem);\n  --gr-text-caption: max(11px, 0.6875rem);\n  --gr-text-footnote: max(11px, 0.75rem);\n  --gr-text-subhead: max(11px, 0.8125rem);\n  --gr-text-callout: 0.875rem;\n  --gr-text-body: 0.9375rem;\n  --gr-text-headline: 1rem;\n  --gr-text-title3: 1.0625rem;\n  --gr-text-title2: 1.375rem;\n  --gr-text-title1: 1.625rem;\n  --gr-text-large-title: 2.125rem;\n  --gr-leading-caption2: 1.182;\n  --gr-leading-caption: 1.333;\n  --gr-leading-footnote: 1.385;\n  --gr-leading-subhead: 1.333;\n  --gr-leading-callout: 1.312;\n  --gr-leading-body: 1.294;\n  --gr-leading-headline: 1.294;\n  --gr-leading-title3: 1.25;\n  --gr-leading-title2: 1.273;\n  --gr-leading-title1: 1.214;\n  --gr-leading-large-title: 1.206;\n  --gr-text-input-min: 0px;\n  --gr-touch-target: 44px;\n  --focus-ring: 2px solid var(--text);\n  --focus-offset: 2px;\n  --ease: cubic-bezier(.2, .7, .2, 1);\n  --dur-fast: 180ms;\n  --dur-base: 250ms;\n}\n/* Touch: the phone's own text size is the base (Dynamic Type through -apple-system-body on iOS and iPadOS; 106.25% = 17px\n   elsewhere, which follows Android's font scale). Zero specificity, so a page that sets its own root font wins. */\n@media (pointer: coarse) {\n  :where(:root) {\n    font-size: 106.25%;\n    font: -apple-system-body;\n    font-family: var(--font-sans);\n    -webkit-text-size-adjust: 100%;\n    text-size-adjust: 100%;\n  }\n  :root {\n    --gr-text-caption2: max(11px, calc(11rem / 17));\n    --gr-text-caption: max(11px, calc(12rem / 17));\n    --gr-text-footnote: max(11px, calc(13rem / 17));\n    --gr-text-subhead: calc(15rem / 17);\n    --gr-text-callout: calc(16rem / 17);\n    --gr-text-body: calc(17rem / 17);\n    --gr-text-headline: calc(17rem / 17);\n    --gr-text-title3: calc(20rem / 17);\n    --gr-text-title2: calc(22rem / 17);\n    --gr-text-title1: calc(28rem / 17);\n    --gr-text-large-title: calc(34rem / 17);\n    --gr-text-input-min: 16px;\n  }\n}\n\nhtml { background: var(--paper); }\nbody { margin: 0; color: var(--text); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }\n.page { min-height: 100vh; min-height: 100dvh; box-sizing: border-box; padding: 28px 20px; display: grid;\n  grid-template-rows: auto 1fr auto; justify-items: center; gap: 24px; }\n.brand { font-size: 13px; font-weight: 300; letter-spacing: .32em; text-transform: uppercase; padding-left: .32em; }\nmain { align-self: center; box-sizing: border-box; width: 100%; max-width: var(--lead-width, 520px); min-width: 0;\n  overflow-wrap: anywhere; text-align: center; }\n.footer { font-size: 11px; font-weight: 300; letter-spacing: .08em; color: var(--text-quiet); }\nh1 { margin: 0 0 18px; font-size: clamp(30px, 5vw, 44px); font-weight: 300; line-height: 1.1; letter-spacing: -.01em; }\np { margin: 0 0 12px; font-size: 16px; font-weight: 300; line-height: 1.6; color: var(--text-soft); }\np.error { color: var(--bad); }\nform { display: grid; gap: 0; margin-top: 28px; text-align: left; }\nlabel { display: block; margin: 20px 0 8px; font-size: 11px; font-weight: 300; letter-spacing: .12em;\n  text-transform: uppercase; color: var(--text-soft); }\ninput { box-sizing: border-box; width: 100%; padding: 8px 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0;\n  background: none; color: var(--text); font: inherit; font-size: 16px; font-weight: 300; outline: none; }\ninput:focus { border-bottom-color: var(--text); }\n.actions { display: flex; flex-direction: row-reverse; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 32px; }\nbutton, .button { display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: var(--radius-pill, 999px);\n  padding: 7px 20px; font: inherit; font-size: 13px; font-weight: 400; letter-spacing: .02em; cursor: pointer;\n  text-decoration: none; white-space: nowrap; }\n.primary { background: var(--text); color: var(--on-ink); }\n.primary:hover { opacity: .85; }\n.quiet { background: none; color: var(--text-soft); font-weight: 300; }\n.quiet:hover { color: var(--text); }\na { color: var(--text); }\n:focus-visible { outline: var(--focus-ring, 2px solid currentColor); outline-offset: var(--focus-offset, 2px); }\ncode { font-family: var(--font-mono); font-size: 13px; }\n</style></head><body><div class=\"page\"><header class=\"brand\">ECH0</header><main><h1>Reserved address</h1>\n<p>ECH0 keeps the name api for itself: no artifact can use it.</p>\n</main><footer class=\"footer\">by NIX</footer></div></body></html>"
+  }
+ },
+ "this computer: the store-installed artifact": {
+  "status": "HTTP/1.1 200 OK",
+  "headers": [
+   [
+    "Content-Type",
+    "text/html; charset=utf-8"
+   ],
+   [
+    "Content-Length",
+    "43"
+   ],
+   [
+    "X-Content-Type-Options",
+    "nosniff"
+   ],
+   [
+    "Cache-Control",
+    "no-cache"
+   ],
+   [
+    "Content-Security-Policy",
+    "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob:; connect-src 'self'; worker-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors http://localhost:8766 http://127.0.0.1:8766"
+   ],
+   [
+    "Vary",
+    "Sec-Fetch-Dest"
+   ],
+   [
+    "Connection",
+    "close"
+   ]
+  ],
+  "body": {
+   "text": "<!doctype html><title>x</title><p>hello</p>"
+  }
+ },
+ "this computer: the app that runs": {
+  "status": "HTTP/1.0 200 OK",
+  "headers": [
+   [
+    "Content-Type",
+    "text/plain; charset=utf-8"
+   ],
+   [
+    "Set-Cookie",
+    "a=1; Path=/"
+   ],
+   [
+    "Content-Length",
+    "25"
+   ],
+   [
+    "Connection",
+    "close"
+   ],
+   [
+    "X-Content-Type-Options",
+    "nosniff"
+   ],
+   [
+    "Referrer-Policy",
+    "no-referrer"
+   ]
+  ],
+  "body": {
+   "text": "app at /app/eco/hello?x=1"
+  }
+ },
+ "the web: a published artifact": {
+  "status": "HTTP/1.1 200 OK",
+  "headers": [
+   [
+    "Content-Type",
+    "text/html; charset=utf-8"
+   ],
+   [
+    "Content-Length",
+    "102"
+   ],
+   [
+    "X-Content-Type-Options",
+    "nosniff"
+   ],
+   [
+    "Cache-Control",
+    "no-cache"
+   ],
+   [
+    "Vary",
+    "Sec-Fetch-Dest"
+   ],
+   [
+    "Connection",
+    "close"
+   ]
+  ],
+  "body": {
+   "text": "<p>site</p>\n<script src=\"https://ana--site.nix-ai.com/.ech0/vcp.js\" data-ech0-panel=\"\" defer></script>"
+  }
+ },
+ "the web: its stylesheet": {
+  "status": "HTTP/1.1 200 OK",
+  "headers": [
+   [
+    "Content-Type",
+    "text/css; charset=utf-8"
+   ],
+   [
+    "Content-Length",
+    "20"
+   ],
+   [
+    "X-Content-Type-Options",
+    "nosniff"
+   ],
+   [
+    "Cache-Control",
+    "no-cache"
+   ],
+   [
+    "Connection",
+    "close"
+   ]
+  ],
+  "body": {
+   "text": "body { color: red }\n"
+  }
+ },
+ "the web: a private one is missing": {
+  "status": "HTTP/1.1 404 Not Found",
+  "headers": [
+   [
+    "Content-Type",
+    "text/html; charset=utf-8"
+   ],
+   [
+    "Content-Length",
+    "10690"
+   ],
+   [
+    "Cache-Control",
+    "no-store"
+   ],
+   [
+    "X-Content-Type-Options",
+    "nosniff"
+   ],
+   [
+    "Content-Security-Policy",
+    "default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; connect-src 'self'"
+   ],
+   [
+    "Vary",
+    "Sec-Fetch-Dest"
+   ],
+   [
+    "Connection",
+    "close"
+   ]
+  ],
+  "body": {
+   "text": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Nothing here · ECH0</title><style>/* Graphite tokens — generated from tokens/tokens.json. Do not edit by hand. */\n:root, [data-theme=\"noche\"] {\n  color-scheme: dark;\n  --ground-top: #1b1c1e;\n  --ground-mid: #141516;\n  --ground-low: #0e0f10;\n  --paper: #101010;\n  --panel: #161616;\n  --surface: #1a1a1a;\n  --text: #f4f3f1;\n  --text-soft: #c0beba;\n  --text-quiet: #9a9894;\n  --on-ink: #131312;\n  --line: rgba(244, 243, 241, 0.14);\n  --fill: rgba(244, 243, 241, 0.07);\n  --hover: rgba(244, 243, 241, 0.05);\n  --track: rgba(244, 243, 241, 0.08);\n  --live: #86cfae;\n  --on-live: #10231a;\n  --good: #7cc79a;\n  --bad: #e48b78;\n  --seam: #758af0;\n  --chart-1: #807c78;\n  --chart-2: #86a7cc;\n  --chart-3: #7cc79a;\n  --chart-4: #e0b768;\n  --accent-azul: #8fb8e8;\n  --accent-menta: #86cfae;\n  --accent-lavanda: #b4a5ec;\n  --accent-durazno: #eeb28f;\n  --accent-rosa: #eba6c4;\n  --shadow-lift: none;\n  --backdrop-base: #000000;\n  --backdrop-top: #2e2922;\n  --backdrop-arch: #7f735d;\n  --backdrop-arch-fade: #564e4199;\n  --backdrop-rim: #d2c6b459;\n  --backdrop-fade-end: 65%;\n  --backdrop-arch-width: 210%;\n  --backdrop-arch-height: 65cqh;\n  --backdrop-arch-position: top;\n  --backdrop-color-direction: top;\n  --backdrop-motion: breathe;\n  --backdrop-motion-duration: 24s;\n  --field-label-mode: label;\n  --backdrop-ink: #2a251fcc;\n  --frame-line: var(--line);\n  --frame-edge: 1px;\n  --frame-blur: none;\n}\n[data-theme=\"dia\"] {\n  color-scheme: light;\n  --ground-top: #f4f4f2;\n  --ground-mid: #ebebe8;\n  --ground-low: #dfe0de;\n  --paper: #f5f5f5;\n  --panel: #fafafa;\n  --surface: #ffffff;\n  --text: #1a1a1a;\n  --text-soft: #5a5854;\n  --text-quiet: #656360;\n  --on-ink: #ffffff;\n  --line: rgba(26, 26, 26, 0.14);\n  --fill: rgba(26, 26, 26, 0.07);\n  --hover: rgba(26, 26, 26, 0.05);\n  --track: rgba(26, 26, 26, 0.08);\n  --live: #388e67;\n  --on-live: #10231a;\n  --good: #2a7047;\n  --bad: #ad3e2d;\n  --seam: #5568ea;\n  --chart-1: #8f8b86;\n  --chart-2: #5a7596;\n  --chart-3: #3d8a5c;\n  --chart-4: #b98a3a;\n  --accent-azul: #3881d6;\n  --accent-menta: #388e67;\n  --accent-lavanda: #866de0;\n  --accent-durazno: #cd5f1f;\n  --accent-rosa: #d74c88;\n  --shadow-lift: 0 1px 3px rgba(26, 26, 26, 0.14);\n  --backdrop-base: #f1ede8;\n  --backdrop-top: #ddd4c7;\n  --backdrop-arch: #a99980;\n  --backdrop-arch-fade: #c8baa6a6;\n  --backdrop-rim: #ffffff8c;\n  --backdrop-fade-end: 65%;\n  --backdrop-arch-width: 210%;\n  --backdrop-arch-height: 65cqh;\n  --backdrop-arch-position: top;\n  --backdrop-color-direction: top;\n  --backdrop-motion: breathe;\n  --backdrop-motion-duration: 24s;\n  --field-label-mode: label;\n  --backdrop-ink: #6b6255;\n  --frame-line: var(--line);\n  --frame-edge: 1px;\n  --frame-blur: none;\n}\n@media (prefers-color-scheme: light) {\n  :root:not([data-theme=\"noche\"]) {\n    color-scheme: light;\n    --ground-top: #f4f4f2;\n    --ground-mid: #ebebe8;\n    --ground-low: #dfe0de;\n    --paper: #f5f5f5;\n    --panel: #fafafa;\n    --surface: #ffffff;\n    --text: #1a1a1a;\n    --text-soft: #5a5854;\n    --text-quiet: #656360;\n    --on-ink: #ffffff;\n    --line: rgba(26, 26, 26, 0.14);\n    --fill: rgba(26, 26, 26, 0.07);\n    --hover: rgba(26, 26, 26, 0.05);\n    --track: rgba(26, 26, 26, 0.08);\n    --live: #388e67;\n    --on-live: #10231a;\n    --good: #2a7047;\n    --bad: #ad3e2d;\n    --seam: #5568ea;\n    --chart-1: #8f8b86;\n    --chart-2: #5a7596;\n    --chart-3: #3d8a5c;\n    --chart-4: #b98a3a;\n    --accent-azul: #3881d6;\n    --accent-menta: #388e67;\n    --accent-lavanda: #866de0;\n    --accent-durazno: #cd5f1f;\n    --accent-rosa: #d74c88;\n    --shadow-lift: 0 1px 3px rgba(26, 26, 26, 0.14);\n    --backdrop-base: #f1ede8;\n    --backdrop-top: #ddd4c7;\n    --backdrop-arch: #a99980;\n    --backdrop-arch-fade: #c8baa6a6;\n    --backdrop-rim: #ffffff8c;\n    --backdrop-fade-end: 65%;\n    --backdrop-arch-width: 210%;\n    --backdrop-arch-height: 65cqh;\n    --backdrop-arch-position: top;\n    --backdrop-color-direction: top;\n    --backdrop-motion: breathe;\n    --backdrop-motion-duration: 24s;\n    --field-label-mode: label;\n    --backdrop-ink: #6b6255;\n    --frame-line: var(--line);\n    --frame-edge: 1px;\n    --frame-blur: none;\n  }\n}\n[data-surface=\"glass\"], [data-surface=\"glass\"] [data-theme=\"noche\"] {\n  --frame-line: transparent;\n  --frame-edge: 0px;\n  --frame-line-hover: transparent;\n  --frame-blur: blur(20px) saturate(1.25);\n  --frame-fill: color-mix(in oklab, #ffffff 3.5%, transparent);\n  --frame-fill-hover: color-mix(in oklab, #ffffff 6%, transparent);\n  --frame-fill-float: color-mix(in oklab, #141416 42%, transparent);\n}\n[data-surface=\"glass\"][data-theme=\"dia\"], [data-surface=\"glass\"] [data-theme=\"dia\"] {\n  --frame-line: transparent;\n  --frame-edge: 0px;\n  --frame-line-hover: transparent;\n  --frame-blur: blur(20px) saturate(1.25);\n  --frame-fill: color-mix(in oklab, #ffffff 52%, transparent);\n  --frame-fill-hover: color-mix(in oklab, #ffffff 70%, transparent);\n  --frame-fill-float: color-mix(in oklab, #ffffff 80%, transparent);\n}\n@media (prefers-color-scheme: light) {\n  [data-surface=\"glass\"]:not([data-theme=\"noche\"]) {\n    --frame-line: transparent;\n    --frame-edge: 0px;\n    --frame-line-hover: transparent;\n    --frame-blur: blur(20px) saturate(1.25);\n    --frame-fill: color-mix(in oklab, #ffffff 52%, transparent);\n    --frame-fill-hover: color-mix(in oklab, #ffffff 70%, transparent);\n    --frame-fill-float: color-mix(in oklab, #ffffff 80%, transparent);\n  }\n}\n:root {\n  --space-2: 0.125rem;\n  --space-6: 0.375rem;\n  --space-8: 0.5rem;\n  --space-12: 0.75rem;\n  --space-14: 0.875rem;\n  --space-20: 1.25rem;\n  --space-28: 1.75rem;\n  --space-40: 2.5rem;\n  --space-56: 3.5rem;\n  --space-72: 4.5rem;\n  --radius-row: 8px;\n  --radius-row-lg: 10px;\n  --radius-chip: 12px;\n  --radius-pill: 999px;\n  --side-width: 248px;\n  --main-width: 760px;\n  --lead-width: 520px;\n  --avatar: 34px;\n  --dot: 7px;\n  --call-button: 64px;\n  --menu-glyph: 26px;\n  --font-sans: \"PP Neue Montreal\", \"Inter\", \"Helvetica Neue\", Helvetica, Arial, sans-serif;\n  --font-mono: ui-monospace, Menlo, monospace;\n  --gr-text-caption2: max(11px, 0.6875rem);\n  --gr-text-caption: max(11px, 0.6875rem);\n  --gr-text-footnote: max(11px, 0.75rem);\n  --gr-text-subhead: max(11px, 0.8125rem);\n  --gr-text-callout: 0.875rem;\n  --gr-text-body: 0.9375rem;\n  --gr-text-headline: 1rem;\n  --gr-text-title3: 1.0625rem;\n  --gr-text-title2: 1.375rem;\n  --gr-text-title1: 1.625rem;\n  --gr-text-large-title: 2.125rem;\n  --gr-leading-caption2: 1.182;\n  --gr-leading-caption: 1.333;\n  --gr-leading-footnote: 1.385;\n  --gr-leading-subhead: 1.333;\n  --gr-leading-callout: 1.312;\n  --gr-leading-body: 1.294;\n  --gr-leading-headline: 1.294;\n  --gr-leading-title3: 1.25;\n  --gr-leading-title2: 1.273;\n  --gr-leading-title1: 1.214;\n  --gr-leading-large-title: 1.206;\n  --gr-text-input-min: 0px;\n  --gr-touch-target: 44px;\n  --focus-ring: 2px solid var(--text);\n  --focus-offset: 2px;\n  --ease: cubic-bezier(.2, .7, .2, 1);\n  --dur-fast: 180ms;\n  --dur-base: 250ms;\n}\n/* Touch: the phone's own text size is the base (Dynamic Type through -apple-system-body on iOS and iPadOS; 106.25% = 17px\n   elsewhere, which follows Android's font scale). Zero specificity, so a page that sets its own root font wins. */\n@media (pointer: coarse) {\n  :where(:root) {\n    font-size: 106.25%;\n    font: -apple-system-body;\n    font-family: var(--font-sans);\n    -webkit-text-size-adjust: 100%;\n    text-size-adjust: 100%;\n  }\n  :root {\n    --gr-text-caption2: max(11px, calc(11rem / 17));\n    --gr-text-caption: max(11px, calc(12rem / 17));\n    --gr-text-footnote: max(11px, calc(13rem / 17));\n    --gr-text-subhead: calc(15rem / 17);\n    --gr-text-callout: calc(16rem / 17);\n    --gr-text-body: calc(17rem / 17);\n    --gr-text-headline: calc(17rem / 17);\n    --gr-text-title3: calc(20rem / 17);\n    --gr-text-title2: calc(22rem / 17);\n    --gr-text-title1: calc(28rem / 17);\n    --gr-text-large-title: calc(34rem / 17);\n    --gr-text-input-min: 16px;\n  }\n}\n\nhtml { background: var(--paper); }\nbody { margin: 0; color: var(--text); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }\n.page { min-height: 100vh; min-height: 100dvh; box-sizing: border-box; padding: 28px 20px; display: grid;\n  grid-template-rows: auto 1fr auto; justify-items: center; gap: 24px; }\n.brand { font-size: 13px; font-weight: 300; letter-spacing: .32em; text-transform: uppercase; padding-left: .32em; }\nmain { align-self: center; box-sizing: border-box; width: 100%; max-width: var(--lead-width, 520px); min-width: 0;\n  overflow-wrap: anywhere; text-align: center; }\n.footer { font-size: 11px; font-weight: 300; letter-spacing: .08em; color: var(--text-quiet); }\nh1 { margin: 0 0 18px; font-size: clamp(30px, 5vw, 44px); font-weight: 300; line-height: 1.1; letter-spacing: -.01em; }\np { margin: 0 0 12px; font-size: 16px; font-weight: 300; line-height: 1.6; color: var(--text-soft); }\np.error { color: var(--bad); }\nform { display: grid; gap: 0; margin-top: 28px; text-align: left; }\nlabel { display: block; margin: 20px 0 8px; font-size: 11px; font-weight: 300; letter-spacing: .12em;\n  text-transform: uppercase; color: var(--text-soft); }\ninput { box-sizing: border-box; width: 100%; padding: 8px 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0;\n  background: none; color: var(--text); font: inherit; font-size: 16px; font-weight: 300; outline: none; }\ninput:focus { border-bottom-color: var(--text); }\n.actions { display: flex; flex-direction: row-reverse; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 32px; }\nbutton, .button { display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: var(--radius-pill, 999px);\n  padding: 7px 20px; font: inherit; font-size: 13px; font-weight: 400; letter-spacing: .02em; cursor: pointer;\n  text-decoration: none; white-space: nowrap; }\n.primary { background: var(--text); color: var(--on-ink); }\n.primary:hover { opacity: .85; }\n.quiet { background: none; color: var(--text-soft); font-weight: 300; }\n.quiet:hover { color: var(--text); }\na { color: var(--text); }\n:focus-visible { outline: var(--focus-ring, 2px solid currentColor); outline-offset: var(--focus-offset, 2px); }\ncode { font-family: var(--font-mono); font-size: 13px; }\n</style></head><body><div class=\"page\"><header class=\"brand\">ECH0</header><main><h1>Nothing here</h1>\n<p>ECH0 has no artifact at this address (draft).</p>\n<div class=\"actions\"><a class=\"button quiet\" href=\"https://ana.nix-ai.com/ech0/handoff?artifact=draft&amp;path=%2F&amp;form=flat\">Owner? Open it with ECH0</a></div>\n</main><footer class=\"footer\">by NIX</footer></div></body></html>"
+  }
+ },
+ "the web: a missing name": {
+  "status": "HTTP/1.1 404 Not Found",
+  "headers": [
+   [
+    "Content-Type",
+    "text/html; charset=utf-8"
+   ],
+   [
+    "Content-Length",
+    "10690"
+   ],
+   [
+    "Cache-Control",
+    "no-store"
+   ],
+   [
+    "X-Content-Type-Options",
+    "nosniff"
+   ],
+   [
+    "Content-Security-Policy",
+    "default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; connect-src 'self'"
+   ],
+   [
+    "Vary",
+    "Sec-Fetch-Dest"
+   ],
+   [
+    "Connection",
+    "close"
+   ]
+  ],
+  "body": {
+   "text": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Nothing here · ECH0</title><style>/* Graphite tokens — generated from tokens/tokens.json. Do not edit by hand. */\n:root, [data-theme=\"noche\"] {\n  color-scheme: dark;\n  --ground-top: #1b1c1e;\n  --ground-mid: #141516;\n  --ground-low: #0e0f10;\n  --paper: #101010;\n  --panel: #161616;\n  --surface: #1a1a1a;\n  --text: #f4f3f1;\n  --text-soft: #c0beba;\n  --text-quiet: #9a9894;\n  --on-ink: #131312;\n  --line: rgba(244, 243, 241, 0.14);\n  --fill: rgba(244, 243, 241, 0.07);\n  --hover: rgba(244, 243, 241, 0.05);\n  --track: rgba(244, 243, 241, 0.08);\n  --live: #86cfae;\n  --on-live: #10231a;\n  --good: #7cc79a;\n  --bad: #e48b78;\n  --seam: #758af0;\n  --chart-1: #807c78;\n  --chart-2: #86a7cc;\n  --chart-3: #7cc79a;\n  --chart-4: #e0b768;\n  --accent-azul: #8fb8e8;\n  --accent-menta: #86cfae;\n  --accent-lavanda: #b4a5ec;\n  --accent-durazno: #eeb28f;\n  --accent-rosa: #eba6c4;\n  --shadow-lift: none;\n  --backdrop-base: #000000;\n  --backdrop-top: #2e2922;\n  --backdrop-arch: #7f735d;\n  --backdrop-arch-fade: #564e4199;\n  --backdrop-rim: #d2c6b459;\n  --backdrop-fade-end: 65%;\n  --backdrop-arch-width: 210%;\n  --backdrop-arch-height: 65cqh;\n  --backdrop-arch-position: top;\n  --backdrop-color-direction: top;\n  --backdrop-motion: breathe;\n  --backdrop-motion-duration: 24s;\n  --field-label-mode: label;\n  --backdrop-ink: #2a251fcc;\n  --frame-line: var(--line);\n  --frame-edge: 1px;\n  --frame-blur: none;\n}\n[data-theme=\"dia\"] {\n  color-scheme: light;\n  --ground-top: #f4f4f2;\n  --ground-mid: #ebebe8;\n  --ground-low: #dfe0de;\n  --paper: #f5f5f5;\n  --panel: #fafafa;\n  --surface: #ffffff;\n  --text: #1a1a1a;\n  --text-soft: #5a5854;\n  --text-quiet: #656360;\n  --on-ink: #ffffff;\n  --line: rgba(26, 26, 26, 0.14);\n  --fill: rgba(26, 26, 26, 0.07);\n  --hover: rgba(26, 26, 26, 0.05);\n  --track: rgba(26, 26, 26, 0.08);\n  --live: #388e67;\n  --on-live: #10231a;\n  --good: #2a7047;\n  --bad: #ad3e2d;\n  --seam: #5568ea;\n  --chart-1: #8f8b86;\n  --chart-2: #5a7596;\n  --chart-3: #3d8a5c;\n  --chart-4: #b98a3a;\n  --accent-azul: #3881d6;\n  --accent-menta: #388e67;\n  --accent-lavanda: #866de0;\n  --accent-durazno: #cd5f1f;\n  --accent-rosa: #d74c88;\n  --shadow-lift: 0 1px 3px rgba(26, 26, 26, 0.14);\n  --backdrop-base: #f1ede8;\n  --backdrop-top: #ddd4c7;\n  --backdrop-arch: #a99980;\n  --backdrop-arch-fade: #c8baa6a6;\n  --backdrop-rim: #ffffff8c;\n  --backdrop-fade-end: 65%;\n  --backdrop-arch-width: 210%;\n  --backdrop-arch-height: 65cqh;\n  --backdrop-arch-position: top;\n  --backdrop-color-direction: top;\n  --backdrop-motion: breathe;\n  --backdrop-motion-duration: 24s;\n  --field-label-mode: label;\n  --backdrop-ink: #6b6255;\n  --frame-line: var(--line);\n  --frame-edge: 1px;\n  --frame-blur: none;\n}\n@media (prefers-color-scheme: light) {\n  :root:not([data-theme=\"noche\"]) {\n    color-scheme: light;\n    --ground-top: #f4f4f2;\n    --ground-mid: #ebebe8;\n    --ground-low: #dfe0de;\n    --paper: #f5f5f5;\n    --panel: #fafafa;\n    --surface: #ffffff;\n    --text: #1a1a1a;\n    --text-soft: #5a5854;\n    --text-quiet: #656360;\n    --on-ink: #ffffff;\n    --line: rgba(26, 26, 26, 0.14);\n    --fill: rgba(26, 26, 26, 0.07);\n    --hover: rgba(26, 26, 26, 0.05);\n    --track: rgba(26, 26, 26, 0.08);\n    --live: #388e67;\n    --on-live: #10231a;\n    --good: #2a7047;\n    --bad: #ad3e2d;\n    --seam: #5568ea;\n    --chart-1: #8f8b86;\n    --chart-2: #5a7596;\n    --chart-3: #3d8a5c;\n    --chart-4: #b98a3a;\n    --accent-azul: #3881d6;\n    --accent-menta: #388e67;\n    --accent-lavanda: #866de0;\n    --accent-durazno: #cd5f1f;\n    --accent-rosa: #d74c88;\n    --shadow-lift: 0 1px 3px rgba(26, 26, 26, 0.14);\n    --backdrop-base: #f1ede8;\n    --backdrop-top: #ddd4c7;\n    --backdrop-arch: #a99980;\n    --backdrop-arch-fade: #c8baa6a6;\n    --backdrop-rim: #ffffff8c;\n    --backdrop-fade-end: 65%;\n    --backdrop-arch-width: 210%;\n    --backdrop-arch-height: 65cqh;\n    --backdrop-arch-position: top;\n    --backdrop-color-direction: top;\n    --backdrop-motion: breathe;\n    --backdrop-motion-duration: 24s;\n    --field-label-mode: label;\n    --backdrop-ink: #6b6255;\n    --frame-line: var(--line);\n    --frame-edge: 1px;\n    --frame-blur: none;\n  }\n}\n[data-surface=\"glass\"], [data-surface=\"glass\"] [data-theme=\"noche\"] {\n  --frame-line: transparent;\n  --frame-edge: 0px;\n  --frame-line-hover: transparent;\n  --frame-blur: blur(20px) saturate(1.25);\n  --frame-fill: color-mix(in oklab, #ffffff 3.5%, transparent);\n  --frame-fill-hover: color-mix(in oklab, #ffffff 6%, transparent);\n  --frame-fill-float: color-mix(in oklab, #141416 42%, transparent);\n}\n[data-surface=\"glass\"][data-theme=\"dia\"], [data-surface=\"glass\"] [data-theme=\"dia\"] {\n  --frame-line: transparent;\n  --frame-edge: 0px;\n  --frame-line-hover: transparent;\n  --frame-blur: blur(20px) saturate(1.25);\n  --frame-fill: color-mix(in oklab, #ffffff 52%, transparent);\n  --frame-fill-hover: color-mix(in oklab, #ffffff 70%, transparent);\n  --frame-fill-float: color-mix(in oklab, #ffffff 80%, transparent);\n}\n@media (prefers-color-scheme: light) {\n  [data-surface=\"glass\"]:not([data-theme=\"noche\"]) {\n    --frame-line: transparent;\n    --frame-edge: 0px;\n    --frame-line-hover: transparent;\n    --frame-blur: blur(20px) saturate(1.25);\n    --frame-fill: color-mix(in oklab, #ffffff 52%, transparent);\n    --frame-fill-hover: color-mix(in oklab, #ffffff 70%, transparent);\n    --frame-fill-float: color-mix(in oklab, #ffffff 80%, transparent);\n  }\n}\n:root {\n  --space-2: 0.125rem;\n  --space-6: 0.375rem;\n  --space-8: 0.5rem;\n  --space-12: 0.75rem;\n  --space-14: 0.875rem;\n  --space-20: 1.25rem;\n  --space-28: 1.75rem;\n  --space-40: 2.5rem;\n  --space-56: 3.5rem;\n  --space-72: 4.5rem;\n  --radius-row: 8px;\n  --radius-row-lg: 10px;\n  --radius-chip: 12px;\n  --radius-pill: 999px;\n  --side-width: 248px;\n  --main-width: 760px;\n  --lead-width: 520px;\n  --avatar: 34px;\n  --dot: 7px;\n  --call-button: 64px;\n  --menu-glyph: 26px;\n  --font-sans: \"PP Neue Montreal\", \"Inter\", \"Helvetica Neue\", Helvetica, Arial, sans-serif;\n  --font-mono: ui-monospace, Menlo, monospace;\n  --gr-text-caption2: max(11px, 0.6875rem);\n  --gr-text-caption: max(11px, 0.6875rem);\n  --gr-text-footnote: max(11px, 0.75rem);\n  --gr-text-subhead: max(11px, 0.8125rem);\n  --gr-text-callout: 0.875rem;\n  --gr-text-body: 0.9375rem;\n  --gr-text-headline: 1rem;\n  --gr-text-title3: 1.0625rem;\n  --gr-text-title2: 1.375rem;\n  --gr-text-title1: 1.625rem;\n  --gr-text-large-title: 2.125rem;\n  --gr-leading-caption2: 1.182;\n  --gr-leading-caption: 1.333;\n  --gr-leading-footnote: 1.385;\n  --gr-leading-subhead: 1.333;\n  --gr-leading-callout: 1.312;\n  --gr-leading-body: 1.294;\n  --gr-leading-headline: 1.294;\n  --gr-leading-title3: 1.25;\n  --gr-leading-title2: 1.273;\n  --gr-leading-title1: 1.214;\n  --gr-leading-large-title: 1.206;\n  --gr-text-input-min: 0px;\n  --gr-touch-target: 44px;\n  --focus-ring: 2px solid var(--text);\n  --focus-offset: 2px;\n  --ease: cubic-bezier(.2, .7, .2, 1);\n  --dur-fast: 180ms;\n  --dur-base: 250ms;\n}\n/* Touch: the phone's own text size is the base (Dynamic Type through -apple-system-body on iOS and iPadOS; 106.25% = 17px\n   elsewhere, which follows Android's font scale). Zero specificity, so a page that sets its own root font wins. */\n@media (pointer: coarse) {\n  :where(:root) {\n    font-size: 106.25%;\n    font: -apple-system-body;\n    font-family: var(--font-sans);\n    -webkit-text-size-adjust: 100%;\n    text-size-adjust: 100%;\n  }\n  :root {\n    --gr-text-caption2: max(11px, calc(11rem / 17));\n    --gr-text-caption: max(11px, calc(12rem / 17));\n    --gr-text-footnote: max(11px, calc(13rem / 17));\n    --gr-text-subhead: calc(15rem / 17);\n    --gr-text-callout: calc(16rem / 17);\n    --gr-text-body: calc(17rem / 17);\n    --gr-text-headline: calc(17rem / 17);\n    --gr-text-title3: calc(20rem / 17);\n    --gr-text-title2: calc(22rem / 17);\n    --gr-text-title1: calc(28rem / 17);\n    --gr-text-large-title: calc(34rem / 17);\n    --gr-text-input-min: 16px;\n  }\n}\n\nhtml { background: var(--paper); }\nbody { margin: 0; color: var(--text); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }\n.page { min-height: 100vh; min-height: 100dvh; box-sizing: border-box; padding: 28px 20px; display: grid;\n  grid-template-rows: auto 1fr auto; justify-items: center; gap: 24px; }\n.brand { font-size: 13px; font-weight: 300; letter-spacing: .32em; text-transform: uppercase; padding-left: .32em; }\nmain { align-self: center; box-sizing: border-box; width: 100%; max-width: var(--lead-width, 520px); min-width: 0;\n  overflow-wrap: anywhere; text-align: center; }\n.footer { font-size: 11px; font-weight: 300; letter-spacing: .08em; color: var(--text-quiet); }\nh1 { margin: 0 0 18px; font-size: clamp(30px, 5vw, 44px); font-weight: 300; line-height: 1.1; letter-spacing: -.01em; }\np { margin: 0 0 12px; font-size: 16px; font-weight: 300; line-height: 1.6; color: var(--text-soft); }\np.error { color: var(--bad); }\nform { display: grid; gap: 0; margin-top: 28px; text-align: left; }\nlabel { display: block; margin: 20px 0 8px; font-size: 11px; font-weight: 300; letter-spacing: .12em;\n  text-transform: uppercase; color: var(--text-soft); }\ninput { box-sizing: border-box; width: 100%; padding: 8px 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0;\n  background: none; color: var(--text); font: inherit; font-size: 16px; font-weight: 300; outline: none; }\ninput:focus { border-bottom-color: var(--text); }\n.actions { display: flex; flex-direction: row-reverse; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 32px; }\nbutton, .button { display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: var(--radius-pill, 999px);\n  padding: 7px 20px; font: inherit; font-size: 13px; font-weight: 400; letter-spacing: .02em; cursor: pointer;\n  text-decoration: none; white-space: nowrap; }\n.primary { background: var(--text); color: var(--on-ink); }\n.primary:hover { opacity: .85; }\n.quiet { background: none; color: var(--text-soft); font-weight: 300; }\n.quiet:hover { color: var(--text); }\na { color: var(--text); }\n:focus-visible { outline: var(--focus-ring, 2px solid currentColor); outline-offset: var(--focus-offset, 2px); }\ncode { font-family: var(--font-mono); font-size: 13px; }\n</style></head><body><div class=\"page\"><header class=\"brand\">ECH0</header><main><h1>Nothing here</h1>\n<p>ECH0 has no artifact at this address (ghost).</p>\n<div class=\"actions\"><a class=\"button quiet\" href=\"https://ana.nix-ai.com/ech0/handoff?artifact=ghost&amp;path=%2F&amp;form=flat\">Owner? Open it with ECH0</a></div>\n</main><footer class=\"footer\">by NIX</footer></div></body></html>"
+  }
+ },
+ "the web: a published app": {
+  "status": "HTTP/1.0 200 OK",
+  "headers": [
+   [
+    "Content-Type",
+    "text/plain; charset=utf-8"
+   ],
+   [
+    "Set-Cookie",
+    "a=1; Path=/"
+   ],
+   [
+    "Content-Length",
+    "21"
+   ],
+   [
+    "Connection",
+    "close"
+   ],
+   [
+    "X-Content-Type-Options",
+    "nosniff"
+   ],
+   [
+    "Referrer-Policy",
+    "no-referrer"
+   ]
+  ],
+  "body": {
+   "text": "app at /app/eco/hello"
+  }
+ },
+ "the web: the store-installed artifact is not published": {
+  "status": "HTTP/1.1 404 Not Found",
+  "headers": [
+   [
+    "Content-Type",
+    "text/html; charset=utf-8"
+   ],
+   [
+    "Content-Length",
+    "10706"
+   ],
+   [
+    "Cache-Control",
+    "no-store"
+   ],
+   [
+    "X-Content-Type-Options",
+    "nosniff"
+   ],
+   [
+    "Content-Security-Policy",
+    "default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; connect-src 'self'"
+   ],
+   [
+    "Vary",
+    "Sec-Fetch-Dest"
+   ],
+   [
+    "Connection",
+    "close"
+   ]
+  ],
+  "body": {
+   "text": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Nothing here · ECH0</title><style>/* Graphite tokens — generated from tokens/tokens.json. Do not edit by hand. */\n:root, [data-theme=\"noche\"] {\n  color-scheme: dark;\n  --ground-top: #1b1c1e;\n  --ground-mid: #141516;\n  --ground-low: #0e0f10;\n  --paper: #101010;\n  --panel: #161616;\n  --surface: #1a1a1a;\n  --text: #f4f3f1;\n  --text-soft: #c0beba;\n  --text-quiet: #9a9894;\n  --on-ink: #131312;\n  --line: rgba(244, 243, 241, 0.14);\n  --fill: rgba(244, 243, 241, 0.07);\n  --hover: rgba(244, 243, 241, 0.05);\n  --track: rgba(244, 243, 241, 0.08);\n  --live: #86cfae;\n  --on-live: #10231a;\n  --good: #7cc79a;\n  --bad: #e48b78;\n  --seam: #758af0;\n  --chart-1: #807c78;\n  --chart-2: #86a7cc;\n  --chart-3: #7cc79a;\n  --chart-4: #e0b768;\n  --accent-azul: #8fb8e8;\n  --accent-menta: #86cfae;\n  --accent-lavanda: #b4a5ec;\n  --accent-durazno: #eeb28f;\n  --accent-rosa: #eba6c4;\n  --shadow-lift: none;\n  --backdrop-base: #000000;\n  --backdrop-top: #2e2922;\n  --backdrop-arch: #7f735d;\n  --backdrop-arch-fade: #564e4199;\n  --backdrop-rim: #d2c6b459;\n  --backdrop-fade-end: 65%;\n  --backdrop-arch-width: 210%;\n  --backdrop-arch-height: 65cqh;\n  --backdrop-arch-position: top;\n  --backdrop-color-direction: top;\n  --backdrop-motion: breathe;\n  --backdrop-motion-duration: 24s;\n  --field-label-mode: label;\n  --backdrop-ink: #2a251fcc;\n  --frame-line: var(--line);\n  --frame-edge: 1px;\n  --frame-blur: none;\n}\n[data-theme=\"dia\"] {\n  color-scheme: light;\n  --ground-top: #f4f4f2;\n  --ground-mid: #ebebe8;\n  --ground-low: #dfe0de;\n  --paper: #f5f5f5;\n  --panel: #fafafa;\n  --surface: #ffffff;\n  --text: #1a1a1a;\n  --text-soft: #5a5854;\n  --text-quiet: #656360;\n  --on-ink: #ffffff;\n  --line: rgba(26, 26, 26, 0.14);\n  --fill: rgba(26, 26, 26, 0.07);\n  --hover: rgba(26, 26, 26, 0.05);\n  --track: rgba(26, 26, 26, 0.08);\n  --live: #388e67;\n  --on-live: #10231a;\n  --good: #2a7047;\n  --bad: #ad3e2d;\n  --seam: #5568ea;\n  --chart-1: #8f8b86;\n  --chart-2: #5a7596;\n  --chart-3: #3d8a5c;\n  --chart-4: #b98a3a;\n  --accent-azul: #3881d6;\n  --accent-menta: #388e67;\n  --accent-lavanda: #866de0;\n  --accent-durazno: #cd5f1f;\n  --accent-rosa: #d74c88;\n  --shadow-lift: 0 1px 3px rgba(26, 26, 26, 0.14);\n  --backdrop-base: #f1ede8;\n  --backdrop-top: #ddd4c7;\n  --backdrop-arch: #a99980;\n  --backdrop-arch-fade: #c8baa6a6;\n  --backdrop-rim: #ffffff8c;\n  --backdrop-fade-end: 65%;\n  --backdrop-arch-width: 210%;\n  --backdrop-arch-height: 65cqh;\n  --backdrop-arch-position: top;\n  --backdrop-color-direction: top;\n  --backdrop-motion: breathe;\n  --backdrop-motion-duration: 24s;\n  --field-label-mode: label;\n  --backdrop-ink: #6b6255;\n  --frame-line: var(--line);\n  --frame-edge: 1px;\n  --frame-blur: none;\n}\n@media (prefers-color-scheme: light) {\n  :root:not([data-theme=\"noche\"]) {\n    color-scheme: light;\n    --ground-top: #f4f4f2;\n    --ground-mid: #ebebe8;\n    --ground-low: #dfe0de;\n    --paper: #f5f5f5;\n    --panel: #fafafa;\n    --surface: #ffffff;\n    --text: #1a1a1a;\n    --text-soft: #5a5854;\n    --text-quiet: #656360;\n    --on-ink: #ffffff;\n    --line: rgba(26, 26, 26, 0.14);\n    --fill: rgba(26, 26, 26, 0.07);\n    --hover: rgba(26, 26, 26, 0.05);\n    --track: rgba(26, 26, 26, 0.08);\n    --live: #388e67;\n    --on-live: #10231a;\n    --good: #2a7047;\n    --bad: #ad3e2d;\n    --seam: #5568ea;\n    --chart-1: #8f8b86;\n    --chart-2: #5a7596;\n    --chart-3: #3d8a5c;\n    --chart-4: #b98a3a;\n    --accent-azul: #3881d6;\n    --accent-menta: #388e67;\n    --accent-lavanda: #866de0;\n    --accent-durazno: #cd5f1f;\n    --accent-rosa: #d74c88;\n    --shadow-lift: 0 1px 3px rgba(26, 26, 26, 0.14);\n    --backdrop-base: #f1ede8;\n    --backdrop-top: #ddd4c7;\n    --backdrop-arch: #a99980;\n    --backdrop-arch-fade: #c8baa6a6;\n    --backdrop-rim: #ffffff8c;\n    --backdrop-fade-end: 65%;\n    --backdrop-arch-width: 210%;\n    --backdrop-arch-height: 65cqh;\n    --backdrop-arch-position: top;\n    --backdrop-color-direction: top;\n    --backdrop-motion: breathe;\n    --backdrop-motion-duration: 24s;\n    --field-label-mode: label;\n    --backdrop-ink: #6b6255;\n    --frame-line: var(--line);\n    --frame-edge: 1px;\n    --frame-blur: none;\n  }\n}\n[data-surface=\"glass\"], [data-surface=\"glass\"] [data-theme=\"noche\"] {\n  --frame-line: transparent;\n  --frame-edge: 0px;\n  --frame-line-hover: transparent;\n  --frame-blur: blur(20px) saturate(1.25);\n  --frame-fill: color-mix(in oklab, #ffffff 3.5%, transparent);\n  --frame-fill-hover: color-mix(in oklab, #ffffff 6%, transparent);\n  --frame-fill-float: color-mix(in oklab, #141416 42%, transparent);\n}\n[data-surface=\"glass\"][data-theme=\"dia\"], [data-surface=\"glass\"] [data-theme=\"dia\"] {\n  --frame-line: transparent;\n  --frame-edge: 0px;\n  --frame-line-hover: transparent;\n  --frame-blur: blur(20px) saturate(1.25);\n  --frame-fill: color-mix(in oklab, #ffffff 52%, transparent);\n  --frame-fill-hover: color-mix(in oklab, #ffffff 70%, transparent);\n  --frame-fill-float: color-mix(in oklab, #ffffff 80%, transparent);\n}\n@media (prefers-color-scheme: light) {\n  [data-surface=\"glass\"]:not([data-theme=\"noche\"]) {\n    --frame-line: transparent;\n    --frame-edge: 0px;\n    --frame-line-hover: transparent;\n    --frame-blur: blur(20px) saturate(1.25);\n    --frame-fill: color-mix(in oklab, #ffffff 52%, transparent);\n    --frame-fill-hover: color-mix(in oklab, #ffffff 70%, transparent);\n    --frame-fill-float: color-mix(in oklab, #ffffff 80%, transparent);\n  }\n}\n:root {\n  --space-2: 0.125rem;\n  --space-6: 0.375rem;\n  --space-8: 0.5rem;\n  --space-12: 0.75rem;\n  --space-14: 0.875rem;\n  --space-20: 1.25rem;\n  --space-28: 1.75rem;\n  --space-40: 2.5rem;\n  --space-56: 3.5rem;\n  --space-72: 4.5rem;\n  --radius-row: 8px;\n  --radius-row-lg: 10px;\n  --radius-chip: 12px;\n  --radius-pill: 999px;\n  --side-width: 248px;\n  --main-width: 760px;\n  --lead-width: 520px;\n  --avatar: 34px;\n  --dot: 7px;\n  --call-button: 64px;\n  --menu-glyph: 26px;\n  --font-sans: \"PP Neue Montreal\", \"Inter\", \"Helvetica Neue\", Helvetica, Arial, sans-serif;\n  --font-mono: ui-monospace, Menlo, monospace;\n  --gr-text-caption2: max(11px, 0.6875rem);\n  --gr-text-caption: max(11px, 0.6875rem);\n  --gr-text-footnote: max(11px, 0.75rem);\n  --gr-text-subhead: max(11px, 0.8125rem);\n  --gr-text-callout: 0.875rem;\n  --gr-text-body: 0.9375rem;\n  --gr-text-headline: 1rem;\n  --gr-text-title3: 1.0625rem;\n  --gr-text-title2: 1.375rem;\n  --gr-text-title1: 1.625rem;\n  --gr-text-large-title: 2.125rem;\n  --gr-leading-caption2: 1.182;\n  --gr-leading-caption: 1.333;\n  --gr-leading-footnote: 1.385;\n  --gr-leading-subhead: 1.333;\n  --gr-leading-callout: 1.312;\n  --gr-leading-body: 1.294;\n  --gr-leading-headline: 1.294;\n  --gr-leading-title3: 1.25;\n  --gr-leading-title2: 1.273;\n  --gr-leading-title1: 1.214;\n  --gr-leading-large-title: 1.206;\n  --gr-text-input-min: 0px;\n  --gr-touch-target: 44px;\n  --focus-ring: 2px solid var(--text);\n  --focus-offset: 2px;\n  --ease: cubic-bezier(.2, .7, .2, 1);\n  --dur-fast: 180ms;\n  --dur-base: 250ms;\n}\n/* Touch: the phone's own text size is the base (Dynamic Type through -apple-system-body on iOS and iPadOS; 106.25% = 17px\n   elsewhere, which follows Android's font scale). Zero specificity, so a page that sets its own root font wins. */\n@media (pointer: coarse) {\n  :where(:root) {\n    font-size: 106.25%;\n    font: -apple-system-body;\n    font-family: var(--font-sans);\n    -webkit-text-size-adjust: 100%;\n    text-size-adjust: 100%;\n  }\n  :root {\n    --gr-text-caption2: max(11px, calc(11rem / 17));\n    --gr-text-caption: max(11px, calc(12rem / 17));\n    --gr-text-footnote: max(11px, calc(13rem / 17));\n    --gr-text-subhead: calc(15rem / 17);\n    --gr-text-callout: calc(16rem / 17);\n    --gr-text-body: calc(17rem / 17);\n    --gr-text-headline: calc(17rem / 17);\n    --gr-text-title3: calc(20rem / 17);\n    --gr-text-title2: calc(22rem / 17);\n    --gr-text-title1: calc(28rem / 17);\n    --gr-text-large-title: calc(34rem / 17);\n    --gr-text-input-min: 16px;\n  }\n}\n\nhtml { background: var(--paper); }\nbody { margin: 0; color: var(--text); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }\n.page { min-height: 100vh; min-height: 100dvh; box-sizing: border-box; padding: 28px 20px; display: grid;\n  grid-template-rows: auto 1fr auto; justify-items: center; gap: 24px; }\n.brand { font-size: 13px; font-weight: 300; letter-spacing: .32em; text-transform: uppercase; padding-left: .32em; }\nmain { align-self: center; box-sizing: border-box; width: 100%; max-width: var(--lead-width, 520px); min-width: 0;\n  overflow-wrap: anywhere; text-align: center; }\n.footer { font-size: 11px; font-weight: 300; letter-spacing: .08em; color: var(--text-quiet); }\nh1 { margin: 0 0 18px; font-size: clamp(30px, 5vw, 44px); font-weight: 300; line-height: 1.1; letter-spacing: -.01em; }\np { margin: 0 0 12px; font-size: 16px; font-weight: 300; line-height: 1.6; color: var(--text-soft); }\np.error { color: var(--bad); }\nform { display: grid; gap: 0; margin-top: 28px; text-align: left; }\nlabel { display: block; margin: 20px 0 8px; font-size: 11px; font-weight: 300; letter-spacing: .12em;\n  text-transform: uppercase; color: var(--text-soft); }\ninput { box-sizing: border-box; width: 100%; padding: 8px 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0;\n  background: none; color: var(--text); font: inherit; font-size: 16px; font-weight: 300; outline: none; }\ninput:focus { border-bottom-color: var(--text); }\n.actions { display: flex; flex-direction: row-reverse; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 32px; }\nbutton, .button { display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: var(--radius-pill, 999px);\n  padding: 7px 20px; font: inherit; font-size: 13px; font-weight: 400; letter-spacing: .02em; cursor: pointer;\n  text-decoration: none; white-space: nowrap; }\n.primary { background: var(--text); color: var(--on-ink); }\n.primary:hover { opacity: .85; }\n.quiet { background: none; color: var(--text-soft); font-weight: 300; }\n.quiet:hover { color: var(--text); }\na { color: var(--text); }\n:focus-visible { outline: var(--focus-ring, 2px solid currentColor); outline-offset: var(--focus-offset, 2px); }\ncode { font-family: var(--font-mono); font-size: 13px; }\n</style></head><body><div class=\"page\"><header class=\"brand\">ECH0</header><main><h1>Nothing here</h1>\n<p>ECH0 has no artifact at this address (habit-tracker).</p>\n<div class=\"actions\"><a class=\"button quiet\" href=\"https://ana.nix-ai.com/ech0/handoff?artifact=habit-tracker&amp;path=%2F&amp;form=flat\">Owner? Open it with ECH0</a></div>\n</main><footer class=\"footer\">by NIX</footer></div></body></html>"
+  }
+ },
+ "the web: the router's form": {
+  "status": "HTTP/1.1 200 OK",
+  "headers": [
+   [
+    "Content-Type",
+    "text/html; charset=utf-8"
+   ],
+   [
+    "Content-Length",
+    "12"
+   ],
+   [
+    "X-Content-Type-Options",
+    "nosniff"
+   ],
+   [
+    "Cache-Control",
+    "no-cache"
+   ],
+   [
+    "Vary",
+    "Sec-Fetch-Dest"
+   ],
+   [
+    "Connection",
+    "close"
+   ]
+  ],
+  "body": {
+   "text": "<p>site</p>\n"
+  }
+ },
+ "the web: a nested name": {
+  "status": "HTTP/1.1 404 Not Found",
+  "headers": [
+   [
+    "Content-Type",
+    "text/html; charset=utf-8"
+   ],
+   [
+    "Content-Length",
+    "10517"
+   ],
+   [
+    "Cache-Control",
+    "no-store"
+   ],
+   [
+    "X-Content-Type-Options",
+    "nosniff"
+   ],
+   [
+    "Content-Security-Policy",
+    "default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; connect-src 'self'"
+   ],
+   [
+    "Vary",
+    "Sec-Fetch-Dest"
+   ],
+   [
+    "Connection",
+    "close"
+   ]
+  ],
+  "body": {
+   "text": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Nothing here · ECH0</title><style>/* Graphite tokens — generated from tokens/tokens.json. Do not edit by hand. */\n:root, [data-theme=\"noche\"] {\n  color-scheme: dark;\n  --ground-top: #1b1c1e;\n  --ground-mid: #141516;\n  --ground-low: #0e0f10;\n  --paper: #101010;\n  --panel: #161616;\n  --surface: #1a1a1a;\n  --text: #f4f3f1;\n  --text-soft: #c0beba;\n  --text-quiet: #9a9894;\n  --on-ink: #131312;\n  --line: rgba(244, 243, 241, 0.14);\n  --fill: rgba(244, 243, 241, 0.07);\n  --hover: rgba(244, 243, 241, 0.05);\n  --track: rgba(244, 243, 241, 0.08);\n  --live: #86cfae;\n  --on-live: #10231a;\n  --good: #7cc79a;\n  --bad: #e48b78;\n  --seam: #758af0;\n  --chart-1: #807c78;\n  --chart-2: #86a7cc;\n  --chart-3: #7cc79a;\n  --chart-4: #e0b768;\n  --accent-azul: #8fb8e8;\n  --accent-menta: #86cfae;\n  --accent-lavanda: #b4a5ec;\n  --accent-durazno: #eeb28f;\n  --accent-rosa: #eba6c4;\n  --shadow-lift: none;\n  --backdrop-base: #000000;\n  --backdrop-top: #2e2922;\n  --backdrop-arch: #7f735d;\n  --backdrop-arch-fade: #564e4199;\n  --backdrop-rim: #d2c6b459;\n  --backdrop-fade-end: 65%;\n  --backdrop-arch-width: 210%;\n  --backdrop-arch-height: 65cqh;\n  --backdrop-arch-position: top;\n  --backdrop-color-direction: top;\n  --backdrop-motion: breathe;\n  --backdrop-motion-duration: 24s;\n  --field-label-mode: label;\n  --backdrop-ink: #2a251fcc;\n  --frame-line: var(--line);\n  --frame-edge: 1px;\n  --frame-blur: none;\n}\n[data-theme=\"dia\"] {\n  color-scheme: light;\n  --ground-top: #f4f4f2;\n  --ground-mid: #ebebe8;\n  --ground-low: #dfe0de;\n  --paper: #f5f5f5;\n  --panel: #fafafa;\n  --surface: #ffffff;\n  --text: #1a1a1a;\n  --text-soft: #5a5854;\n  --text-quiet: #656360;\n  --on-ink: #ffffff;\n  --line: rgba(26, 26, 26, 0.14);\n  --fill: rgba(26, 26, 26, 0.07);\n  --hover: rgba(26, 26, 26, 0.05);\n  --track: rgba(26, 26, 26, 0.08);\n  --live: #388e67;\n  --on-live: #10231a;\n  --good: #2a7047;\n  --bad: #ad3e2d;\n  --seam: #5568ea;\n  --chart-1: #8f8b86;\n  --chart-2: #5a7596;\n  --chart-3: #3d8a5c;\n  --chart-4: #b98a3a;\n  --accent-azul: #3881d6;\n  --accent-menta: #388e67;\n  --accent-lavanda: #866de0;\n  --accent-durazno: #cd5f1f;\n  --accent-rosa: #d74c88;\n  --shadow-lift: 0 1px 3px rgba(26, 26, 26, 0.14);\n  --backdrop-base: #f1ede8;\n  --backdrop-top: #ddd4c7;\n  --backdrop-arch: #a99980;\n  --backdrop-arch-fade: #c8baa6a6;\n  --backdrop-rim: #ffffff8c;\n  --backdrop-fade-end: 65%;\n  --backdrop-arch-width: 210%;\n  --backdrop-arch-height: 65cqh;\n  --backdrop-arch-position: top;\n  --backdrop-color-direction: top;\n  --backdrop-motion: breathe;\n  --backdrop-motion-duration: 24s;\n  --field-label-mode: label;\n  --backdrop-ink: #6b6255;\n  --frame-line: var(--line);\n  --frame-edge: 1px;\n  --frame-blur: none;\n}\n@media (prefers-color-scheme: light) {\n  :root:not([data-theme=\"noche\"]) {\n    color-scheme: light;\n    --ground-top: #f4f4f2;\n    --ground-mid: #ebebe8;\n    --ground-low: #dfe0de;\n    --paper: #f5f5f5;\n    --panel: #fafafa;\n    --surface: #ffffff;\n    --text: #1a1a1a;\n    --text-soft: #5a5854;\n    --text-quiet: #656360;\n    --on-ink: #ffffff;\n    --line: rgba(26, 26, 26, 0.14);\n    --fill: rgba(26, 26, 26, 0.07);\n    --hover: rgba(26, 26, 26, 0.05);\n    --track: rgba(26, 26, 26, 0.08);\n    --live: #388e67;\n    --on-live: #10231a;\n    --good: #2a7047;\n    --bad: #ad3e2d;\n    --seam: #5568ea;\n    --chart-1: #8f8b86;\n    --chart-2: #5a7596;\n    --chart-3: #3d8a5c;\n    --chart-4: #b98a3a;\n    --accent-azul: #3881d6;\n    --accent-menta: #388e67;\n    --accent-lavanda: #866de0;\n    --accent-durazno: #cd5f1f;\n    --accent-rosa: #d74c88;\n    --shadow-lift: 0 1px 3px rgba(26, 26, 26, 0.14);\n    --backdrop-base: #f1ede8;\n    --backdrop-top: #ddd4c7;\n    --backdrop-arch: #a99980;\n    --backdrop-arch-fade: #c8baa6a6;\n    --backdrop-rim: #ffffff8c;\n    --backdrop-fade-end: 65%;\n    --backdrop-arch-width: 210%;\n    --backdrop-arch-height: 65cqh;\n    --backdrop-arch-position: top;\n    --backdrop-color-direction: top;\n    --backdrop-motion: breathe;\n    --backdrop-motion-duration: 24s;\n    --field-label-mode: label;\n    --backdrop-ink: #6b6255;\n    --frame-line: var(--line);\n    --frame-edge: 1px;\n    --frame-blur: none;\n  }\n}\n[data-surface=\"glass\"], [data-surface=\"glass\"] [data-theme=\"noche\"] {\n  --frame-line: transparent;\n  --frame-edge: 0px;\n  --frame-line-hover: transparent;\n  --frame-blur: blur(20px) saturate(1.25);\n  --frame-fill: color-mix(in oklab, #ffffff 3.5%, transparent);\n  --frame-fill-hover: color-mix(in oklab, #ffffff 6%, transparent);\n  --frame-fill-float: color-mix(in oklab, #141416 42%, transparent);\n}\n[data-surface=\"glass\"][data-theme=\"dia\"], [data-surface=\"glass\"] [data-theme=\"dia\"] {\n  --frame-line: transparent;\n  --frame-edge: 0px;\n  --frame-line-hover: transparent;\n  --frame-blur: blur(20px) saturate(1.25);\n  --frame-fill: color-mix(in oklab, #ffffff 52%, transparent);\n  --frame-fill-hover: color-mix(in oklab, #ffffff 70%, transparent);\n  --frame-fill-float: color-mix(in oklab, #ffffff 80%, transparent);\n}\n@media (prefers-color-scheme: light) {\n  [data-surface=\"glass\"]:not([data-theme=\"noche\"]) {\n    --frame-line: transparent;\n    --frame-edge: 0px;\n    --frame-line-hover: transparent;\n    --frame-blur: blur(20px) saturate(1.25);\n    --frame-fill: color-mix(in oklab, #ffffff 52%, transparent);\n    --frame-fill-hover: color-mix(in oklab, #ffffff 70%, transparent);\n    --frame-fill-float: color-mix(in oklab, #ffffff 80%, transparent);\n  }\n}\n:root {\n  --space-2: 0.125rem;\n  --space-6: 0.375rem;\n  --space-8: 0.5rem;\n  --space-12: 0.75rem;\n  --space-14: 0.875rem;\n  --space-20: 1.25rem;\n  --space-28: 1.75rem;\n  --space-40: 2.5rem;\n  --space-56: 3.5rem;\n  --space-72: 4.5rem;\n  --radius-row: 8px;\n  --radius-row-lg: 10px;\n  --radius-chip: 12px;\n  --radius-pill: 999px;\n  --side-width: 248px;\n  --main-width: 760px;\n  --lead-width: 520px;\n  --avatar: 34px;\n  --dot: 7px;\n  --call-button: 64px;\n  --menu-glyph: 26px;\n  --font-sans: \"PP Neue Montreal\", \"Inter\", \"Helvetica Neue\", Helvetica, Arial, sans-serif;\n  --font-mono: ui-monospace, Menlo, monospace;\n  --gr-text-caption2: max(11px, 0.6875rem);\n  --gr-text-caption: max(11px, 0.6875rem);\n  --gr-text-footnote: max(11px, 0.75rem);\n  --gr-text-subhead: max(11px, 0.8125rem);\n  --gr-text-callout: 0.875rem;\n  --gr-text-body: 0.9375rem;\n  --gr-text-headline: 1rem;\n  --gr-text-title3: 1.0625rem;\n  --gr-text-title2: 1.375rem;\n  --gr-text-title1: 1.625rem;\n  --gr-text-large-title: 2.125rem;\n  --gr-leading-caption2: 1.182;\n  --gr-leading-caption: 1.333;\n  --gr-leading-footnote: 1.385;\n  --gr-leading-subhead: 1.333;\n  --gr-leading-callout: 1.312;\n  --gr-leading-body: 1.294;\n  --gr-leading-headline: 1.294;\n  --gr-leading-title3: 1.25;\n  --gr-leading-title2: 1.273;\n  --gr-leading-title1: 1.214;\n  --gr-leading-large-title: 1.206;\n  --gr-text-input-min: 0px;\n  --gr-touch-target: 44px;\n  --focus-ring: 2px solid var(--text);\n  --focus-offset: 2px;\n  --ease: cubic-bezier(.2, .7, .2, 1);\n  --dur-fast: 180ms;\n  --dur-base: 250ms;\n}\n/* Touch: the phone's own text size is the base (Dynamic Type through -apple-system-body on iOS and iPadOS; 106.25% = 17px\n   elsewhere, which follows Android's font scale). Zero specificity, so a page that sets its own root font wins. */\n@media (pointer: coarse) {\n  :where(:root) {\n    font-size: 106.25%;\n    font: -apple-system-body;\n    font-family: var(--font-sans);\n    -webkit-text-size-adjust: 100%;\n    text-size-adjust: 100%;\n  }\n  :root {\n    --gr-text-caption2: max(11px, calc(11rem / 17));\n    --gr-text-caption: max(11px, calc(12rem / 17));\n    --gr-text-footnote: max(11px, calc(13rem / 17));\n    --gr-text-subhead: calc(15rem / 17);\n    --gr-text-callout: calc(16rem / 17);\n    --gr-text-body: calc(17rem / 17);\n    --gr-text-headline: calc(17rem / 17);\n    --gr-text-title3: calc(20rem / 17);\n    --gr-text-title2: calc(22rem / 17);\n    --gr-text-title1: calc(28rem / 17);\n    --gr-text-large-title: calc(34rem / 17);\n    --gr-text-input-min: 16px;\n  }\n}\n\nhtml { background: var(--paper); }\nbody { margin: 0; color: var(--text); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }\n.page { min-height: 100vh; min-height: 100dvh; box-sizing: border-box; padding: 28px 20px; display: grid;\n  grid-template-rows: auto 1fr auto; justify-items: center; gap: 24px; }\n.brand { font-size: 13px; font-weight: 300; letter-spacing: .32em; text-transform: uppercase; padding-left: .32em; }\nmain { align-self: center; box-sizing: border-box; width: 100%; max-width: var(--lead-width, 520px); min-width: 0;\n  overflow-wrap: anywhere; text-align: center; }\n.footer { font-size: 11px; font-weight: 300; letter-spacing: .08em; color: var(--text-quiet); }\nh1 { margin: 0 0 18px; font-size: clamp(30px, 5vw, 44px); font-weight: 300; line-height: 1.1; letter-spacing: -.01em; }\np { margin: 0 0 12px; font-size: 16px; font-weight: 300; line-height: 1.6; color: var(--text-soft); }\np.error { color: var(--bad); }\nform { display: grid; gap: 0; margin-top: 28px; text-align: left; }\nlabel { display: block; margin: 20px 0 8px; font-size: 11px; font-weight: 300; letter-spacing: .12em;\n  text-transform: uppercase; color: var(--text-soft); }\ninput { box-sizing: border-box; width: 100%; padding: 8px 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0;\n  background: none; color: var(--text); font: inherit; font-size: 16px; font-weight: 300; outline: none; }\ninput:focus { border-bottom-color: var(--text); }\n.actions { display: flex; flex-direction: row-reverse; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 32px; }\nbutton, .button { display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: var(--radius-pill, 999px);\n  padding: 7px 20px; font: inherit; font-size: 13px; font-weight: 400; letter-spacing: .02em; cursor: pointer;\n  text-decoration: none; white-space: nowrap; }\n.primary { background: var(--text); color: var(--on-ink); }\n.primary:hover { opacity: .85; }\n.quiet { background: none; color: var(--text-soft); font-weight: 300; }\n.quiet:hover { color: var(--text); }\na { color: var(--text); }\n:focus-visible { outline: var(--focus-ring, 2px solid currentColor); outline-offset: var(--focus-offset, 2px); }\ncode { font-family: var(--font-mono); font-size: 13px; }\n</style></head><body><div class=\"page\"><header class=\"brand\">ECH0</header><main><h1>Nothing here</h1>\n<p>ECH0 has no artifact at this address.</p>\n</main><footer class=\"footer\">by NIX</footer></div></body></html>"
+  }
+ },
+ "the local network: a folder artifact": {
+  "status": "HTTP/1.1 404 Not Found",
+  "headers": [
+   [
+    "Content-Type",
+    "text/plain; charset=utf-8"
+   ],
+   [
+    "Content-Length",
+    "18"
+   ],
+   [
+    "Connection",
+    "close"
+   ]
+  ],
+  "body": {
+   "text": "No existe esa app."
+  }
+ },
+ "path mode: the app": {
+  "status": "HTTP/1.0 200 OK",
+  "headers": [
+   [
+    "Content-Type",
+    "text/plain; charset=utf-8"
+   ],
+   [
+    "Content-Length",
+    "17"
+   ],
+   [
+    "Connection",
+    "close"
+   ],
+   [
+    "Content-Security-Policy",
+    "sandbox allow-scripts allow-forms allow-popups allow-modals allow-downloads allow-same-origin"
+   ],
+   [
+    "Access-Control-Allow-Origin",
+    "*"
+   ],
+   [
+    "X-Content-Type-Options",
+    "nosniff"
+   ],
+   [
+    "Referrer-Policy",
+    "no-referrer"
+   ]
+  ],
+  "body": {
+   "text": "app at /app/eco/x"
+  }
+ }
+}

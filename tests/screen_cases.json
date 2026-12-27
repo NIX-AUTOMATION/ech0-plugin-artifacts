@@ -1,0 +1,454 @@
+{
+ "devices": {
+  "here": "00000000000000000000000000000001",
+  "office": "00000000000000000000000000000002",
+  "laptop": "00000000000000000000000000000003",
+  "ana": "00000000000000000000000000000004"
+ },
+ "artifacts": {
+  "local": {
+   "artifacts": [
+    {
+     "name": "plan",
+     "title": "Plan del trimestre",
+     "kind": "folder",
+     "public": false,
+     "modified": 1700000000,
+     "group": "g1"
+    },
+    {
+     "name": "notas",
+     "title": "Notas",
+     "kind": "folder",
+     "public": true,
+     "modified": 1700000000,
+     "pinned": true
+    },
+    {
+     "name": "informe",
+     "title": "Informe",
+     "kind": "folder",
+     "public": false,
+     "modified": 1700000000
+    },
+    {
+     "name": "foto.png",
+     "title": "",
+     "kind": "file",
+     "public": false,
+     "modified": 1700000000
+    }
+   ],
+   "groups": [
+    {
+     "id": "g1",
+     "name": "Clientes",
+     "count": 1
+    }
+   ],
+   "apps": []
+  },
+  "answers": {
+   "one": {
+    "devices": [
+     {
+      "device": "00000000000000000000000000000001",
+      "name": "Estudio",
+      "relation": "own",
+      "here": true,
+      "on": true,
+      "state": "live",
+      "as_of": null,
+      "items": [
+       {
+        "id": "plan",
+        "title": "Plan del trimestre",
+        "scope": "all"
+       },
+       {
+        "id": "notas",
+        "title": "Notas",
+        "scope": "all"
+       },
+       {
+        "id": "informe",
+        "title": "Informe",
+        "scope": "here"
+       }
+      ]
+     }
+    ]
+   },
+   "three": {
+    "devices": [
+     {
+      "device": "00000000000000000000000000000001",
+      "name": "Estudio",
+      "relation": "own",
+      "here": true,
+      "on": true,
+      "state": "live",
+      "as_of": null,
+      "items": [
+       {
+        "id": "plan",
+        "title": "Plan del trimestre",
+        "scope": "all"
+       },
+       {
+        "id": "notas",
+        "title": "Notas",
+        "scope": "all"
+       },
+       {
+        "id": "informe",
+        "title": "Informe",
+        "scope": "here"
+       }
+      ]
+     },
+     {
+      "device": "00000000000000000000000000000002",
+      "name": "Oficina",
+      "relation": "own",
+      "here": false,
+      "on": true,
+      "state": "live",
+      "as_of": null,
+      "items": [
+       {
+        "id": "plan",
+        "title": "Plan del trimestre",
+        "scope": "all"
+       },
+       {
+        "id": "notas",
+        "title": "Notas",
+        "scope": "all"
+       },
+       {
+        "id": "presupuesto",
+        "title": "Presupuesto 2027",
+        "scope": "here"
+       }
+      ]
+     },
+     {
+      "device": "00000000000000000000000000000003",
+      "name": "Portátil",
+      "relation": "own",
+      "here": false,
+      "on": false,
+      "state": "last_known",
+      "as_of": "2026-12-12T18:30:00Z",
+      "items": [
+       {
+        "id": "plan",
+        "title": "Plan del trimestre",
+        "scope": "all"
+       },
+       {
+        "id": "viaje",
+        "title": "Viaje a Ponce",
+        "scope": "here"
+       }
+      ]
+     }
+    ]
+   },
+   "shared": {
+    "devices": [
+     {
+      "device": "00000000000000000000000000000001",
+      "name": "Estudio",
+      "relation": "own",
+      "here": true,
+      "on": true,
+      "state": "live",
+      "as_of": null,
+      "items": [
+       {
+        "id": "plan",
+        "title": "Plan del trimestre",
+        "scope": "all"
+       },
+       {
+        "id": "notas",
+        "title": "Notas",
+        "scope": "all"
+       },
+       {
+        "id": "informe",
+        "title": "Informe",
+        "scope": "here"
+       }
+      ]
+     },
+     {
+      "device": "00000000000000000000000000000004",
+      "name": "Casa",
+      "relation": "shared",
+      "here": false,
+      "on": true,
+      "state": "live",
+      "as_of": null,
+      "items": [
+       {
+        "id": "receta",
+        "title": "Recetas de la abuela",
+        "scope": null
+       }
+      ],
+      "owner": "ana",
+      "owner_name": "Ana Prueba"
+     }
+    ]
+   },
+   "unavailable": {
+    "devices": [
+     {
+      "device": "00000000000000000000000000000001",
+      "name": "Estudio",
+      "relation": "own",
+      "here": true,
+      "on": true,
+      "state": "live",
+      "as_of": null,
+      "items": [
+       {
+        "id": "plan",
+        "title": "Plan del trimestre",
+        "scope": "all"
+       }
+      ]
+     },
+     {
+      "device": "00000000000000000000000000000003",
+      "name": "Portátil",
+      "relation": "own",
+      "here": false,
+      "on": false,
+      "state": "unavailable",
+      "as_of": null,
+      "items": []
+     }
+    ]
+   }
+  }
+ },
+ "plugins": {
+  "local": {
+   "packages": [
+    {
+     "name": "memory",
+     "type": "plugin",
+     "title": {
+      "es": "Memoria",
+      "en": "Memory"
+     },
+     "summary": {
+      "es": "Recuerda lo tuyo",
+      "en": "Remembers yours"
+     },
+     "author": "nix",
+     "installed": true
+    },
+    {
+     "name": "agent",
+     "type": "plugin",
+     "title": {
+      "es": "Agente",
+      "en": "Agent"
+     },
+     "summary": {
+      "es": "Tu IA",
+      "en": "Your AI"
+     },
+     "author": "nix",
+     "installed": true
+    },
+    {
+     "name": "hecho-aqui",
+     "type": "plugin",
+     "title": {
+      "es": "Hecho aquí",
+      "en": "Made here"
+     },
+     "summary": {
+      "es": "Mío",
+      "en": "Mine"
+     },
+     "author": "nix",
+     "installed": true
+    }
+   ]
+  },
+  "answers": {
+   "one": {
+    "devices": [
+     {
+      "device": "00000000000000000000000000000001",
+      "name": "Estudio",
+      "relation": "own",
+      "here": true,
+      "on": true,
+      "state": "live",
+      "as_of": null,
+      "items": [
+       {
+        "id": "memory",
+        "title": "Memoria",
+        "scope": "all"
+       },
+       {
+        "id": "agent",
+        "title": "Agente",
+        "scope": "all"
+       }
+      ]
+     }
+    ]
+   },
+   "three": {
+    "devices": [
+     {
+      "device": "00000000000000000000000000000001",
+      "name": "Estudio",
+      "relation": "own",
+      "here": true,
+      "on": true,
+      "state": "live",
+      "as_of": null,
+      "items": [
+       {
+        "id": "memory",
+        "title": "Memoria",
+        "scope": "all"
+       },
+       {
+        "id": "agent",
+        "title": "Agente",
+        "scope": "all"
+       }
+      ]
+     },
+     {
+      "device": "00000000000000000000000000000002",
+      "name": "Oficina",
+      "relation": "own",
+      "here": false,
+      "on": true,
+      "state": "live",
+      "as_of": null,
+      "items": [
+       {
+        "id": "memory",
+        "title": "Memoria",
+        "scope": "all"
+       },
+       {
+        "id": "agent",
+        "title": "Agente",
+        "scope": "all"
+       },
+       {
+        "id": "vault",
+        "title": "Bóveda",
+        "scope": "here"
+       }
+      ]
+     },
+     {
+      "device": "00000000000000000000000000000003",
+      "name": "Portátil",
+      "relation": "own",
+      "here": false,
+      "on": false,
+      "state": "last_known",
+      "as_of": "2026-12-12T18:30:00Z",
+      "items": [
+       {
+        "id": "memory",
+        "title": "Memoria",
+        "scope": "all"
+       }
+      ]
+     }
+    ]
+   },
+   "shared": {
+    "devices": [
+     {
+      "device": "00000000000000000000000000000001",
+      "name": "Estudio",
+      "relation": "own",
+      "here": true,
+      "on": true,
+      "state": "live",
+      "as_of": null,
+      "items": [
+       {
+        "id": "memory",
+        "title": "Memoria",
+        "scope": "all"
+       },
+       {
+        "id": "agent",
+        "title": "Agente",
+        "scope": "all"
+       }
+      ]
+     },
+     {
+      "device": "00000000000000000000000000000004",
+      "name": "Casa",
+      "relation": "shared",
+      "here": false,
+      "on": true,
+      "state": "live",
+      "as_of": null,
+      "items": [
+       {
+        "id": "energy",
+        "title": "Energía",
+        "scope": null
+       }
+      ],
+      "owner": "ana",
+      "owner_name": "Ana Prueba"
+     }
+    ]
+   },
+   "unavailable": {
+    "devices": [
+     {
+      "device": "00000000000000000000000000000001",
+      "name": "Estudio",
+      "relation": "own",
+      "here": true,
+      "on": true,
+      "state": "live",
+      "as_of": null,
+      "items": [
+       {
+        "id": "memory",
+        "title": "Memoria",
+        "scope": "all"
+       }
+      ]
+     },
+     {
+      "device": "00000000000000000000000000000003",
+      "name": "Portátil",
+      "relation": "own",
+      "here": false,
+      "on": false,
+      "state": "unavailable",
+      "as_of": null,
+      "items": []
+     }
+    ]
+   }
+  }
+ }
+}

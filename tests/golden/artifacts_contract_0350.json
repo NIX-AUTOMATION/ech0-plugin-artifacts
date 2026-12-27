@@ -1,0 +1,384 @@
+{
+ "GET /artifacts": {
+  "status": 200,
+  "headers": [
+   [
+    "Content-Type",
+    "application/json; charset=utf-8"
+   ]
+  ],
+  "body": {
+   "text": "[{\"name\": \"datos.json\", \"kind\": \"file\", \"size\": 9, \"modified\": \"<clock>\", \"viewable\": false, \"pinned\": false, \"group\": null}, {\"name\": \"nota.html\", \"kind\": \"file\", \"size\": 14, \"modified\": \"<clock>\", \"viewable\": true, \"pinned\": false, \"group\": null}, {\"name\": \"leak\", \"title\": \"Leak\", \"kind\": \"folder\", \"runtime\": \"static\", \"size\": 67, \"modified\": \"<clock>\", \"viewable\": true, \"manifest_error\": null, \"address\": \"http://leak.localhost:8767/\", \"lan_address\": null, \"public\": false, \"scan\": null, \"web_url\": \"https://ana.nix-ai.com/ech0/handoff?artifact=leak&path=%2F&form=flat\", \"public_address\": null, \"remote_url\": \"https://ana.nix-ai.com/ech0/handoff?artifact=leak&path=%2F&form=flat\", \"presenting\": false, \"pinned\": false, \"group\": null}, {\"name\": \"site\", \"title\": \"Site\", \"kind\": \"folder\", \"runtime\": \"static\", \"size\": 49, \"modified\": \"<clock>\", \"viewable\": true, \"manifest_error\": null, \"address\": \"http://site.localhost:8767/\", \"lan_address\": null, \"public\": false, \"scan\": null, \"web_url\": \"https://ana.nix-ai.com/ech0/handoff?artifact=site&path=%2F&form=flat\", \"public_address\": null, \"remote_url\": \"https://ana.nix-ai.com/ech0/handoff?artifact=site&path=%2F&form=flat\", \"presenting\": false, \"pinned\": false, \"group\": null}]"
+  }
+ },
+ "artifacts.list": {
+  "status": 200,
+  "headers": [
+   [
+    "Content-Type",
+    "application/json; charset=utf-8"
+   ]
+  ],
+  "body": {
+   "text": "{\"contract\": \"nix.artifacts\", \"version\": 1, \"result\": [{\"name\": \"datos.json\", \"kind\": \"file\", \"size\": 9, \"modified\": \"<clock>\", \"viewable\": false, \"pinned\": false, \"group\": null}, {\"name\": \"nota.html\", \"kind\": \"file\", \"size\": 14, \"modified\": \"<clock>\", \"viewable\": true, \"pinned\": false, \"group\": null}, {\"name\": \"leak\", \"title\": \"Leak\", \"kind\": \"folder\", \"runtime\": \"static\", \"size\": 67, \"modified\": \"<clock>\", \"viewable\": true, \"manifest_error\": null, \"address\": \"http://leak.localhost:8767/\", \"lan_address\": null, \"public\": false, \"scan\": null, \"web_url\": \"https://ana.nix-ai.com/ech0/handoff?artifact=leak&path=%2F&form=flat\", \"public_address\": null, \"remote_url\": \"https://ana.nix-ai.com/ech0/handoff?artifact=leak&path=%2F&form=flat\", \"presenting\": false, \"pinned\": false, \"group\": null}, {\"name\": \"site\", \"title\": \"Site\", \"kind\": \"folder\", \"runtime\": \"static\", \"size\": 49, \"modified\": \"<clock>\", \"viewable\": true, \"manifest_error\": null, \"address\": \"http://site.localhost:8767/\", \"lan_address\": null, \"public\": false, \"scan\": null, \"web_url\": \"https://ana.nix-ai.com/ech0/handoff?artifact=site&path=%2F&form=flat\", \"public_address\": null, \"remote_url\": \"https://ana.nix-ai.com/ech0/handoff?artifact=site&path=%2F&form=flat\", \"presenting\": false, \"pinned\": false, \"group\": null}]}"
+  }
+ },
+ "artifacts.pin site": {
+  "status": 200,
+  "headers": [
+   [
+    "Content-Type",
+    "application/json; charset=utf-8"
+   ]
+  ],
+  "body": {
+   "text": "{\"contract\": \"nix.artifacts\", \"version\": 1, \"result\": {\"name\": \"site\", \"pinned\": true}}"
+  }
+ },
+ "artifacts.pin a bad flag": {
+  "status": 400,
+  "headers": [
+   [
+    "Content-Type",
+    "application/json; charset=utf-8"
+   ]
+  ],
+  "body": {
+   "text": "{\"error\": \"pinned: it has to be true or false\"}"
+  }
+ },
+ "artifacts.pin a missing name": {
+  "status": 404,
+  "headers": [
+   [
+    "Content-Type",
+    "application/json; charset=utf-8"
+   ]
+  ],
+  "body": {
+   "text": "{\"error\": \"no existe ese artifact\"}"
+  }
+ },
+ "artifacts.groups.create": {
+  "status": 200,
+  "headers": [
+   [
+    "Content-Type",
+    "application/json; charset=utf-8"
+   ]
+  ],
+  "body": {
+   "text": "{\"contract\": \"nix.artifacts\", \"version\": 1, \"result\": {\"id\": \"<group>\", \"name\": \"Trabajo\"}}"
+  }
+ },
+ "artifacts.groups.create an empty name": {
+  "status": 400,
+  "headers": [
+   [
+    "Content-Type",
+    "application/json; charset=utf-8"
+   ]
+  ],
+  "body": {
+   "text": "{\"error\": \"ponle un nombre al grupo\"}"
+  }
+ },
+ "artifacts.groups.list": {
+  "status": 200,
+  "headers": [
+   [
+    "Content-Type",
+    "application/json; charset=utf-8"
+   ]
+  ],
+  "body": {
+   "text": "{\"contract\": \"nix.artifacts\", \"version\": 1, \"result\": [{\"id\": \"<group>\", \"name\": \"Trabajo\", \"count\": 0, \"members\": []}]}"
+  }
+ },
+ "artifacts.set_group site": {
+  "status": 200,
+  "headers": [
+   [
+    "Content-Type",
+    "application/json; charset=utf-8"
+   ]
+  ],
+  "body": {
+   "text": "{\"contract\": \"nix.artifacts\", \"version\": 1, \"result\": {\"name\": \"site\", \"group\": \"<group>\"}}"
+  }
+ },
+ "artifacts.set_group a missing group": {
+  "status": 404,
+  "headers": [
+   [
+    "Content-Type",
+    "application/json; charset=utf-8"
+   ]
+  ],
+  "body": {
+   "text": "{\"error\": \"no existe ese grupo\"}"
+  }
+ },
+ "artifacts.groups.rename": {
+  "status": 200,
+  "headers": [
+   [
+    "Content-Type",
+    "application/json; charset=utf-8"
+   ]
+  ],
+  "body": {
+   "text": "{\"contract\": \"nix.artifacts\", \"version\": 1, \"result\": {\"id\": \"<group>\", \"name\": \"Casa\"}}"
+  }
+ },
+ "artifacts.list pinned and grouped": {
+  "status": 200,
+  "headers": [
+   [
+    "Content-Type",
+    "application/json; charset=utf-8"
+   ]
+  ],
+  "body": {
+   "text": "{\"contract\": \"nix.artifacts\", \"version\": 1, \"result\": [{\"name\": \"datos.json\", \"kind\": \"file\", \"size\": 9, \"modified\": \"<clock>\", \"viewable\": false, \"pinned\": false, \"group\": null}, {\"name\": \"nota.html\", \"kind\": \"file\", \"size\": 14, \"modified\": \"<clock>\", \"viewable\": true, \"pinned\": false, \"group\": null}, {\"name\": \"leak\", \"title\": \"Leak\", \"kind\": \"folder\", \"runtime\": \"static\", \"size\": 67, \"modified\": \"<clock>\", \"viewable\": true, \"manifest_error\": null, \"address\": \"http://leak.localhost:8767/\", \"lan_address\": null, \"public\": false, \"scan\": null, \"web_url\": \"https://ana.nix-ai.com/ech0/handoff?artifact=leak&path=%2F&form=flat\", \"public_address\": null, \"remote_url\": \"https://ana.nix-ai.com/ech0/handoff?artifact=leak&path=%2F&form=flat\", \"presenting\": false, \"pinned\": false, \"group\": null}, {\"name\": \"site\", \"title\": \"Site\", \"kind\": \"folder\", \"runtime\": \"static\", \"size\": 49, \"modified\": \"<clock>\", \"viewable\": true, \"manifest_error\": null, \"address\": \"http://site.localhost:8767/\", \"lan_address\": null, \"public\": false, \"scan\": null, \"web_url\": \"https://ana.nix-ai.com/ech0/handoff?artifact=site&path=%2F&form=flat\", \"public_address\": null, \"remote_url\": \"https://ana.nix-ai.com/ech0/handoff?artifact=site&path=%2F&form=flat\", \"presenting\": false, \"pinned\": true, \"group\": \"<group>\"}]}"
+  }
+ },
+ "artifacts.present a missing name": {
+  "status": 404,
+  "headers": [
+   [
+    "Content-Type",
+    "application/json; charset=utf-8"
+   ]
+  ],
+  "body": {
+   "text": "{\"error\": \"no existe ese artifact\"}"
+  }
+ },
+ "artifacts.present a bad flag": {
+  "status": 400,
+  "headers": [
+   [
+    "Content-Type",
+    "application/json; charset=utf-8"
+   ]
+  ],
+  "body": {
+   "text": "{\"error\": \"on: it has to be true or false\"}"
+  }
+ },
+ "artifacts.present without a live view": {
+  "status": 409,
+  "headers": [
+   [
+    "Content-Type",
+    "application/json; charset=utf-8"
+   ]
+  ],
+  "body": {
+   "text": "{\"error\": \"Open it in a tab first, then present it with ECH0.\"}"
+  }
+ },
+ "artifacts.reveal a missing name": {
+  "status": 404,
+  "headers": [
+   [
+    "Content-Type",
+    "application/json; charset=utf-8"
+   ]
+  ],
+  "body": {
+   "text": "{\"error\": \"no existe ese artifact\"}"
+  }
+ },
+ "artifacts.reveal a folder artifact": {
+  "status": 200,
+  "headers": [
+   [
+    "Content-Type",
+    "application/json; charset=utf-8"
+   ]
+  ],
+  "body": {
+   "text": "{\"contract\": \"nix.artifacts\", \"version\": 1, \"result\": {\"ok\": true}}"
+  }
+ },
+ "artifacts.reveal a loose file": {
+  "status": 200,
+  "headers": [
+   [
+    "Content-Type",
+    "application/json; charset=utf-8"
+   ]
+  ],
+  "body": {
+   "text": "{\"contract\": \"nix.artifacts\", \"version\": 1, \"result\": {\"ok\": true}}"
+  }
+ },
+ "POST /artifacts/site/reveal": {
+  "status": 200,
+  "headers": [
+   [
+    "Content-Type",
+    "application/json; charset=utf-8"
+   ]
+  ],
+  "body": {
+   "text": "{\"ok\": true}"
+  }
+ },
+ "POST /artifacts/nope/reveal": {
+  "status": 404,
+  "headers": [
+   [
+    "Content-Type",
+    "application/json; charset=utf-8"
+   ]
+  ],
+  "body": {
+   "text": "{\"error\": \"no existe ese artifact\"}"
+  }
+ },
+ "canvas.get": {
+  "status": 200,
+  "headers": [
+   [
+    "Content-Type",
+    "application/json; charset=utf-8"
+   ]
+  ],
+  "body": {
+   "text": "{\"contract\": \"nix.artifacts\", \"version\": 1, \"result\": {}}"
+  }
+ },
+ "apps.list": {
+  "status": 200,
+  "headers": [
+   [
+    "Content-Type",
+    "application/json; charset=utf-8"
+   ]
+  ],
+  "body": {
+   "text": "{\"contract\": \"nix.artifacts\", \"version\": 1, \"result\": []}"
+  }
+ },
+ "apps.logs of a missing app": {
+  "status": 404,
+  "headers": [
+   [
+    "Content-Type",
+    "application/json; charset=utf-8"
+   ]
+  ],
+  "body": {
+   "text": "{\"error\": \"no existe la app 'ghost'\"}"
+  }
+ },
+ "artifacts.delete a missing name": {
+  "status": 404,
+  "headers": [
+   [
+    "Content-Type",
+    "application/json; charset=utf-8"
+   ]
+  ],
+  "body": {
+   "text": "{\"error\": \"no existe ese artifact\"}"
+  }
+ },
+ "artifacts.delete a loose file": {
+  "status": 200,
+  "headers": [
+   [
+    "Content-Type",
+    "application/json; charset=utf-8"
+   ]
+  ],
+  "body": {
+   "text": "{\"contract\": \"nix.artifacts\", \"version\": 1, \"result\": {\"ok\": true}}"
+  }
+ },
+ "POST /artifacts/nope/delete": {
+  "status": 404,
+  "headers": [
+   [
+    "Content-Type",
+    "application/json; charset=utf-8"
+   ]
+  ],
+  "body": {
+   "text": "{\"error\": \"no existe ese artifact\"}"
+  }
+ },
+ "POST /artifacts/leak/delete (a folder artifact)": {
+  "status": 200,
+  "headers": [
+   [
+    "Content-Type",
+    "application/json; charset=utf-8"
+   ]
+  ],
+  "body": {
+   "text": "{\"ok\": true}"
+  }
+ },
+ "artifacts.groups.delete": {
+  "status": 200,
+  "headers": [
+   [
+    "Content-Type",
+    "application/json; charset=utf-8"
+   ]
+  ],
+  "body": {
+   "text": "{\"contract\": \"nix.artifacts\", \"version\": 1, \"result\": {\"ok\": true}}"
+  }
+ },
+ "artifacts.groups.delete a missing group": {
+  "status": 404,
+  "headers": [
+   [
+    "Content-Type",
+    "application/json; charset=utf-8"
+   ]
+  ],
+  "body": {
+   "text": "{\"error\": \"no existe ese grupo\"}"
+  }
+ },
+ "artifacts.list at the end": {
+  "status": 200,
+  "headers": [
+   [
+    "Content-Type",
+    "application/json; charset=utf-8"
+   ]
+  ],
+  "body": {
+   "text": "{\"contract\": \"nix.artifacts\", \"version\": 1, \"result\": [{\"name\": \"nota.html\", \"kind\": \"file\", \"size\": 14, \"modified\": \"<clock>\", \"viewable\": true, \"pinned\": false, \"group\": null}, {\"name\": \"site\", \"title\": \"Site\", \"kind\": \"folder\", \"runtime\": \"static\", \"size\": 49, \"modified\": \"<clock>\", \"viewable\": true, \"manifest_error\": null, \"address\": \"http://site.localhost:8767/\", \"lan_address\": null, \"public\": false, \"scan\": null, \"web_url\": \"https://ana.nix-ai.com/ech0/handoff?artifact=site&path=%2F&form=flat\", \"public_address\": null, \"remote_url\": \"https://ana.nix-ai.com/ech0/handoff?artifact=site&path=%2F&form=flat\", \"presenting\": false, \"pinned\": true, \"group\": null}]}"
+  }
+ },
+ "what reached the file manager": [
+  "artifacts/site",
+  "artifacts/nota.html",
+  "artifacts/site"
+ ],
+ "the disk at the end": {
+  "artifacts/": [
+   "nota.html",
+   "site"
+  ],
+  "artifacts-trash/ (names)": [
+   "leak"
+  ],
+  "artifact-organization.json": {
+   "groups": [],
+   "pinned": [
+    "site"
+   ],
+   "version": 1
+  },
+  "canvas.json": null
+ }
+}

@@ -1,0 +1,545 @@
+{
+ "tools": [
+  {
+   "name": "artifacts",
+   "title": null,
+   "description": "Reads the ECH0 canvas, which shows the files in the artifacts folder (self-contained HTML pages, SVG, images, PDF). action folder: the folder's path, the file types it takes and the naming rules. action list: the artifacts there, with their public link if the user published one. action history (with `name`, optional `limit` 1-100): the commits of an ECH0 folder artifact, newest first.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "action": {
+      "type": "string",
+      "enum": [
+       "folder",
+       "list",
+       "history"
+      ]
+     },
+     "name": {
+      "type": "string",
+      "description": "The folder artifact's name: lowercase letters, digits and single hyphens, 1 to 63 characters; with an account, at most 61 minus the account name's length, so that <account>--<name> fits one web address label"
+     },
+     "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100
+     }
+    },
+    "required": [
+     "action"
+    ]
+   },
+   "annotations": {
+    "title": "List Canvas artifacts",
+    "read_only_hint": true,
+    "destructive_hint": false,
+    "idempotent_hint": true,
+    "open_world_hint": false
+   }
+  },
+  {
+   "name": "artifacts_show",
+   "title": null,
+   "description": "Put an artifact in front of the user in the ECH0 canvas.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "The artifact's file name (e.g. report.html) or an ECH0 folder artifact's name (e.g. sales-board)"
+     }
+    },
+    "required": [
+     "name"
+    ]
+   },
+   "annotations": {
+    "title": "Show an artifact in the Canvas",
+    "read_only_hint": false,
+    "destructive_hint": false,
+    "idempotent_hint": true,
+    "open_world_hint": false
+   }
+  },
+  {
+   "name": "artifacts_delete",
+   "title": null,
+   "description": "Delete an artifact. A loose file goes for good and cannot be undone; an ECH0 folder artifact moves to the artifacts-trash folder with its history. If it was public, its public address stops answering. Its name stays taken until the panel's next start.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "The artifact's file name (e.g. report.html) or an ECH0 folder artifact's name (e.g. sales-board)"
+     }
+    },
+    "required": [
+     "name"
+    ]
+   },
+   "annotations": {
+    "title": "Delete a Canvas artifact",
+    "read_only_hint": false,
+    "destructive_hint": true,
+    "idempotent_hint": true,
+    "open_world_hint": false
+   }
+  },
+  {
+   "name": "artifacts_create",
+   "title": null,
+   "description": "Create an ECH0 folder artifact: a folder in the artifacts folder, born from the ECH0 template, with its manifest (artifact.json) and its own git history (one first commit); its first page is in `language` (es or en). `artifacts_write` changes it. A name a deleted artifact still holds (until the panel's next start) is refused.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "The folder artifact's name: lowercase letters, digits and single hyphens, 1 to 63 characters; with an account, at most 61 minus the account name's length, so that <account>--<name> fits one web address label"
+     },
+     "title": {
+      "type": "string",
+      "description": "What the page is called, 1 to 80 characters"
+     },
+     "language": {
+      "type": "string",
+      "enum": [
+       "es",
+       "en"
+      ],
+      "description": "The user's language, for the page's first words: es or en (default es)"
+     }
+    },
+    "required": [
+     "name",
+     "title"
+    ]
+   },
+   "annotations": {
+    "title": "Create an ECH0 artifact",
+    "read_only_hint": false,
+    "destructive_hint": false,
+    "idempotent_hint": false,
+    "open_world_hint": false
+   }
+  },
+  {
+   "name": "artifacts_write",
+   "title": null,
+   "description": "Change files of an ECH0 folder artifact as one change: one git commit per call, with `message` saying what changed. `files`: 1 to 50 items, each {path, content} to write (UTF-8, at most 1 MiB, 5 MiB in all) or {path, delete: true}. Paths are relative, with no part starting with a dot. A call that changes nothing makes no commit.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "The folder artifact's name: lowercase letters, digits and single hyphens, 1 to 63 characters; with an account, at most 61 minus the account name's length, so that <account>--<name> fits one web address label"
+     },
+     "files": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 50,
+      "items": {
+       "type": "object",
+       "properties": {
+        "path": {
+         "type": "string"
+        },
+        "content": {
+         "type": "string"
+        },
+        "delete": {
+         "type": "boolean"
+        }
+       },
+       "required": [
+        "path"
+       ]
+      }
+     },
+     "message": {
+      "type": "string",
+      "description": "What changed, 1 to 200 characters"
+     }
+    },
+    "required": [
+     "name",
+     "files",
+     "message"
+    ]
+   },
+   "annotations": {
+    "title": "Change an ECH0 artifact",
+    "read_only_hint": false,
+    "destructive_hint": true,
+    "idempotent_hint": false,
+    "open_world_hint": false
+   }
+  },
+  {
+   "name": "serve",
+   "title": null,
+   "description": "Starts, stops or restarts a web app or server on this computer (Vite, Next, Streamlit, Flask, a static folder…) and shows it in the ECH0 canvas. It runs the given command and stops processes. action: start (name + command, optional cwd, port, strip_prefix), stop (name), restart (name). Without cwd, a new app runs in a new ECH0 artifact folder named after it (its own git history). name: lowercase letters, digits and dashes; the app lives at /app/<name>/ and at http://<name>.localhost:8767/. ECH0 sets PORT and BASE_PATH=/app/<name>/ in the app's environment: the app listens on 127.0.0.1:$PORT with $BASE_PATH as its base path (vite --base $BASE_PATH, streamlit --server.baseUrlPath $BASE_PATH, Next basePath), or takes strip_prefix: true with relative links. start waits until the port answers; `serve_status` reads its logs. Publishing an app is the user's own step in the panel. Whether ECH0 starts it again by itself is the power mode the user sets in Settings › Artifacts; a new command turns that off.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "action": {
+      "type": "string",
+      "enum": [
+       "start",
+       "stop",
+       "restart"
+      ]
+     },
+     "name": {
+      "type": "string",
+      "description": "The app's name and path: /app/<name>/"
+     },
+     "command": {
+      "type": "string",
+      "description": "Shell command that starts the server (start)"
+     },
+     "cwd": {
+      "type": "string",
+      "description": "Folder to run it in (start). Default: a new ECH0 artifact folder named after the app"
+     },
+     "port": {
+      "type": "integer",
+      "description": "Port it listens on. Default: a free one, in $PORT"
+     },
+     "strip_prefix": {
+      "type": "boolean",
+      "description": "Remove /app/<name> before passing requests on"
+     }
+    },
+    "required": [
+     "action"
+    ]
+   },
+   "annotations": {
+    "title": "Start or stop a web app",
+    "read_only_hint": false,
+    "destructive_hint": true,
+    "idempotent_hint": false,
+    "open_world_hint": true
+   }
+  },
+  {
+   "name": "serve_status",
+   "title": null,
+   "description": "Read the web apps ECH0 runs on this computer. action list: every app with its state, port, path and whether the user published it. action logs: the latest lines an app printed (name, optional lines).",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "action": {
+      "type": "string",
+      "enum": [
+       "list",
+       "logs"
+      ]
+     },
+     "name": {
+      "type": "string",
+      "description": "The app's name and path: /app/<name>/"
+     },
+     "lines": {
+      "type": "integer",
+      "description": "How many log lines (logs). Default 100"
+     }
+    },
+    "required": [
+     "action"
+    ]
+   },
+   "annotations": {
+    "title": "List web apps and logs",
+    "read_only_hint": true,
+    "destructive_hint": false,
+    "idempotent_hint": true,
+    "open_world_hint": false
+   }
+  },
+  {
+   "name": "serve_remove",
+   "title": null,
+   "description": "Stop a web app and remove it from ECH0 with its log. Its files on disk stay; if it was published, its link stops working.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "The app's name and path: /app/<name>/"
+     }
+    },
+    "required": [
+     "name"
+    ]
+   },
+   "annotations": {
+    "title": "Remove a web app",
+    "read_only_hint": false,
+    "destructive_hint": true,
+    "idempotent_hint": true,
+    "open_world_hint": false
+   }
+  }
+ ],
+ "order": [
+  "artifacts",
+  "artifacts_show",
+  "artifacts_delete",
+  "artifacts_create",
+  "artifacts_write",
+  "serve",
+  "serve_status",
+  "serve_remove"
+ ],
+ "canvas_instruction": "Canvas: the files in ECH0's artifacts folder (`artifacts`, action folder) show up in ECH0's canvas; `artifacts_create` and `artifacts_write` make and change a folder artifact with its own history, `artifacts_show` puts one in front of the user and `serve` runs an app that keeps running. Publishing artifacts and apps is the user's own step in ECH0's panel, after ECH0 checks them for secrets and personal data.",
+ "calls": [
+  {
+   "tool": "artifacts",
+   "arguments": {
+    "action": "folder"
+   },
+   "content": [
+    {
+     "type": "text",
+     "text": "{\n  \"folder\": \"<home>/artifacts\",\n  \"types\": [\n    \".css\",\n    \".gif\",\n    \".htm\",\n    \".html\",\n    \".jpeg\",\n    \".jpg\",\n    \".js\",\n    \".json\",\n    \".md\",\n    \".pdf\",\n    \".png\",\n    \".svg\",\n    \".txt\",\n    \".webp\"\n  ],\n  \"shown_in_canvas\": [\n    \".gif\",\n    \".htm\",\n    \".html\",\n    \".jpeg\",\n    \".jpg\",\n    \".pdf\",\n    \".png\",\n    \".svg\",\n    \".webp\"\n  ],\n  \"names\": \"loose files: letters, digits, dot, dash and underscore, no subfolders; ECH0 folder artifacts (artifacts_create): lowercase letters, digits and single hyphens, 1 to 63 characters (with an account, at most 61 minus the account name's length, so that <account>--<name> fits one web address label), one subfolder each\"\n}"
+    }
+   ],
+   "is_error": false
+  },
+  {
+   "tool": "artifacts",
+   "arguments": {
+    "action": "list"
+   },
+   "content": [
+    {
+     "type": "text",
+     "text": "[\n  {\n    \"name\": \"datos.json\",\n    \"kind\": \"file\",\n    \"size\": 9,\n    \"modified\": \"<clock>\",\n    \"viewable\": false\n  },\n  {\n    \"name\": \"nota.html\",\n    \"kind\": \"file\",\n    \"size\": 14,\n    \"modified\": \"<clock>\",\n    \"viewable\": true\n  },\n  {\n    \"name\": \"leak\",\n    \"title\": \"Leak\",\n    \"kind\": \"folder\",\n    \"runtime\": \"static\",\n    \"size\": 67,\n    \"modified\": \"<clock>\",\n    \"viewable\": true,\n    \"manifest_error\": null\n  },\n  {\n    \"name\": \"site\",\n    \"title\": \"Site\",\n    \"kind\": \"folder\",\n    \"runtime\": \"static\",\n    \"size\": 49,\n    \"modified\": \"<clock>\",\n    \"viewable\": true,\n    \"manifest_error\": null\n  }\n]"
+    }
+   ],
+   "is_error": false
+  },
+  {
+   "tool": "artifacts_create",
+   "arguments": {
+    "name": "plan",
+    "title": "Plan"
+   },
+   "content": [
+    {
+     "type": "text",
+     "text": "Created plan from the ECH0 template (commit <commit>). Change it with `artifacts_write` and show it with `artifacts_show`."
+    }
+   ],
+   "is_error": false
+  },
+  {
+   "tool": "artifacts_write",
+   "arguments": {
+    "name": "plan",
+    "files": [
+     {
+      "path": "index.html",
+      "content": "<h1>Plan</h1>"
+     }
+    ],
+    "message": "first page"
+   },
+   "content": [
+    {
+     "type": "text",
+     "text": "Committed <commit> in plan."
+    }
+   ],
+   "is_error": false
+  },
+  {
+   "tool": "artifacts",
+   "arguments": {
+    "action": "history",
+    "name": "plan"
+   },
+   "content": [
+    {
+     "type": "text",
+     "text": "[\n  {\n    \"sha\": \"<commit>\",\n    \"message\": \"first page\",\n    \"time\": \"<clock>\"\n  },\n  {\n    \"sha\": \"<commit>\",\n    \"message\": \"Create plan from the ECH0 template\",\n    \"time\": \"<clock>\"\n  }\n]"
+    }
+   ],
+   "is_error": false
+  },
+  {
+   "tool": "artifacts",
+   "arguments": {
+    "action": "list"
+   },
+   "content": [
+    {
+     "type": "text",
+     "text": "[\n  {\n    \"name\": \"datos.json\",\n    \"kind\": \"file\",\n    \"size\": 9,\n    \"modified\": \"<clock>\",\n    \"viewable\": false\n  },\n  {\n    \"name\": \"nota.html\",\n    \"kind\": \"file\",\n    \"size\": 14,\n    \"modified\": \"<clock>\",\n    \"viewable\": true\n  },\n  {\n    \"name\": \"plan\",\n    \"title\": \"Plan\",\n    \"kind\": \"folder\",\n    \"runtime\": \"static\",\n    \"size\": 53,\n    \"modified\": \"<clock>\",\n    \"viewable\": true,\n    \"manifest_error\": null\n  },\n  {\n    \"name\": \"leak\",\n    \"title\": \"Leak\",\n    \"kind\": \"folder\",\n    \"runtime\": \"static\",\n    \"size\": 67,\n    \"modified\": \"<clock>\",\n    \"viewable\": true,\n    \"manifest_error\": null\n  },\n  {\n    \"name\": \"site\",\n    \"title\": \"Site\",\n    \"kind\": \"folder\",\n    \"runtime\": \"static\",\n    \"size\": 49,\n    \"modified\": \"<clock>\",\n    \"viewable\": true,\n    \"manifest_error\": null\n  }\n]"
+    }
+   ],
+   "is_error": false
+  },
+  {
+   "tool": "artifacts_show",
+   "arguments": {
+    "name": "plan"
+   },
+   "content": [
+    {
+     "type": "text",
+     "text": "Done: plan is in the canvas."
+    }
+   ],
+   "is_error": false,
+   "canvas.json": "{\"show\": \"plan\", \"at\": \"<clock>\"}\n",
+   "the screen's /canvas": {
+    "status": 200,
+    "headers": [
+     [
+      "Content-Type",
+      "application/json; charset=utf-8"
+     ]
+    ],
+    "body": {
+     "text": "{\"show\": \"plan\", \"at\": \"<clock>\"}"
+    }
+   }
+  },
+  {
+   "tool": "artifacts_show",
+   "arguments": {
+    "name": "ghost"
+   },
+   "content": [
+    {
+     "type": "text",
+     "text": "No existe el artifact 'ghost'. Mira los que hay con `artifacts` (action list)."
+    }
+   ],
+   "is_error": true,
+   "canvas.json": "{\"show\": \"plan\", \"at\": \"<clock>\"}\n",
+   "the screen's /canvas": {
+    "status": 200,
+    "headers": [
+     [
+      "Content-Type",
+      "application/json; charset=utf-8"
+     ]
+    ],
+    "body": {
+     "text": "{\"show\": \"plan\", \"at\": \"<clock>\"}"
+    }
+   }
+  },
+  {
+   "tool": "artifacts_delete",
+   "arguments": {
+    "name": "ghost"
+   },
+   "content": [
+    {
+     "type": "text",
+     "text": "No existe el artifact 'ghost'. Mira los que hay con `artifacts` (action list)."
+    }
+   ],
+   "is_error": true
+  },
+  {
+   "tool": "serve_status",
+   "arguments": {
+    "action": "list"
+   },
+   "content": [
+    {
+     "type": "text",
+     "text": "{\n  \"apps\": []\n}"
+    }
+   ],
+   "is_error": false
+  },
+  {
+   "tool": "serve_status",
+   "arguments": {
+    "action": "logs",
+    "name": "ghost"
+   },
+   "content": [
+    {
+     "type": "text",
+     "text": "no existe la app 'ghost'"
+    }
+   ],
+   "is_error": true
+  },
+  {
+   "tool": "serve",
+   "arguments": {
+    "action": "fly"
+   },
+   "content": [
+    {
+     "type": "text",
+     "text": "action tiene que ser start, stop o restart."
+    }
+   ],
+   "is_error": true
+  },
+  {
+   "tool": "serve",
+   "arguments": {
+    "action": "stop",
+    "name": "ghost"
+   },
+   "content": [
+    {
+     "type": "text",
+     "text": "no existe la app 'ghost'"
+    }
+   ],
+   "is_error": true
+  },
+  {
+   "tool": "serve_remove",
+   "arguments": {
+    "name": "ghost"
+   },
+   "content": [
+    {
+     "type": "text",
+     "text": "no existe la app 'ghost'"
+    }
+   ],
+   "is_error": true
+  },
+  {
+   "tool": "artifacts_delete",
+   "arguments": {
+    "name": "plan"
+   },
+   "content": [
+    {
+     "type": "text",
+     "text": "Moved plan to artifacts-trash, with its history."
+    }
+   ],
+   "is_error": false
+  },
+  {
+   "tool": "artifacts",
+   "arguments": {
+    "action": "list"
+   },
+   "content": [
+    {
+     "type": "text",
+     "text": "[\n  {\n    \"name\": \"datos.json\",\n    \"kind\": \"file\",\n    \"size\": 9,\n    \"modified\": \"<clock>\",\n    \"viewable\": false\n  },\n  {\n    \"name\": \"nota.html\",\n    \"kind\": \"file\",\n    \"size\": 14,\n    \"modified\": \"<clock>\",\n    \"viewable\": true\n  },\n  {\n    \"name\": \"leak\",\n    \"title\": \"Leak\",\n    \"kind\": \"folder\",\n    \"runtime\": \"static\",\n    \"size\": 67,\n    \"modified\": \"<clock>\",\n    \"viewable\": true,\n    \"manifest_error\": null\n  },\n  {\n    \"name\": \"site\",\n    \"title\": \"Site\",\n    \"kind\": \"folder\",\n    \"runtime\": \"static\",\n    \"size\": 49,\n    \"modified\": \"<clock>\",\n    \"viewable\": true,\n    \"manifest_error\": null\n  }\n]"
+    }
+   ],
+   "is_error": false
+  }
+ ],
+ "canvas_instruction_in_place": true,
+ "what reached the view": []
+}

@@ -1,0 +1,9 @@
+{
+ "path": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~!$&'()*+,;=:@%/[]",
+ "query": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~!$&()*+,;=:@%/[]?\\^`{|}",
+ "fragment": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~!$&'()*+,;=:@%/[]?#\\^{|}",
+ "chrome_encodes": {
+  "path": "^|"
+ },
+ "source": "S-021-i planner trial, Chrome 154 and Node 22"
+}

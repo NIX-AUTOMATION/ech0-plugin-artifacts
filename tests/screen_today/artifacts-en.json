@@ -1,0 +1,610 @@
+{
+"page": {
+"a": {},
+"c": [
+{
+"a": {
+"style": "padding-top:24px"
+},
+"c": [
+{
+"a": {},
+"c": [
+{
+"a": {
+"gap": "40"
+},
+"c": [
+{
+"a": {
+"heading": "Computer Screen",
+"icon": "app",
+"interactive": ""
+},
+"c": [
+{
+"a": {
+"slot": "sub"
+},
+"c": [
+{
+"a": {
+"name": "lock",
+"style": "--gr-icon-size:14px;vertical-align:-2px;margin-right:6px"
+},
+"c": [],
+"t": "gr-icon"
+},
+"Private"
+],
+"t": "span"
+},
+{
+"a": {
+"slot": "sub"
+},
+"c": [
+"Your computer, live · comes with ECH0"
+],
+"t": "span"
+}
+],
+"t": "gr-preview-row"
+},
+{
+"a": {
+"gap": "12"
+},
+"c": [
+{
+"a": {
+"count": "1"
+},
+"c": [
+"Pinned"
+],
+"t": "gr-section-title"
+},
+{
+"a": {
+"gap": "12"
+},
+"c": [
+{
+"a": {
+"heading": "Notas",
+"icon": "folder",
+"interactive": "",
+"src": "/artifacts/notas"
+},
+"c": [
+{
+"a": {
+"slot": "sub"
+},
+"c": [
+{
+"a": {
+"name": "globe",
+"style": "--gr-icon-size:14px;vertical-align:-2px;margin-right:6px"
+},
+"c": [],
+"t": "gr-icon"
+},
+"Public"
+],
+"t": "span"
+},
+{
+"a": {
+"slot": "sub"
+},
+"c": [
+"Edited Nov 14"
+],
+"t": "span"
+},
+{
+"a": {
+"slot": "end"
+},
+"c": [
+{
+"a": {
+"clear": "",
+"label": "Actions for Notas",
+"placement": "bottom-end"
+},
+"c": [
+{
+"a": {
+"aria-label": "Actions for Notas",
+"shape": "circle",
+"slot": "trigger",
+"variant": "text"
+},
+"c": [
+"⋯"
+],
+"t": "gr-button"
+},
+{
+"a": {
+"value": "fijar"
+},
+"c": [
+{
+"a": {
+"name": "pin",
+"slot": "start"
+},
+"c": [],
+"t": "gr-icon"
+},
+"Unpin"
+],
+"t": "gr-menu-item"
+},
+{
+"a": {
+"value": "mover"
+},
+"c": [
+{
+"a": {
+"name": "move",
+"slot": "start"
+},
+"c": [],
+"t": "gr-icon"
+},
+"Move to a group…"
+],
+"t": "gr-menu-item"
+},
+{
+"a": {
+"value": "carpeta"
+},
+"c": [
+{
+"a": {
+"name": "folder",
+"slot": "start"
+},
+"c": [],
+"t": "gr-icon"
+},
+"Show in the folder"
+],
+"t": "gr-menu-item"
+},
+{
+"a": {},
+"c": [],
+"t": "gr-menu-separator"
+},
+{
+"a": {
+"danger": "",
+"value": "borrar"
+},
+"c": [
+{
+"a": {
+"name": "trash",
+"slot": "start"
+},
+"c": [],
+"t": "gr-icon"
+},
+"Delete"
+],
+"t": "gr-menu-item"
+}
+],
+"t": "gr-menu"
+}
+],
+"t": "span"
+}
+],
+"t": "gr-preview-row"
+}
+],
+"t": "gr-stack"
+}
+],
+"t": "gr-stack"
+},
+{
+"a": {
+"gap": "12"
+},
+"c": [
+{
+"a": {
+"count": "1"
+},
+"c": [
+"Groups"
+],
+"t": "gr-section-title"
+},
+{
+"a": {
+"gap": "12"
+},
+"c": [
+{
+"a": {
+"heading": "Clientes",
+"icon": "folder",
+"interactive": "",
+"src": "/artifacts/plan"
+},
+"c": [
+{
+"a": {
+"slot": "sub"
+},
+"c": [
+{
+"a": {
+"name": "folder",
+"style": "--gr-icon-size:14px;vertical-align:-2px;margin-right:6px"
+},
+"c": [],
+"t": "gr-icon"
+},
+"Group · 1 artifact"
+],
+"t": "span"
+},
+{
+"a": {
+"slot": "sub"
+},
+"c": [
+"Edited Nov 14"
+],
+"t": "span"
+}
+],
+"t": "gr-preview-row"
+}
+],
+"t": "gr-stack"
+}
+],
+"t": "gr-stack"
+},
+{
+"a": {
+"gap": "12"
+},
+"c": [
+{
+"a": {
+"count": "2"
+},
+"c": [
+"Recent"
+],
+"t": "gr-section-title"
+},
+{
+"a": {
+"gap": "12"
+},
+"c": [
+{
+"a": {
+"heading": "Informe",
+"icon": "folder",
+"interactive": "",
+"src": "/artifacts/informe"
+},
+"c": [
+{
+"a": {
+"slot": "sub"
+},
+"c": [
+{
+"a": {
+"name": "lock",
+"style": "--gr-icon-size:14px;vertical-align:-2px;margin-right:6px"
+},
+"c": [],
+"t": "gr-icon"
+},
+"Only you"
+],
+"t": "span"
+},
+{
+"a": {
+"slot": "sub"
+},
+"c": [
+"Edited Nov 14"
+],
+"t": "span"
+},
+{
+"a": {
+"slot": "end"
+},
+"c": [
+{
+"a": {
+"clear": "",
+"label": "Actions for Informe",
+"placement": "bottom-end"
+},
+"c": [
+{
+"a": {
+"aria-label": "Actions for Informe",
+"shape": "circle",
+"slot": "trigger",
+"variant": "text"
+},
+"c": [
+"⋯"
+],
+"t": "gr-button"
+},
+{
+"a": {
+"value": "fijar"
+},
+"c": [
+{
+"a": {
+"name": "pin",
+"slot": "start"
+},
+"c": [],
+"t": "gr-icon"
+},
+"Pin to the top"
+],
+"t": "gr-menu-item"
+},
+{
+"a": {
+"value": "mover"
+},
+"c": [
+{
+"a": {
+"name": "move",
+"slot": "start"
+},
+"c": [],
+"t": "gr-icon"
+},
+"Move to a group…"
+],
+"t": "gr-menu-item"
+},
+{
+"a": {
+"value": "carpeta"
+},
+"c": [
+{
+"a": {
+"name": "folder",
+"slot": "start"
+},
+"c": [],
+"t": "gr-icon"
+},
+"Show in the folder"
+],
+"t": "gr-menu-item"
+},
+{
+"a": {},
+"c": [],
+"t": "gr-menu-separator"
+},
+{
+"a": {
+"danger": "",
+"value": "borrar"
+},
+"c": [
+{
+"a": {
+"name": "trash",
+"slot": "start"
+},
+"c": [],
+"t": "gr-icon"
+},
+"Delete"
+],
+"t": "gr-menu-item"
+}
+],
+"t": "gr-menu"
+}
+],
+"t": "span"
+}
+],
+"t": "gr-preview-row"
+},
+{
+"a": {
+"heading": "foto.png",
+"icon": "camera",
+"interactive": ""
+},
+"c": [
+{
+"a": {
+"alt": "",
+"loading": "lazy",
+"slot": "preview",
+"src": "/artifacts/foto.png"
+},
+"c": [],
+"t": "img"
+},
+{
+"a": {
+"slot": "sub"
+},
+"c": [
+{
+"a": {
+"name": "lock",
+"style": "--gr-icon-size:14px;vertical-align:-2px;margin-right:6px"
+},
+"c": [],
+"t": "gr-icon"
+},
+"Only you"
+],
+"t": "span"
+},
+{
+"a": {
+"slot": "sub"
+},
+"c": [
+"Edited Nov 14"
+],
+"t": "span"
+},
+{
+"a": {
+"slot": "end"
+},
+"c": [
+{
+"a": {
+"clear": "",
+"label": "Actions for foto.png",
+"placement": "bottom-end"
+},
+"c": [
+{
+"a": {
+"aria-label": "Actions for foto.png",
+"shape": "circle",
+"slot": "trigger",
+"variant": "text"
+},
+"c": [
+"⋯"
+],
+"t": "gr-button"
+},
+{
+"a": {
+"value": "fijar"
+},
+"c": [
+{
+"a": {
+"name": "pin",
+"slot": "start"
+},
+"c": [],
+"t": "gr-icon"
+},
+"Pin to the top"
+],
+"t": "gr-menu-item"
+},
+{
+"a": {
+"value": "mover"
+},
+"c": [
+{
+"a": {
+"name": "move",
+"slot": "start"
+},
+"c": [],
+"t": "gr-icon"
+},
+"Move to a group…"
+],
+"t": "gr-menu-item"
+},
+{
+"a": {
+"value": "carpeta"
+},
+"c": [
+{
+"a": {
+"name": "folder",
+"slot": "start"
+},
+"c": [],
+"t": "gr-icon"
+},
+"Show in the folder"
+],
+"t": "gr-menu-item"
+},
+{
+"a": {},
+"c": [],
+"t": "gr-menu-separator"
+},
+{
+"a": {
+"danger": "",
+"value": "borrar"
+},
+"c": [
+{
+"a": {
+"name": "trash",
+"slot": "start"
+},
+"c": [],
+"t": "gr-icon"
+},
+"Delete"
+],
+"t": "gr-menu-item"
+}
+],
+"t": "gr-menu"
+}
+],
+"t": "span"
+}
+],
+"t": "gr-preview-row"
+}
+],
+"t": "gr-stack"
+}
+],
+"t": "gr-stack"
+}
+],
+"t": "gr-stack"
+}
+],
+"t": "div"
+}
+],
+"t": "div"
+}
+],
+"t": "main"
+}
+}

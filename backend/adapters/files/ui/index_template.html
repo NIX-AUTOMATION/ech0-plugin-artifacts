@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title>
+<style>
+{style}
+  * {{ box-sizing: border-box; }}
+  html {{ background: var(--paper); }}
+  body {{
+    margin: 0; min-height: 100vh; color: var(--text); font-family: var(--font-sans);
+    font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased;
+  }}
+  main {{ max-width: var(--lead-width); margin: 0 auto; padding: 56px 20px; }}
+  h1 {{ margin: 0 0 12px; font-size: clamp(30px, 5vw, 44px); font-weight: 300; line-height: 1.1; overflow-wrap: anywhere; }}
+  p {{ margin: 0 0 40px; font-weight: 300; color: var(--text-soft); overflow-wrap: anywhere; }}
+  form {{ display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px; margin: 0 0 28px; }}
+  label {{ flex: 1 0 100%; margin-bottom: -8px; font-size: 11px; font-weight: 300; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--text-soft); }}
+  input {{
+    flex: 1 1 12rem; min-width: 0; padding: 8px 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0;
+    background: none; color: var(--text); font: inherit; font-weight: 300; outline: none;
+  }}
+  input:focus {{ border-bottom-color: var(--text); }}
+  button {{
+    padding: 7px 20px; border: 0; border-radius: var(--radius-pill); font: inherit; font-size: 13px;
+    letter-spacing: .02em; cursor: pointer; background: var(--text); color: var(--on-ink);
+  }}
+  button:hover {{ opacity: .85; }}
+  button.quiet {{ padding-left: 0; background: none; color: var(--text-soft); font-weight: 300; }}
+  :focus-visible {{ outline: var(--focus-ring); outline-offset: var(--focus-offset); }}
+  ul {{ list-style: none; margin: 0 0 20px; padding: 0; }}
+  li {{ padding: 14px 0; border-bottom: 1px solid var(--line); font-weight: 300; overflow-wrap: anywhere; }}
+</style>
+</head>
+<body>
+<main>
+  <h1>{title}</h1>
+  <p>{lead}</p>
+  <form id="note-form">
+    <label for="note">{label}</label>
+    <input id="note" name="note" autocomplete="off" placeholder="{placeholder}"
+           data-vcp-field="note" data-vcp-label="{label}">
+    <button type="button" data-vcp-action="add-note" data-vcp-label="{add_label}">{add}</button>
+  </form>
+  <ul id="notes"></ul>
+  <button type="button" class="quiet" data-vcp-action="clear-notes"
+          data-vcp-label="{clear_label}">{clear}</button>
+</main>
+<script>
+  const form = document.getElementById("note-form");
+  const field = document.getElementById("note");
+  const list = document.getElementById("notes");
+  function addNote() {{
+    const text = field.value.trim();
+    if (!text) return;
+    const item = document.createElement("li");
+    item.textContent = text;
+    list.appendChild(item);
+    field.value = "";
+  }}
+  // The button adds the note itself: ECH0 clicks no form submit.
+  document.querySelector("[data-vcp-action=add-note]").addEventListener("click", addNote);
+  // A person's Enter in the field still adds it, and never loads a page.
+  form.addEventListener("submit", (event) => {{
+    event.preventDefault();
+    addNote();
+  }});
+  document.querySelector("[data-vcp-action=clear-notes]").addEventListener("click", () => {{
+    list.replaceChildren();
+  }});
+</script>
+</body>
+</html>
