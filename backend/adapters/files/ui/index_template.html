@@ -48,7 +48,6 @@
   <button type="button" class="quiet" data-vcp-action="clear-notes"
           data-vcp-label="{clear_label}">{clear}</button>
 </main>
-<script src="/.ech0/panel.js"></script>
 <script>
   const form = document.getElementById("note-form");
   const field = document.getElementById("note");
@@ -71,15 +70,6 @@
   document.querySelector("[data-vcp-action=clear-notes]").addEventListener("click", () => {{
     list.replaceChildren();
   }});
-  // What your AI may do here (WebMCP): each one is also listed in artifact.json `actions`, so the AI finds it.
-  if (document.modelContext) {{
-    document.modelContext.registerTool({{ name: "add_note", description: "Add a note to the list",
-      inputSchema: {{ type: "object", properties: {{ text: {{ type: "string" }} }}, required: ["text"] }},
-      execute: ({{ text }}) => {{ field.value = String(text || ""); addNote(); return "Added"; }} }});
-    document.modelContext.registerTool({{ name: "list_notes", description: "Read the notes on the list",
-      inputSchema: {{ type: "object", properties: {{}} }}, annotations: {{ readOnlyHint: true }},
-      execute: () => [...list.children].map((li) => li.textContent).join("\n") || "(no notes)" }});
-  }}
 </script>
 </body>
 </html>

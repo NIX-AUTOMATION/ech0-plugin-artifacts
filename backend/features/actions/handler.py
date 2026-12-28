@@ -29,6 +29,7 @@ from ...domain import actions as rules
 
 CONTRACT = "nix.artifacts"
 RESCAN_S = 5.0
+TOOLS_MOST = 40        # the SDK lets a plugin add 64 tools; Artifacts' own take the rest
 WAIT_S = 30.0          # an action with nothing to ask: the page may have to load the artifact first
 ASK_WAIT_S = 125.0     # one that asks the person waits for their answer
 PENDING_FOR_S = 130.0
@@ -63,10 +64,16 @@ class Actions:
         """{tool name: (slug, action)} for every listed action of every folder artifact now."""
         out: dict[str, tuple[str, dict]] = {}
         try:
-            folders = sorted(p for p in self._folder().iterdir() if p.is_dir() and not p.name.startswith("."))
+            folders = [p for p in self._folder().iterdir() if p.is_dir() and not p.name.startswith(".")]
         except OSError:
             return out
-        for path in folders:
+        # The artifacts changed most recently first: past TOOLS_MOST, the oldest ones' actions are left out.
+        def changed(path: Path) -> float:
+            try:
+                return (path / "artifact.json").stat().st_mtime
+            except OSError:
+                return 0.0
+        for path in sorted(folders, key=lambda p: (-changed(p), p.name)):
             try:
                 manifest = json.loads((path / "artifact.json").read_text(encoding="utf-8"))
             except (OSError, ValueError):
@@ -75,7 +82,7 @@ class Actions:
                 continue
             for action in rules.actions_of(manifest):
                 name = rules.tool_name(path.name, action["name"])
-                if name and name not in out:
+                if name and name not in out and len(out) < TOOLS_MOST:
                     out[name] = (path.name, action)
         return out
 

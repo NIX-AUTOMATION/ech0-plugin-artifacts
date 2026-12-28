@@ -63,14 +63,6 @@ WORDS = {
            "clear": "Clear all", "clear_label": "Clear the notes"},
 }
 
-# What the AI may do in a new artifact (plan-panel-ia step 4): the page registers these with WebMCP and the manifest
-# lists them, so the AI finds them while it is closed (domain/actions.py).
-ACTIONS = [
-    {"name": "add_note", "description": "Add a note to the list",
-     "inputSchema": {"type": "object", "properties": {"text": {"type": "string"}}, "required": ["text"]}},
-    {"name": "list_notes", "description": "Read the notes on the list", "readOnly": True},
-]
-
 # The files a new artifact gets, by path. The manifest is not here: the
 # store writes it (artifact_store.create).
 FILES = ("index.html",)

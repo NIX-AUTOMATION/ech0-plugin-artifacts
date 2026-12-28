@@ -212,8 +212,6 @@ def create(root: Path, slug, title, owner: str | None = None, lang: str = "es", 
         for path, content in files.items():
             (folder / path).write_text(content, encoding="utf-8", newline="")
         manifest = {"name": slug, "title": title}
-        if page is None:  # the template's page registers its actions (WebMCP): the manifest lists them
-            manifest["actions"] = [dict(a) for a in artifact_template.ACTIONS]
         write_manifest(folder, manifest)
         _init(folder).close()
         repo = _open(folder)
