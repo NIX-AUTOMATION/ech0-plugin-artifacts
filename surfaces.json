@@ -1,0 +1,12 @@
+{
+  "artifacts": {
+    "title": {
+      "es": "Artefactos",
+      "en": "Artifacts"
+    },
+    "summary": {
+      "es": "Todo lo que hizo tu agente: páginas, apps y archivos",
+      "en": "Everything your agent made: pages, apps and files"
+    }
+  }
+}

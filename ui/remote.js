@@ -16,7 +16,7 @@
  * The parts with no page in them are exported for the tests: Messages, View, Hands, Touches, Clicks, typedDiff,
  * keyOf, heldWith, WholeActions.
  */
-export const VERSION = "2.8.1"; // the plugin's: screen.js asks for this file by it
+export const VERSION = "2.8.2"; // the plugin's: screen.js asks for this file by it
 
 // reactive: the page's own clock for a gesture, a retry or a note on screen; nothing is asked of ECH0 by it
 export const later = (run, ms) => { const id = setTimeout(run, ms); return () => clearTimeout(id); };
