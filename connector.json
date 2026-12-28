@@ -34,7 +34,10 @@
       {"name": "panel.grant", "kind": "write", "echo": "none", "fields": {"name": {"type": "text", "max": 64, "lines": false}, "granted": {"type": "object", "max_bytes": 8192, "nullable": true}}},
       {"name": "panel.revoke", "kind": "write", "echo": "none", "fields": {"name": {"type": "text", "max": 64, "lines": false}, "scope": {"type": "text", "max": 300, "lines": false, "nullable": true}}},
       {"name": "panel.call", "kind": "write", "echo": "none", "fields": {"name": {"type": "text", "max": 64, "lines": false}, "subject": {"type": "text", "max": 1000, "lines": false, "nullable": true}, "method": {"type": "enum", "values": ["conversation.messages", "topic.get", "agent.status", "files.list", "files.get", "tools.run", "chat.suggest"]}, "arguments": {"type": "object", "max_bytes": 65536, "nullable": true}}},
-      {"name": "panel.confirm", "kind": "write", "echo": "none", "fields": {"ticket": {"type": "text", "max": 64, "lines": false}}}
+      {"name": "panel.confirm", "kind": "write", "echo": "none", "fields": {"ticket": {"type": "text", "max": 64, "lines": false}}},
+      {"name": "actions.pending", "kind": "read", "callers": ["screens"], "summary": {"es": "Lo que tu IA pidió hacer en un artefacto", "en": "What your AI asked to do in an artifact"}},
+      {"name": "actions.report", "kind": "write", "callers": ["screens"], "echo": "none", "summary": {"es": "Lo que respondió el artefacto, para tu IA", "en": "What the artifact answered, for your AI"}},
+      {"name": "actions.always", "kind": "write", "callers": ["screens"], "echo": "none", "summary": {"es": "Los artefactos a los que dijiste «Siempre»", "en": "The artifacts you answered «Always»"}}
     ]
   }]
 }

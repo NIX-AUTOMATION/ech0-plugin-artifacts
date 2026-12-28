@@ -28,6 +28,7 @@ from .domain.events import ArtifactDeleted
 from .engine import Engine
 from . import sync_provider
 from .features.delete.handler import announce_deletion
+from .features.actions.handler import Actions
 from .features.panel.handler import PanelService
 from .features.owner_handoff import handler as owner_handoff
 from .http_routes import PREFIXES, Routes
@@ -65,6 +66,8 @@ class Plugin:
         # The panel beside the chat (2.6.0): the person's permissions and the calls the chat page relays for a tab.
         self.panel = PanelService(ctx, lambda: self.engine.ARTEFACTOS, self.engine.PANEL_GRANTS,
                                   log=lambda text: journal.append(ctx, "artifacts", f"panel: {text}"))
+        # The artifacts' actions (2.9.0, plan-panel-ia step 4): what each lists in its artifact.json, as the AI's tools.
+        self.actions = Actions(ctx, lambda: self.engine.ARTEFACTOS, lambda: ctx.data_dir)
 
     # ── the whole start ────────────────────────────────────────────────────────────────────────────────────────────
     def begin(self) -> None:
@@ -101,7 +104,7 @@ class Plugin:
 
     # ── the contract ───────────────────────────────────────────────────────────────────────────────────────────────
     def _operations(self) -> dict:
-        table = {**contract_v1.provider(_Runtime(self.engine)), **self.panel.table()}
+        table = {**contract_v1.provider(_Runtime(self.engine)), **self.panel.table(), **self.actions.table()}
         return {name: self._wrap(name, fn) for name, fn in table.items()}
 
     def _wrap(self, name: str, fn: Any) -> Any:
@@ -155,6 +158,13 @@ class Plugin:
                          annotations=_annotations(tool))
         ctx.add_instructions(tools.instruccion())
         ctx.add_instructions(tools.instruccion_panel())
+        ctx.add_instructions(
+            "Artifacts' actions: a folder artifact may list in its artifact.json `actions` "
+            '([{"name", "description", "inputSchema", "readOnly", "needs_screen"}]) and register the same ones in its page '
+            "with WebMCP (`document.modelContext.registerTool({name, description, inputSchema, execute})`, after "
+            '`<script src="/.ech0/panel.js">`). Each becomes your tool <artifact>_<action>; it runs in the page, beside '
+            "the chat when needs_screen is true, and one that is not readOnly asks the user first.")
+        self.actions.start()
 
     def _artifact_tool(self, name: str) -> Any:
         from . import tools
