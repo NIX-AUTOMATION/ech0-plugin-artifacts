@@ -68,6 +68,8 @@
   // An artifact that runs (its manifest has a runtime) is in apps.list under its name: joined here.
   const runsAs = (a) => running.list.find((x) => x.name === a.name) || null;
   const runWord = (x) => (x.running ? say("Corriendo", "Running") : x.exit_code ? say("Falló", "Failed") : say("Detenido", "Stopped"));
+  // A row's page drawn small: 132 px wide, not Graphite's 200, so a row is not a tall card beside the chat (Hector, 28-dec).
+  const ROW_THUMB = "--preview-row-thumb:132px";
   const smallIcon = (name) => el("gr-icon", { name, style: "--gr-icon-size:14px;vertical-align:-2px;margin-right:6px" });
 
   // ── the joined view: one list, a filter per computer (Orbit E6, nix.orbit@1 view.items) ─────────────────────────
@@ -256,7 +258,7 @@
 
   // A row, the same on a phone and a desktop: its page drawn small, who sees it and when it changed.
   function row(a, repaint) {
-    const r = el("gr-preview-row", { interactive: true, heading: title(a), icon: icon(a), src: isPage(a) ? fileUrl(a) : null },
+    const r = el("gr-preview-row", { interactive: true, style: ROW_THUMB, heading: title(a), icon: icon(a), src: isPage(a) ? fileUrl(a) : null },
       PICTURE.has(ext(a.name)) ? el("img", { slot: "preview", alt: "", src: fileUrl(a), loading: "lazy" }) : null,
       ...lines(a).map((parts) => el("span", { slot: "sub" }, ...parts)),
       joined.on() ? localLabel(a) : null,
@@ -272,7 +274,7 @@
     const item = view.cards
       ? el("div", { class: "s-cards" }, el("gr-card", { interactive: true, heading: "Computer Screen", description: sub.map((p) => p[p.length - 1]).reverse().join(" · ") },
         el("gr-page-preview", { slot: "media", class: "s-preview", icon: "app", label: "Computer Screen" })))
-      : el("gr-preview-row", { interactive: true, heading: "Computer Screen", icon: "app" }, ...sub.map((parts) => el("span", { slot: "sub" }, ...parts)));
+      : el("gr-preview-row", { interactive: true, style: ROW_THUMB, heading: "Computer Screen", icon: "app" }, ...sub.map((parts) => el("span", { slot: "sub" }, ...parts)));
     item.addEventListener("click", () => go("#pantalla"));
     return item;
   }
@@ -327,7 +329,7 @@
     const item = view.cards
       ? el("gr-card", { interactive: true, heading: g.name, description: say("Grupo", "Group") + ` · ${count(members.length)}` },
         el("gr-page-preview", { slot: "media", class: "s-preview", icon: "folder", src: isPage(first) ? fileUrl(first) : null, label: g.name }))
-      : el("gr-preview-row", { interactive: true, heading: g.name, icon: "folder", src: isPage(first) ? fileUrl(first) : null },
+      : el("gr-preview-row", { interactive: true, style: ROW_THUMB, heading: g.name, icon: "folder", src: isPage(first) ? fileUrl(first) : null },
         el("span", { slot: "sub" }, smallIcon("folder"), say("Grupo", "Group") + ` · ${count(members.length)}`),
         el("span", { slot: "sub" }, last ? edited(last) : say("Vacío", "Empty")));
     item.addEventListener("click", () => go("#grupo/" + encodeURIComponent(g.id)));
