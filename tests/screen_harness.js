@@ -25,6 +25,8 @@
  * an answer {"$reject": message} is a refusal. `side: true` gives the frame nix-ui 2.7.0's side region, and `has`
  * names the screens other plugins registered (Chat's, "chat"). It then prints `steps`: the calls each action made (and the shell
  * call's `result`; with `look: true` the page, the band and what hangs from the body right after), and `final`, the page after the last one.
+ * `{ai: <action id>, input}` runs one of the AI's actions (the screen's `actions`, surfaces.json) on the frame's page,
+ * its `result` {done: words} or {failed: words}; `inSide: true` draws the frame as one beside the chat.
  * `session` is /auth/state's answer (`{remote: false}`: the page is on the computer it shows); `toasts`, printed, are
  * the toasts' words in order.
  */
@@ -310,7 +312,8 @@ const settle = async () => { for (let i = 0; i < 20; i++) await new Promise((r) 
   vm.runInThisContext(fs.readFileSync(screenPath, "utf8"), { filename: screenPath, importModuleDynamically });
   const def = screens[spec.screen];
   if (!def) throw new Error(`the script registered no screen "${spec.screen}"`);
-  const newFrame = () => ({ page: el("main"), end: el("div"), dock: el("div"), title: "", back: null });
+  // `inSide`: the frame nix-ui's sideScreen gives a screen drawn beside the chat (where the AI's actions run).
+  const newFrame = () => ({ page: el("main"), end: el("div"), dock: el("div"), title: "", back: null, ...(spec.inSide ? { inSide: true } : {}) });
   let frame = newFrame();
   let first = null;
   if (spec.twice) {
@@ -349,6 +352,10 @@ const settle = async () => { for (let i = 0; i < 20; i++) await new Promise((r) 
         node.dispatchEvent(Object.assign(new Event(action.event, { bubbles: true }), action.init || {}));
       } else if (action.screen) {
         result = await def[action.screen](action.view === undefined ? spec.view || "" : action.view);
+      } else if (action.ai) {
+        // One of the AI's actions (surfaces.json), as nix-ui's surfaceAct runs it: its input and {root: the page}.
+        try { result = { done: await def.actions[action.ai]({ ...(action.input || {}) }, { root: frame.page }) }; }
+        catch (e) { result = { failed: String((e && e.message) || e) }; }
       } else if (action.remote !== undefined) {
         remote = action.remote;
       } else if (action.wait) {

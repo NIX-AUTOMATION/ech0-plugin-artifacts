@@ -7,6 +7,72 @@
     "summary": {
       "es": "Todo lo que hizo tu agente: páginas, apps y archivos",
       "en": "Everything your agent made: pages, apps and files"
-    }
+    },
+    "places": [
+      {
+        "view": "",
+        "label": {
+          "es": "Artefactos",
+          "en": "Artifacts"
+        }
+      },
+      {
+        "view": "pantalla",
+        "label": {
+          "es": "Computer Screen",
+          "en": "Computer Screen"
+        }
+      }
+    ],
+    "actions": [
+      {
+        "id": "buscar",
+        "label": {
+          "es": "Buscar un artefacto",
+          "en": "Search for an artifact"
+        },
+        "input": {
+          "texto": {
+            "type": "text",
+            "label": {
+              "es": "Lo que se busca",
+              "en": "What to search"
+            }
+          }
+        }
+      },
+      {
+        "id": "grupo",
+        "label": {
+          "es": "Abrir un grupo",
+          "en": "Open a group"
+        },
+        "input": {
+          "grupo": {
+            "type": "text",
+            "label": {
+              "es": "El grupo (su nombre)",
+              "en": "The group (its name)"
+            }
+          }
+        }
+      },
+      {
+        "id": "abrir",
+        "label": {
+          "es": "Abrir un artefacto",
+          "en": "Open an artifact"
+        },
+        "input": {
+          "nombre": {
+            "type": "text",
+            "label": {
+              "es": "El artefacto (su nombre o título)",
+              "en": "The artifact (its name or title)"
+            }
+          }
+        }
+      }
+    ]
   }
 }

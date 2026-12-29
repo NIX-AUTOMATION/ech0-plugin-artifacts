@@ -21,6 +21,8 @@
  * Views in the fragment: (none) the list; #grupo/<id> one group; #canvas/<name> one artifact; #app/<name> how one
  * that runs runs; #pantalla Computer Screen: the computer's screen live and «Controlar», the owner's mouse, fingers
  * and keys on it in the whole window (remote.js; the picture streams only while that page is on screen and visible).
+ * Beside the chat (surfaces.json, plan-panel-ia step 5) the AI opens it at a place (the list, Computer Screen) and
+ * does what it declares, all read-only: «buscar» (the search bar), «grupo» (one group) and «abrir» (one artifact).
  *
  * The joined view (Orbit E6): with Orbit and more than this computer, the list has a filter per computer on top,
  * each artifact says where it lives, and the ones only another computer has follow, read-only (nix.orbit@1
@@ -715,7 +717,7 @@
   // One picture at a time, and only while its page is on screen and visible: the shell's hide and leave, a hidden tab
   // or a locked phone stop it, so nothing downloads in the background.
   const SCREEN = ["nix.screen", 1];
-  const REMOTE = "/plugins/ui/artifacts/ui/remote.js?v=2.9.1";
+  const REMOTE = "/plugins/ui/artifacts/ui/remote.js?v=2.9.3";
   let pantalla = null; // the Computer Screen page drawn last: {group, picture, foot, where, local, fit}
   let onScreen = null; // the picture whose page is on screen: it streams while the page is visible
   document.addEventListener("visibilitychange", () => {
@@ -854,8 +856,54 @@
   };
   const leave = putAway;
 
+  // ── what the AI may do here (surfaces.json `actions`, plan-panel-ia step 5): read-only, beside the chat ──────────
+  const sideFrames = new WeakMap(); // beside the chat: a frame's page → its frame, for the AI's actions
+  /** The surface beside the chat drawn again in place at view `v` (the same frame, as a tap would on its own page). */
+  async function redraw(root, v) {
+    const frame = root ? sideFrames.get(root) : null;
+    if (!frame || !root.isConnected) throw new Error(say("Artefactos no está abierto.", "Artifacts is not open."));
+    if (pantalla && root.contains(pantalla.foot)) putAway(); // its picture stops streaming
+    frame.page.replaceChildren();
+    frame.dock.replaceChildren();
+    if (frame.end) frame.end.replaceChildren();
+    await render(v, frame);
+  }
+  /** The one whose id or name is `text` (no case, no accents); else the only one whose name has it. */
+  const findBy = (items, text, ...keys) => {
+    const k = plain(text).trim();
+    if (!k) return null;
+    const exact = items.find((x) => keys.some((key) => plain(x[key]) === k));
+    if (exact) return exact;
+    const some = items.filter((x) => keys.some((key) => plain(x[key]).includes(k)));
+    return some.length === 1 ? some[0] : null;
+  };
+  const actions = {
+    /** «buscar»: the list with what the search bar keeps, written in the bar too. */
+    async buscar({ texto = "" } = {}, { root } = {}) {
+      view.q = String(texto).trim();
+      await redraw(root, "");
+      return view.q ? say(`Buscando «${view.q}».`, `Searching “${view.q}”.`) : say("Todos los artefactos.", "Every artifact.");
+    },
+    /** «grupo»: one group, by its name. */
+    async grupo({ grupo = "" } = {}, { root } = {}) {
+      const made = await api.groups();
+      const g = findBy(made, grupo, "id", "name");
+      if (!g) throw new Error(say(`No hay un grupo «${grupo}». Hay: ${made.map((x) => x.name).join(", ") || "ninguno"}.`, `There is no group “${grupo}”. There are: ${made.map((x) => x.name).join(", ") || "none"}.`));
+      await redraw(root, "grupo/" + g.id);
+      return say(`Grupo «${g.name}».`, `Group “${g.name}”.`);
+    },
+    /** «abrir»: one artifact's view (#canvas/<name>), by its name or its title. */
+    async abrir({ nombre = "" } = {}, { root } = {}) {
+      const a = findBy(await api.list(), nombre, "name", "title");
+      if (!a) throw new Error(say(`No hay un artefacto «${nombre}».`, `There is no artifact “${nombre}”.`));
+      await redraw(root, "canvas/" + a.name);
+      return say(`«${title(a)}» abierto.`, `“${title(a)}” open.`);
+    },
+  };
+
   function render(v, frame) {
     frame.title = say("Artefactos", "Artifacts");
+    if (frame.inSide) sideFrames.set(frame.page, frame);
     if (v === "pantalla") return viewScreen(frame);
     if (v.startsWith("canvas/")) return viewCanvas(frame, decodeURIComponent(v.slice(7)));
     if (v.startsWith("app/")) return viewApp(frame, decodeURIComponent(v.slice(4)));
@@ -864,6 +912,6 @@
   }
 
   window.ech0Shell.screen("artifacts", { title: say("Artefactos", "Artifacts"), render, refresh, hide, resume, leave, cache: true,
-    live: ["nix.artifacts", "ech0.publishing"] });
+    live: ["nix.artifacts", "ech0.publishing"], actions });
   window.ech0Shell.nav({ value: "artifacts", label: { es: "Artefactos", en: "Artifacts" }, before: "tienda" });
 })();
