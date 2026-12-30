@@ -399,20 +399,31 @@ def _viewer_script() -> str:
 
 
 VIEWER_SCRIPT = _viewer_script()
-# The viewer page runs only VIEWER_SCRIPT (by its hash) and the ECH0
-# layer's script from its own origin (vcp.py); it loads its main file from
-# its own origin and nothing else.
-VIEWER_CSP = ("default-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'sha256-"
-              + base64.b64encode(hashlib.sha256(VIEWER_SCRIPT.encode("utf-8")).digest()).decode()
-              + "'; connect-src 'self'; img-src 'self'; media-src 'self'")
+# Every viewer page's script in <head>: ui/look.js, the page clear in a frame and in ECH0's theme.
+VIEWER_LOOK_SCRIPT = assets.text(__file__, "ui", "look.js")
+
+
+def _script_hash(script: str) -> str:
+    return "'sha256-" + base64.b64encode(hashlib.sha256(script.encode("utf-8")).digest()).decode() + "'"
+
+
+# The viewer page runs only VIEWER_LOOK_SCRIPT and VIEWER_SCRIPT (by their
+# hashes) and the ECH0 layer's script from its own origin (vcp.py); it loads
+# its main file from its own origin and nothing else.
+VIEWER_CSP = ("default-src 'none'; style-src 'unsafe-inline'; script-src 'self' "
+              + _script_hash(VIEWER_LOOK_SCRIPT) + " " + _script_hash(VIEWER_SCRIPT)
+              + "; connect-src 'self'; img-src 'self'; media-src 'self'")
 _VIEWER_WORDS = {
     "es": ("Este archivo es demasiado grande para mostrarlo aquí.", "Abrir {name} tal cual"),
     "en": ("This file is too large to show here.", "Open {name} as it is"),
 }
 _VIEWER_PAGE = assets.text(__file__, "ui", "viewer_page.html")
 # The viewer's look: Graphite's tokens (kernel/plain_page.py) and the page's own measures; no brand around the file.
+# Framed (ui/look.js sets data-clear) it has no fill and the frame's colour scheme, so ECH0's background shows
+# through (Hector, 30-dec: the artifact beside the chat on ECH0's gradient, like the other screens).
 _VIEWER_STYLE = plain_page.TOKENS + """
 html { background: var(--paper); }
+html[data-clear] { background: transparent; color-scheme: normal; }
 body { margin: 0; min-height: 100vh; color: var(--text); font: 300 16px/1.6 var(--font-sans); -webkit-font-smoothing: antialiased; }
 main { box-sizing: border-box; max-width: 48rem; margin: 0 auto; padding: 24px 16px; overflow-wrap: anywhere; }
 main.image, main.video { max-width: none; min-height: 100vh; display: grid; place-items: center; }
@@ -504,7 +515,7 @@ def _open_main(folder: Path, main: str):
 
 def _viewer_page(what: dict, method: str, lang: str, content: str, script: str = "") -> Reply:
     body = _VIEWER_PAGE.format(lang=lang, title=html.escape(what["title"]), kind=what["type"], content=content,
-                               script=script, style=_VIEWER_STYLE).encode("utf-8")
+                               script=script, style=_VIEWER_STYLE, look=VIEWER_LOOK_SCRIPT).encode("utf-8")
     headers = [
         ("Content-Type", "text/html; charset=utf-8"),
         ("Content-Length", str(len(body))),

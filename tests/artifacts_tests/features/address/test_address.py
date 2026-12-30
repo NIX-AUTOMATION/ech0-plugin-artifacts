@@ -483,9 +483,9 @@ def test_a_store_package_of_static_files_or_shown_by_the_viewer_carries_the_pack
         assert r.status == 200 and b"/.ech0/vcp.js" not in r.body
         csps = r.headers["content-security-policy"]
         hashes = proxy_apps.SCRIPT_HASH.findall(bridge.VIEWER_CSP)
-        assert len(hashes) == 1 and csps == [bridge.VIEWER_CSP, proxy_apps.package_csp(["http://127.0.0.1:8766"],
+        assert len(hashes) == 2 and csps == [bridge.VIEWER_CSP, proxy_apps.package_csp(["http://127.0.0.1:8766"],
                                                                                        hashes)]
-        assert f"script-src 'self' {hashes[0]};" in csps[1]
+        assert f"script-src 'self' {hashes[0]} {hashes[1]};" in csps[1]
         for route in (vcp.REPORT_PATH, vcp.NEXT_PATH, vcp.RESULT_PATH, vcp.FOLLOW_PATH):
             r = ask(port, f"site.localhost:{port}", route, "POST", "Content-Length: 0\r\n")
             assert r.status == 404, route

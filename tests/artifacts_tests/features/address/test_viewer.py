@@ -440,10 +440,14 @@ def _one(r, name):
 
 
 def _csp() -> str:
-    script = bridge.VIEWER_SCRIPT
-    digest = base64.b64encode(hashlib.sha256(script.encode("utf-8")).digest()).decode()
-    return ("default-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'sha256-" + digest + "'; "
+    def digest(script):
+        return base64.b64encode(hashlib.sha256(script.encode("utf-8")).digest()).decode()
+    return ("default-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'sha256-"
+            + digest(bridge.VIEWER_LOOK_SCRIPT) + "' 'sha256-" + digest(bridge.VIEWER_SCRIPT) + "'; "
             "connect-src 'self'; img-src 'self'; media-src 'self'")
+
+
+LOOK = f"<script>{bridge.VIEWER_LOOK_SCRIPT}</script>"
 
 
 def test_the_csp_is_exact_and_its_hash_is_the_inline_script():
@@ -454,6 +458,21 @@ def test_the_csp_is_exact_and_its_hash_is_the_inline_script():
     viewer = (Path(__file__).resolve().parents[4] / "backend" / "features" / "address" / "ui" / "viewer.js").read_text(encoding="utf-8")
     assert bridge.VIEWER_SCRIPT == markdown + "\n" + viewer
     assert "</script" not in bridge.VIEWER_SCRIPT.lower() and "<!--" not in bridge.VIEWER_SCRIPT
+    look = (Path(__file__).resolve().parents[4] / "backend" / "features" / "address" / "ui" / "look.js").read_text(encoding="utf-8")
+    assert bridge.VIEWER_LOOK_SCRIPT == look
+    assert "</script" not in look.lower() and "<!--" not in look
+
+
+def test_framed_the_viewer_has_no_fill_and_takes_only_the_parents_theme_words():
+    # Hector, 30-dec: beside the chat ECH0's gradient shows behind the file; opened alone it keeps Graphite's paper.
+    style = bridge._VIEWER_STYLE
+    assert "html { background: var(--paper); }" in style
+    assert "html[data-clear] { background: transparent; color-scheme: normal; }" in style
+    look = bridge.VIEWER_LOOK_SCRIPT
+    assert "e.source !== window.parent" in look and 'd.ech0 !== "theme"' in look
+    assert 'd.theme === "dia" || d.theme === "noche"' in look
+    for never in ("innerHTML", "eval(", "fetch(", "location", "postMessage"):
+        assert never not in look, never
 
 
 def _page_headers(r):
@@ -478,9 +497,12 @@ def test_each_viewer_page(mac, label, element):
     assert r.status == 200
     _page_headers(r)
     assert r.body.decode().count(element) == 1, r.body
-    # no script of the content, and no other way to embed it
+    # only ECH0's look script in <head>; no script of the content, and no other way to embed it
+    body = r.body.decode()
+    assert body.count(LOOK) == 1 and body.index(LOOK) < body.index("</head>")
+    rest = body.replace(LOOK, "").encode()
     for tag in (b"<script", b"<object", b"<embed", b"<iframe"):
-        assert tag not in r.body.lower()
+        assert tag not in rest.lower()
     assert SVG not in r.body
 
 
@@ -492,7 +514,7 @@ def test_the_markdown_page_carries_the_source_escaped_and_one_script(mac):
     assert f'<pre id="ech0-source">{html.escape(HOSTILE_MD)}</pre>' in body
     assert '<article id="ech0-doc"></article>' in body
     # the only script is ours, whole, and the content's markup is text
-    assert body.count("<script") == 1 and f"<script>{bridge.VIEWER_SCRIPT}</script>" in body
+    assert body.count("<script") == 2 and f"<script>{bridge.VIEWER_SCRIPT}</script>" in body and LOOK in body
     for raw in ("<script>alert", "<img src=x", "</pre><script>"):
         assert raw not in body
     # the title escaped (kills an unescaped title)

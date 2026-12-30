@@ -581,6 +581,31 @@
     return card;
   }
 
+  // The Canvas's frame is clear (Hector, 30-dec: «transparente», the artifact on ECH0's gradient like the other
+  // screens): no fill around or under its page, and the frame's colour scheme left plain, so a page with no background
+  // of its own shows ECH0's and one that paints its own keeps it. ECH0's viewer pages (Markdown, text, images) take
+  // ECH0's theme from the word posted to them on load and on every change (address/ui/look.js); only Graphite's tokens.
+  const CLEAR_FRAME = ".s-canvas>gr-frame{--frame-fill:transparent}"
+    + ".s-canvas>gr-frame::part(iframe){background:transparent;color-scheme:normal}"
+    + ".s-canvas>gr-frame::part(state){background:transparent}";
+  const themeWord = () => {
+    const t = document.documentElement.dataset.theme;
+    if (t === "dia" || t === "noche") return t;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "dia" : "noche";
+  };
+  let canvasShown = null;
+  function tellTheme(f) {
+    const i = f && f.isConnected && f.shadowRoot ? f.shadowRoot.querySelector("iframe") : null;
+    if (i && i.contentWindow) i.contentWindow.postMessage({ ech0: "theme", v: 1, theme: themeWord() }, "*");
+  }
+  if (typeof MutationObserver === "function" && document.documentElement) {
+    new MutationObserver(() => tellTheme(canvasShown)).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  }
+  if (window.matchMedia) {
+    const light = window.matchMedia("(prefers-color-scheme: light)");
+    if (light.addEventListener) light.addEventListener("change", () => tellTheme(canvasShown));
+  }
+
   /** The artifact between the band and the window's bottom, the same gap everywhere (Hector, 2-dec): its sides even
    *  with the band's ‹ and buttons; above it and below it, the band's own distance from the window's top. Its holder
    *  says data-fit, so the shell drops the band's fade here (nothing scrolls under it). Kept on resize; let go once
@@ -656,7 +681,9 @@
     const remote = !here && a.kind === "folder" && a.remote_url ? a.remote_url : "";
     const src = remote || `${url}?v=${encodeURIComponent(a.modified || "")}`;
     const shown = el("gr-frame", { label: title(a), src, sandbox: sandboxFor(remote), timeout: "0" });
-    holder.replaceChildren(shown);
+    shown.addEventListener("gr-load", () => tellTheme(shown));
+    canvasShown = shown;
+    holder.replaceChildren(el("style", {}, CLEAR_FRAME), shown);
     fitToBottom(shown);
   }
 
@@ -717,7 +744,7 @@
   // One picture at a time, and only while its page is on screen and visible: the shell's hide and leave, a hidden tab
   // or a locked phone stop it, so nothing downloads in the background.
   const SCREEN = ["nix.screen", 1];
-  const REMOTE = "/plugins/ui/artifacts/ui/remote.js?v=2.9.3";
+  const REMOTE = "/plugins/ui/artifacts/ui/remote.js?v=2.10.0";
   let pantalla = null; // the Computer Screen page drawn last: {group, picture, foot, where, local, fit}
   let onScreen = null; // the picture whose page is on screen: it streams while the page is visible
   document.addEventListener("visibilitychange", () => {
