@@ -101,7 +101,9 @@ def answer(path: str, method: str, if_none_match: str | None = None, root: Path 
         ("ETag", tag),
         ("ECH0-Graphite-Version", release.version),
         ("X-Content-Type-Options", "nosniff"),
+        # Public bytes: a sandboxed frame (an opaque origin) may read them and which release answered.
         ("Access-Control-Allow-Origin", "*"),
+        ("Access-Control-Expose-Headers", "ECH0-Graphite-Version"),
     ]
     if if_none_match and tag in [t.strip() for t in if_none_match.split(",")]:
         return Served(304, headers, b"")

@@ -228,6 +228,7 @@ def test_the_artifact_s_manifest_decides_which_release_answers(tmp_path, ech0):
     assert _header(follows, "Cache-Control") == "no-cache"
     assert "immutable" in _header(pinned, "Cache-Control")
     assert _header(follows, "Content-Type").startswith("text/css")
+    assert _header(follows, "Access-Control-Expose-Headers") == "ECH0-Graphite-Version"
     assert follows.body.startswith(b"/* Graphite 0.14.16") and b"@layer graphite {" in follows.body
     plain = served.answer(graphite.STYLE_ADDRESS, "GET", root=root, label="plain")
     assert plain.status == 404 and b"Graphite is off for this artifact" in plain.body
