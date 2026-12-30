@@ -4,42 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title>
-<style>
 {style}
-  * {{ box-sizing: border-box; }}
-  html {{ background: var(--paper); }}
-  :root[data-clear] {{ background: transparent; color-scheme: normal; }}
-  body {{
-    margin: 0; min-height: 100vh; color: var(--text); font: 300 16px/1.6 var(--font-sans);
-    -webkit-font-smoothing: antialiased; overflow-wrap: anywhere;
-  }}
-  main {{ max-width: var(--main-width); margin: 0 auto; padding: 32px 20px; }}
-  h1, h2, h3, h4 {{ margin: 0 0 .5em; font-weight: 300; line-height: 1.15; }}
-  h1 {{ font-size: clamp(30px, 5vw, 44px); }}
-  h2 {{ font-size: 26px; }}
-  h3 {{ font-size: 20px; font-weight: 400; }}
-  p, ul, ol, table, pre {{ margin: 0 0 1em; }}
-  small, figcaption {{ color: var(--text-soft); }}
-  a {{ color: var(--text); }}
-  hr {{ border: 0; border-top: 1px solid var(--line); margin: 2em 0; }}
-  code, pre {{ font: 13px/1.6 var(--font-mono); }}
-  pre {{ padding: 12px 14px; border-radius: var(--radius-row); background: var(--fill); white-space: pre-wrap; }}
-  table {{ width: 100%; border-collapse: collapse; }}
-  th, td {{ padding: 10px 8px 10px 0; border-bottom: 1px solid var(--line); text-align: left; }}
-  th {{ font-weight: 400; color: var(--text-soft); }}
-  img, video, svg, canvas {{ max-width: 100%; height: auto; }}
-  input, textarea, select {{
-    padding: 8px 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none;
-    color: var(--text); font: inherit; outline: none;
-  }}
-  input:focus, textarea:focus, select:focus {{ border-bottom-color: var(--text); }}
-  button {{
-    padding: 7px 20px; border: 0; border-radius: var(--radius-pill); font: inherit; font-size: 13px;
-    letter-spacing: .02em; cursor: pointer; background: var(--text); color: var(--on-ink);
-  }}
-  button:hover {{ opacity: .85; }}
-  :focus-visible {{ outline: var(--focus-ring); outline-offset: var(--focus-offset); }}
-</style>
 <script>{look}</script>
 </head>
 <body>

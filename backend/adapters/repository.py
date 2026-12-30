@@ -13,6 +13,7 @@ from pathlib import Path
 
 from .files import loose_files
 from .git import store
+from ..domain.graphite import Choice
 from ..domain.model import Artifact, Located, NewArtifact, Sha, Version
 
 
@@ -24,8 +25,8 @@ def list_all(folder: Path) -> list[Artifact]:
 
 # ── folder artifacts ──────────────────────────────────────────────────────
 def create(root: Path, slug: object, title: object, owner: str | None = None, lang: str = "es",
-           page: str | None = None) -> NewArtifact:
-    return NewArtifact.from_dict(store.create(root, slug, title, owner=owner, lang=lang, page=page))
+           page: str | None = None, graphite: Choice | None = None) -> NewArtifact:
+    return NewArtifact.from_dict(store.create(root, slug, title, owner=owner, lang=lang, page=page, graphite=graphite))
 
 
 def write(root: Path, slug: object, files: object, message: object) -> Sha | None:

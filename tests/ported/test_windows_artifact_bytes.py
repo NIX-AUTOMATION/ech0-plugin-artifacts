@@ -87,7 +87,8 @@ def test_a_new_artifact_on_windows_holds_the_bytes_it_holds_on_this_mac(tmp_path
     there = tmp_path / "there"
     artifact_store.create(there, "cafe", TITLE)
     assert _files(there / "cafe") == expected
-    assert folders.read_manifest(there / "cafe") == ({"name": "cafe", "title": TITLE}, None)
+    assert folders.read_manifest(there / "cafe") == (
+        {"name": "cafe", "title": TITLE, "graphite": {"use": True, "version": "latest"}}, None)
     manifest, committed = artifact_store.committed_files(there, "cafe", 100, 1 << 20)
     assert manifest["title"] == TITLE
     assert committed == {path: data for path, data in expected.items() if path != "artifact.json"}

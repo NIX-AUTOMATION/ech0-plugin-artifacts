@@ -6,7 +6,9 @@ from __future__ import annotations
 from typing import Protocol
 
 from .canvas import CanvasFile
+from .exports import ExportFolders
 from .files import LooseFiles
+from .graphite import GraphiteReleases
 from .migration import Migration
 from .repository import ArtifactRepository
 from .runner import KeeperRunner, PowerApprovals
@@ -27,3 +29,5 @@ class Ports(Protocol):
     migration: Migration
     approvals: type[PowerApprovals]
     keeper_runner: KeeperRunner
+    graphite: GraphiteReleases
+    exports: ExportFolders

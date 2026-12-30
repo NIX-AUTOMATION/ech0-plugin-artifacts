@@ -51,6 +51,7 @@ from dulwich.repo import Repo
 
 from ech0_plugin.platform import portable
 from ..files import template as artifact_template
+from ...domain.graphite import KEY as GRAPHITE_KEY, Choice
 # The rules store applies are domain/rules.py's. They are imported here under their own names, so that
 # `store.RESERVED` and `store.slug_error` are the same objects they always were.
 from ...domain.rules import CWD_CHARS_MAX, HISTORY_MAX, MESSAGE_MAX, MODES, NOMBRE, PATH_CHARS_MAX, PATH_DEPTH_MAX, PORT_MAX, PORT_MIN, RESERVED, RUNTIMES, RUN_KEYS, RUN_KEYS_REFUSED, SLUG, START_MAX, TITLE_MAX, VIEWER_KINDS, VIEWER_TYPES, _CONTROL, _MANIFEST_KEYS, _PLAIN, _title_error, command_of, cwd_error, flat_cap, manifest_error, path_error, port_error, slug_error, start_from_command, viewer_kind
@@ -186,11 +187,13 @@ def _index_tree(repo: Repo) -> bytes:
 # ── create, write, history ──────────────────────────────────────────────────
 
 
-def create(root: Path, slug, title, owner: str | None = None, lang: str = "es", page: str | None = None) -> dict:
+def create(root: Path, slug, title, owner: str | None = None, lang: str = "es", page: str | None = None,
+           graphite: Choice | None = None) -> dict:
     """A new folder artifact from the template (its words in `lang`, "en" or
-    Spanish): files, manifest, `git init` and one first commit. With `page`, the artifact holds that page as its
-    index.html instead of the template, and the commit says «Create <slug>»: what NIX MCP 1.3.1 made itself, byte for
-    byte. Refuses a bad or reserved slug, one over the flat
+    Spanish): files, manifest, `git init` and one first commit. The template's Graphite is `graphite` (None: on,
+    following the latest), written in the manifest as its switch (2.12.0). With `page`, the artifact holds that page
+    as its index.html instead of the template, with no switch, and the commit says «Create <slug>»: what NIX MCP 1.3.1
+    made itself, byte for byte. Refuses a bad or reserved slug, one over the flat
     cap of `owner` (`slug_error`), a bad title and an existing path; on any
     later failure removes the folder it made and re-raises."""
     error = slug_error(slug, owner)
@@ -208,10 +211,13 @@ def create(root: Path, slug, title, owner: str | None = None, lang: str = "es", 
         raise ValueError(f"'{slug}' already exists")
     folder.mkdir()
     try:
-        files = artifact_template.render(title, lang) if page is None else {"index.html": page}
+        choice = graphite if graphite is not None else Choice(True)
+        files = artifact_template.render(title, lang, choice) if page is None else {"index.html": page}
         for path, content in files.items():
             (folder / path).write_text(content, encoding="utf-8", newline="")
         manifest = {"name": slug, "title": title}
+        if page is None:
+            manifest[GRAPHITE_KEY] = choice.to_manifest()
         write_manifest(folder, manifest)
         _init(folder).close()
         repo = _open(folder)

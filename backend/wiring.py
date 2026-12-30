@@ -56,6 +56,22 @@ def connect(ports: Ports, store_pages: StorePages | None = None) -> None:
     for module in (browse, create, delete, history, show, write):
         module.repo = ports.repository
     show.canvas_file, show.loose_files = ports.canvas, ports.loose_files
+    # ECH0's Graphite for the artifacts that turn it on, and the copies that carry it frozen (2.12.0).
+    from .features.export import handler as export
+    from .features.graphite import handler as graphite
+
+    graphite.releases, graphite.artifact_store = ports.graphite, ports.store
+    export.artifact_store, export.exports = ports.store, ports.exports
+
+
+def keep_graphite(archive) -> object:
+    """Graphite's releases as ECH0 ships them, each one seen kept in `archive` (the plugin's data folder), bound to the
+    features that serve and freeze it; returns them. Until this runs, the releases are read but kept nowhere."""
+    from .adapters.files.graphite_releases import VendorReleases
+    from .features.graphite import handler as graphite
+
+    graphite.releases = VendorReleases(archive=archive)
+    return graphite.releases
 
 
 def store_start_refusal(name: str) -> str | None:

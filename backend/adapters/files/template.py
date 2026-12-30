@@ -6,9 +6,16 @@ so a bundle that lacks it fails at start. The specs ship that folder with a
 
 It shows nothing (Hector, 30-dec): no title on the page, no text, no buttons,
 only an empty `<main>` for the AI to fill. What it keeps is ECH0's look, so
-whatever the AI writes there reads like ECH0: the Graphite tokens it uses
-(colours, type and measures), taken from the vendored tokens file at import so
-an update of Graphite reaches it, inline, and a base typography on them.
+whatever the AI writes there reads like ECH0: Graphite's tokens (colours, type
+and measures) and ECH0's base typography on them (features/graphite/ui/base.css).
+
+Two ways, by the artifact's Graphite switch (2.12.0, domain/graphite.py):
+- on (the default, `latest` or a pinned version): the page links ECH0's Graphite
+  at its stable address, `/.ech0/graphite/graphite.css`, as its first stylesheet.
+  ECH0 serves it in `@layer graphite`, so the AI's own CSS always wins, and an
+  artifact on `latest` follows every Graphite update with no edit.
+- off: the tokens it uses, taken from the vendored tokens file at import, and the
+  same base typography, inline: the page needs nothing from ECH0.
 
 Beside the chat or on the Canvas it has no fill and takes ECH0's day or night
 theme: the same look script as ECH0's viewer pages (features/address/ui/look.js),
@@ -17,7 +24,8 @@ inline in its <head>. Opened alone it keeps Graphite's paper.
 It carries no VCP marks (data-vcp-*): an artifact that wants the AI to act on
 it declares `actions` in artifact.json and registers them with WebMCP after
 /.ech0/panel.js, which the AI adds when it writes them. The page loads nothing
-from outside: it works offline and in the canvas sandbox.
+from the internet: off it loads nothing at all, on only ECH0's Graphite from its
+own address on this computer; both work offline and in the canvas sandbox.
 """
 
 from __future__ import annotations
@@ -26,6 +34,8 @@ import re
 from pathlib import Path
 
 from ech0_plugin.platform.plain_page import TOKENS
+from ...domain import graphite
+from ...domain.graphite import Choice
 from ...domain.model import Template
 
 _HERE = Path(__file__).resolve().parent
@@ -64,9 +74,24 @@ def _literal(text: str) -> str:
     return text.replace("{", "{{").replace("}", "}}")
 
 
+# ECH0's base typography, one file for both ways (its opening comment speaks of itself: it stays out of the page).
+BASE = re.sub(r"\A\s*/\*.*?\*/\s*", "", (_HERE.parents[1] / "features" / "graphite" / "ui" / "base.css")
+              .read_text(encoding="utf-8"), count=1, flags=re.S)
+
+
+def _indented(css: str) -> str:
+    return "\n".join(("  " + line) if line.strip() else line for line in css.strip().splitlines())
+
+
+# Graphite off: the used tokens and the base, inline.
+OFF_STYLE = f"<style>\n{tokens(TOKENS)}\n{_indented(BASE)}\n</style>"
+# Graphite on: ECH0's Graphite at its stable address; the artifact.json says which release answers there.
+ON_STYLE = f'<link rel="stylesheet" href="{graphite.STYLE_ADDRESS}">'
+
 # The style and the look script go in now, as text: str.format reads braces only in the template, never in what it
 # puts in.
-_INDEX = _PAGE.replace("{style}", _literal(tokens(TOKENS))).replace("{look}", _literal(LOOK))
+_INDEX = _PAGE.replace("{style}", _literal(ON_STYLE)).replace("{look}", _literal(LOOK))
+_INDEX_OFF = _PAGE.replace("{style}", _literal(OFF_STYLE)).replace("{look}", _literal(LOOK))
 
 # The page's only word: its language, for <html lang>. It shows no text.
 WORDS = {"es": {"lang": "es"}, "en": {"lang": "en"}}
@@ -76,6 +101,8 @@ WORDS = {"es": {"lang": "es"}, "en": {"lang": "en"}}
 FILES = ("index.html",)
 
 
-def render(title: str, lang: str = "es") -> dict[str, str]:
-    """{path: content} for a new artifact titled `title` (escaped, only in <title>), in `lang` ("en", else Spanish)."""
-    return Template(_INDEX).render(title, WORDS["en" if lang == "en" else "es"])
+def render(title: str, lang: str = "es", choice: Choice = graphite.Choice(True)) -> dict[str, str]:
+    """{path: content} for a new artifact titled `title` (escaped, only in <title>), in `lang` ("en", else Spanish),
+    with Graphite as `choice` says (on, following the latest, unless told otherwise)."""
+    page = _INDEX if choice.use else _INDEX_OFF
+    return Template(page).render(title, WORDS["en" if lang == "en" else "es"])

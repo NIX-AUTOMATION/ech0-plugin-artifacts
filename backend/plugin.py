@@ -61,6 +61,8 @@ class Plugin:
         # The adapters every feature reaches the outside through, before anything runs; a store package's pages are
         # the marketplace's to judge.
         wiring.connect(file_ports(), store_pages=self.pages)
+        # Every Graphite release ECH0 ships is kept here as it is seen, so a pinned artifact keeps its own (2.12.0).
+        self.graphite = wiring.keep_graphite(ctx.data_dir / "graphite")
         self.engine = Engine(ctx.home, self.peers, lambda kind, text: journal.append(ctx, kind, text))
         self.engine.exports_dir = ctx.data_dir / "exports"
         # The panel beside the chat (2.6.0): the person's permissions and the calls the chat page relays for a tab.
@@ -78,6 +80,8 @@ class Plugin:
         self.peers.refresh_account()
         self.peers.refresh_origins()
         exports.sweep(engine.exports_dir)
+        # The Graphite ECH0 ships now, read and kept off the start's path (the first request would do it too).
+        threading.Thread(target=self.graphite.versions, daemon=True, name="artifacts-graphite").start()
 
         unsubscribe = bus.subscribe(ArtifactDeleted, self._tell_others)
         ctx.on_stop(unsubscribe)
@@ -158,6 +162,7 @@ class Plugin:
                          annotations=_annotations(tool))
         ctx.add_instructions(tools.instruccion())
         ctx.add_instructions(tools.instruccion_panel())
+        ctx.add_instructions(tools.instruccion_graphite())
         ctx.add_instructions(
             "Artifacts' actions: a folder artifact may list in its artifact.json `actions` "
             '([{"name", "description", "inputSchema", "readOnly", "needs_screen"}]) and register the same ones in its page '

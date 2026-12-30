@@ -3,7 +3,7 @@
   {
    "name": "artifacts",
    "title": null,
-   "description": "Reads the ECH0 canvas, which shows the files in the artifacts folder (self-contained HTML pages, SVG, images, PDF). action folder: the folder's path, the file types it takes and the naming rules. action list: the artifacts there, with their public link if the user published one. action history (with `name`, optional `limit` 1-100): the commits of an ECH0 folder artifact, newest first.",
+   "description": "Reads the ECH0 canvas, which shows the files in the artifacts folder (self-contained HTML pages, SVG, images, PDF). action folder: the folder's path, the file types it takes and the naming rules. action list: the artifacts there, with their public link if the user published one. action history (with `name`, optional `limit` 1-100): the commits of an ECH0 folder artifact, newest first. action export (with `name`): a standalone copy of a folder artifact as last committed, in the artifacts-exports folder, with the Graphite it uses frozen inside, so it opens in any browser without ECH0.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -12,7 +12,8 @@
       "enum": [
        "folder",
        "list",
-       "history"
+       "history",
+       "export"
       ]
      },
      "name": {
@@ -88,7 +89,7 @@
   {
    "name": "artifacts_create",
    "title": null,
-   "description": "Create an ECH0 folder artifact: a folder in the artifacts folder with its manifest (artifact.json) and its own git history (one first commit). Its index.html is a blank Graphite base with nothing on it: ECH0's colours, type and measures for day and night, a clear background beside the chat, and an empty <main> for you to fill with `artifacts_write` (keep its <head>). `language` (es or en) is the page's language. A name a deleted artifact still holds (until the panel's next start) is refused.",
+   "description": "Create an ECH0 folder artifact: a folder with its manifest (artifact.json) and its own git history (one first commit). Its index.html is a blank Graphite base: ECH0's colours, type and measures for day and night, a clear background beside the chat and an empty <main> to fill with `artifacts_write` (keep its <head>). `graphite` (default latest) is its switch, kept in artifact.json as `\"graphite\": {\"use\": true, \"version\": \"latest\"}`: the page links /.ech0/graphite/graphite.css, Graphite's tokens and base styles served by ECH0 in `@layer graphite`, so your own CSS always wins. latest follows ECH0's Graphite; a version like 0.14.16 stays pinned (edit artifact.json, not the link). For gr-* components add `<script src=\"/.ech0/graphite/graphite.js\" defer>`. off: the page carries its own styles, needing nothing from ECH0. `artifacts` action export freezes the Graphite in use inside the copy. `language`: es or en. A name a deleted artifact still holds (until the panel's next start) is refused.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -107,6 +108,11 @@
        "en"
       ],
       "description": "The user's language, for the page's lang: es or en (default es)"
+     },
+     "graphite": {
+      "type": "string",
+      "pattern": "^(?:latest|off|(?:0|[1-9]\\d{0,3})\\.(?:0|[1-9]\\d{0,3})\\.(?:0|[1-9]\\d{0,3}))$",
+      "description": "ECH0's Graphite: latest (default), a pinned version like 0.14.16, or off"
      }
     },
     "required": [
@@ -315,7 +321,7 @@
    "content": [
     {
      "type": "text",
-     "text": "[\n  {\n    \"name\": \"datos.json\",\n    \"kind\": \"file\",\n    \"size\": 9,\n    \"modified\": \"<clock>\",\n    \"viewable\": false\n  },\n  {\n    \"name\": \"nota.html\",\n    \"kind\": \"file\",\n    \"size\": 14,\n    \"modified\": \"<clock>\",\n    \"viewable\": true\n  },\n  {\n    \"name\": \"leak\",\n    \"title\": \"Leak\",\n    \"kind\": \"folder\",\n    \"runtime\": \"static\",\n    \"size\": 67,\n    \"modified\": \"<clock>\",\n    \"viewable\": true,\n    \"manifest_error\": null\n  },\n  {\n    \"name\": \"site\",\n    \"title\": \"Site\",\n    \"kind\": \"folder\",\n    \"runtime\": \"static\",\n    \"size\": 49,\n    \"modified\": \"<clock>\",\n    \"viewable\": true,\n    \"manifest_error\": null\n  }\n]"
+     "text": "[\n  {\n    \"name\": \"datos.json\",\n    \"kind\": \"file\",\n    \"size\": 9,\n    \"modified\": \"<clock>\",\n    \"viewable\": false\n  },\n  {\n    \"name\": \"nota.html\",\n    \"kind\": \"file\",\n    \"size\": 14,\n    \"modified\": \"<clock>\",\n    \"viewable\": true\n  },\n  {\n    \"name\": \"leak\",\n    \"title\": \"Leak\",\n    \"kind\": \"folder\",\n    \"runtime\": \"static\",\n    \"size\": 129,\n    \"modified\": \"<clock>\",\n    \"viewable\": true,\n    \"manifest_error\": null\n  },\n  {\n    \"name\": \"site\",\n    \"title\": \"Site\",\n    \"kind\": \"folder\",\n    \"runtime\": \"static\",\n    \"size\": 111,\n    \"modified\": \"<clock>\",\n    \"viewable\": true,\n    \"manifest_error\": null\n  }\n]"
     }
    ],
    "is_error": false
@@ -329,7 +335,7 @@
    "content": [
     {
      "type": "text",
-     "text": "Created plan, a blank Graphite page (commit <commit>). Fill its <main> with `artifacts_write` and show it with `artifacts_show`."
+     "text": "Created plan, a blank Graphite page with ECH0's Graphite, following its updates (commit <commit>). Fill its <main> with `artifacts_write` and show it with `artifacts_show`."
     }
    ],
    "is_error": false
@@ -376,7 +382,7 @@
    "content": [
     {
      "type": "text",
-     "text": "[\n  {\n    \"name\": \"datos.json\",\n    \"kind\": \"file\",\n    \"size\": 9,\n    \"modified\": \"<clock>\",\n    \"viewable\": false\n  },\n  {\n    \"name\": \"nota.html\",\n    \"kind\": \"file\",\n    \"size\": 14,\n    \"modified\": \"<clock>\",\n    \"viewable\": true\n  },\n  {\n    \"name\": \"plan\",\n    \"title\": \"Plan\",\n    \"kind\": \"folder\",\n    \"runtime\": \"static\",\n    \"size\": 53,\n    \"modified\": \"<clock>\",\n    \"viewable\": true,\n    \"manifest_error\": null\n  },\n  {\n    \"name\": \"leak\",\n    \"title\": \"Leak\",\n    \"kind\": \"folder\",\n    \"runtime\": \"static\",\n    \"size\": 67,\n    \"modified\": \"<clock>\",\n    \"viewable\": true,\n    \"manifest_error\": null\n  },\n  {\n    \"name\": \"site\",\n    \"title\": \"Site\",\n    \"kind\": \"folder\",\n    \"runtime\": \"static\",\n    \"size\": 49,\n    \"modified\": \"<clock>\",\n    \"viewable\": true,\n    \"manifest_error\": null\n  }\n]"
+     "text": "[\n  {\n    \"name\": \"datos.json\",\n    \"kind\": \"file\",\n    \"size\": 9,\n    \"modified\": \"<clock>\",\n    \"viewable\": false\n  },\n  {\n    \"name\": \"nota.html\",\n    \"kind\": \"file\",\n    \"size\": 14,\n    \"modified\": \"<clock>\",\n    \"viewable\": true\n  },\n  {\n    \"name\": \"plan\",\n    \"title\": \"Plan\",\n    \"kind\": \"folder\",\n    \"runtime\": \"static\",\n    \"size\": 115,\n    \"modified\": \"<clock>\",\n    \"viewable\": true,\n    \"manifest_error\": null\n  },\n  {\n    \"name\": \"leak\",\n    \"title\": \"Leak\",\n    \"kind\": \"folder\",\n    \"runtime\": \"static\",\n    \"size\": 129,\n    \"modified\": \"<clock>\",\n    \"viewable\": true,\n    \"manifest_error\": null\n  },\n  {\n    \"name\": \"site\",\n    \"title\": \"Site\",\n    \"kind\": \"folder\",\n    \"runtime\": \"static\",\n    \"size\": 111,\n    \"modified\": \"<clock>\",\n    \"viewable\": true,\n    \"manifest_error\": null\n  }\n]"
     }
    ],
    "is_error": false
@@ -534,7 +540,7 @@
    "content": [
     {
      "type": "text",
-     "text": "[\n  {\n    \"name\": \"datos.json\",\n    \"kind\": \"file\",\n    \"size\": 9,\n    \"modified\": \"<clock>\",\n    \"viewable\": false\n  },\n  {\n    \"name\": \"nota.html\",\n    \"kind\": \"file\",\n    \"size\": 14,\n    \"modified\": \"<clock>\",\n    \"viewable\": true\n  },\n  {\n    \"name\": \"leak\",\n    \"title\": \"Leak\",\n    \"kind\": \"folder\",\n    \"runtime\": \"static\",\n    \"size\": 67,\n    \"modified\": \"<clock>\",\n    \"viewable\": true,\n    \"manifest_error\": null\n  },\n  {\n    \"name\": \"site\",\n    \"title\": \"Site\",\n    \"kind\": \"folder\",\n    \"runtime\": \"static\",\n    \"size\": 49,\n    \"modified\": \"<clock>\",\n    \"viewable\": true,\n    \"manifest_error\": null\n  }\n]"
+     "text": "[\n  {\n    \"name\": \"datos.json\",\n    \"kind\": \"file\",\n    \"size\": 9,\n    \"modified\": \"<clock>\",\n    \"viewable\": false\n  },\n  {\n    \"name\": \"nota.html\",\n    \"kind\": \"file\",\n    \"size\": 14,\n    \"modified\": \"<clock>\",\n    \"viewable\": true\n  },\n  {\n    \"name\": \"leak\",\n    \"title\": \"Leak\",\n    \"kind\": \"folder\",\n    \"runtime\": \"static\",\n    \"size\": 129,\n    \"modified\": \"<clock>\",\n    \"viewable\": true,\n    \"manifest_error\": null\n  },\n  {\n    \"name\": \"site\",\n    \"title\": \"Site\",\n    \"kind\": \"folder\",\n    \"runtime\": \"static\",\n    \"size\": 111,\n    \"modified\": \"<clock>\",\n    \"viewable\": true,\n    \"manifest_error\": null\n  }\n]"
     }
    ],
    "is_error": false

@@ -35,7 +35,7 @@ class FakeArtifactRepository:
                 for name in self.order]
 
     def create(self, root: PurePath, slug: object, title: object, owner: str | None = None,
-               lang: str = "es", page: str | None = None) -> NewArtifact:
+               lang: str = "es", page: str | None = None, graphite=None) -> NewArtifact:
         error = rules.slug_error(slug)
         if error:
             raise ValueError(error)

@@ -6,6 +6,7 @@ from __future__ import annotations
 from pathlib import PurePath
 from typing import Protocol
 
+from ..domain.graphite import Choice
 from ..domain.model import Artifact, Located, NewArtifact, Sha, Version
 
 
@@ -13,7 +14,9 @@ class ArtifactRepository(Protocol):
     def list_all(self, folder: PurePath) -> list[Artifact]: ...
 
     def create(self, root: PurePath, slug: object, title: object, owner: str | None = None,
-               lang: str = "es", page: str | None = None) -> NewArtifact: ...
+               lang: str = "es", page: str | None = None, graphite: Choice | None = None) -> NewArtifact:
+        """`graphite`: the template's Graphite switch (None: on, following the latest); ignored with `page`."""
+        ...
 
     def write(self, root: PurePath, slug: object, files: object, message: object) -> Sha | None: ...
 

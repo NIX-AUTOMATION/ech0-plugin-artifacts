@@ -19,6 +19,7 @@ from os.path import isabs, normpath
 from pathlib import PurePath
 
 from . import actions as action_rules
+from . import graphite as graphite_rules
 from . import panel as panel_rules
 
 SLUG = re.compile(r"^(?!.*--)[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$")
@@ -35,8 +36,10 @@ RESERVED = frozenset({
 RUNTIMES = ("static", "node", "python")
 MODES = ("always", "on_demand")
 # `panel` (2.6.0): what the artifact asks to use beside the chat (domain/panel.py). Writing it grants nothing, so the
-# agent's artifact tools may write it; only the person's own click grants (features/panel).
-_MANIFEST_KEYS = {"name", "title", "runtime", "entry", "start", "port", "mode", "cwd", "strip_prefix", "panel", "actions"}
+# agent's artifact tools may write it; only the person's own click grants (features/panel). `graphite` (2.12.0): the
+# artifact's switch for ECH0's Graphite (domain/graphite.py); it grants nothing either.
+_MANIFEST_KEYS = {"name", "title", "runtime", "entry", "start", "port", "mode", "cwd", "strip_prefix", "panel", "actions",
+                  "graphite"}
 # How an artifact runs as an app. apps.AppManager runs a manifest's `start`, so
 # these keys are privileged: a write adds, changes or removes one only with
 # `allow_run_keys=True`, which only apps.py (serve, the panel's app routes)
@@ -171,6 +174,10 @@ def manifest_error(data, slug: str) -> str | None:
             return error
     if "actions" in data:
         error = action_rules.actions_error(data["actions"])
+        if error:
+            return error
+    if "graphite" in data:
+        error = graphite_rules.choice_error(data["graphite"])
         if error:
             return error
     return None

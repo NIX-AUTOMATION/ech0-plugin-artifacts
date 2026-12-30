@@ -1,4 +1,4 @@
-"""The artifact tools of the canvas, as the MCP catalogue lists them: `artifacts` (folder, list, history),
+"""The artifact tools of the canvas, as the MCP catalogue lists them: `artifacts` (folder, list, history, export),
 `artifacts_show`, `artifacts_delete`, `artifacts_create` and `artifacts_write`.
 
 Each is a use case in `features/<use case>/` (its `tool.py` declares it and says its result); this is the hub:
@@ -24,12 +24,13 @@ from mcp import types
 from .features.browse import tool as browse_tool
 from .features.create import tool as create_tool
 from .features.delete import tool as delete_tool
+from .features.export import tool as export_tool
 from .features.history import tool as history_tool
 from .features.show import tool as show_tool
 from .features.write import tool as write_tool
 from .features.tool_support import text_result
 
-ACTIONS = ("folder", "list", "history", "show", "delete", "create", "write")
+ACTIONS = ("folder", "list", "history", "export", "show", "delete", "create", "write")
 
 # One tool per class of effect (the Claude and ChatGPT directories refuse a
 # tool that both reads and deletes): `artifacts` reads, `artifacts_show`
@@ -38,7 +39,7 @@ ACTIONS = ("folder", "list", "history", "show", "delete", "create", "write")
 # with the matching action.
 # The one exception, Hector's decision, `ech0_view`, is UI's (nix-ui) since 1.2.0.
 _ACTIONS_OF = {
-    "artifacts": ("folder", "list", "history"),
+    "artifacts": ("folder", "list", "history", "export"),
     "artifacts_show": ("show",),
     "artifacts_delete": ("delete",),
     "artifacts_create": ("create",),
@@ -83,6 +84,19 @@ def instruccion_panel() -> str:
     )
 
 
+def instruccion_graphite() -> str:
+    """2.12.0: the line that tells the agent a folder artifact can use ECH0's Graphite, follow it or pin it, and carry
+    it frozen when exported."""
+    return (
+        "Graphite in artifacts: a folder artifact's artifact.json may say "
+        '`"graphite": {"use": true, "version": "latest"}` (or a version like "0.14.16" to pin it); its pages then link '
+        "`/.ech0/graphite/graphite.css` (tokens and base styles in `@layer graphite`, so the page's own CSS wins) and, "
+        'for gr-* components, `<script src="/.ech0/graphite/graphite.js" defer>`. latest follows ECH0\'s Graphite '
+        "updates with no edit. `artifacts` (action export) makes a copy with that Graphite frozen inside, which opens "
+        "without ECH0."
+    )
+
+
 def ejecutar(name: str, arguments: dict, root: Path, canvas: Path,
              owner: str | None = None, held=None) -> types.CallToolResult:
     """One of the artifact tools: its action, or its only one, to `llamar`.
@@ -113,9 +127,11 @@ def llamar(arguments: dict, root: Path, canvas: Path, owner: str | None = None,
     name = arguments.get("name")
     if not isinstance(name, str) or not name:
         return text_result("Falta `name`: el nombre del archivo del artifact.", error=True)
-    if action in ("history", "create", "write"):
+    if action in ("history", "export", "create", "write"):
         if action == "history":
             return history_tool.run(arguments, name, root)
+        if action == "export":
+            return export_tool.run(name, root)
         if action == "create":
             return create_tool.run(arguments, name, root, owner, held)
         return write_tool.run(arguments, name, root)

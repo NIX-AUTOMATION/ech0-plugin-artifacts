@@ -27,6 +27,7 @@ from ..lib import contracts
 from ..features.browse import handler as browse
 from ..features.create import handler as create
 from ..features.delete import handler as delete
+from ..features.export import handler as export
 from ..features.organize import handler as organize
 from ..features.show import handler as show
 from ..features.write import handler as write
@@ -365,7 +366,8 @@ def _engine_operations(rt: Any) -> Operations:
     def committed_files(name: object = "", files_max: object = 0, bytes_max: object = 0) -> dict:
         if not isinstance(files_max, int) or not isinstance(bytes_max, int) or files_max <= 0 or bytes_max <= 0:
             raise ValueError("files_max y bytes_max tienen que ser enteros positivos")
-        manifest, files = store.committed_files(rt.ARTEFACTOS, name, files_max, bytes_max)
+        # The copy leaves ECH0: the Graphite it uses goes inside it, frozen (2.12.0, features/export).
+        manifest, files = export.committed_files(rt.ARTEFACTOS, name, files_max, bytes_max)
         folder = exports.write(rt.exports_dir, files)
         return {"manifest": manifest, "folder": str(folder), "files": sorted(files)}
 

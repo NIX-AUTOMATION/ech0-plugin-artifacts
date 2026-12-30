@@ -61,7 +61,9 @@ def test_create_yields_template_manifest_repo_and_one_commit(root):
     result = artifact_store.create(root, "demo", "My demo")
     folder = root / "demo"
     assert result["name"] == "demo"
-    assert json.loads((folder / "artifact.json").read_text()) == {"name": "demo", "title": "My demo"}
+    # 2.12.0: the template's Graphite switch is on, following ECH0's latest.
+    assert json.loads((folder / "artifact.json").read_text()) == {
+        "name": "demo", "title": "My demo", "graphite": {"use": True, "version": "latest"}}
     for path, content in artifact_template.render("My demo").items():
         assert (folder / path).read_bytes() == content.encode()
     assert (folder / ".git").is_dir()
@@ -1237,23 +1239,42 @@ def test_template_says_the_owner_s_language_and_nothing_else(lang):
 
 def test_template_is_clear_in_a_frame_and_takes_ech0_s_theme():
     """Beside the chat ECH0's gradient shows through and its day/night word is taken, like the viewer pages: the same
-    look script (features/address/ui/look.js, its code), inline in <head>; opened alone it keeps Graphite's paper."""
+    look script (features/address/ui/look.js, its code), inline in <head>; opened alone it keeps Graphite's paper.
+    With Graphite on the clear root comes with ECH0's Graphite (features/graphite/ui/base.css); off, it is inline."""
+    from backend.domain.graphite import OFF_CHOICE
     from backend.features.address import handler as bridge
+    from backend.features.graphite import handler as graphite_feature
 
-    html = artifact_template.render("T")["index.html"]
-    head = html.split("</head>", 1)[0]
-    assert f"<script>{artifact_template.LOOK}</script>" in head and html.count("<script") == 1
     code = [line for line in bridge.VIEWER_LOOK_SCRIPT.splitlines() if not line.lstrip().startswith("//")]
     assert artifact_template.LOOK.splitlines() == code
-    assert "html {{ background: var(--paper); }}" not in html and "html { background: var(--paper); }" in html
-    assert ":root[data-clear] { background: transparent; color-scheme: normal; }" in html
+    for html in (artifact_template.render("T")["index.html"], artifact_template.render("T", "es", OFF_CHOICE)["index.html"]):
+        head = html.split("</head>", 1)[0]
+        assert f"<script>{artifact_template.LOOK}</script>" in head and html.count("<script") == 1
+    off = artifact_template.render("T", "es", OFF_CHOICE)["index.html"]
+    assert "html {{ background: var(--paper); }}" not in off and "html { background: var(--paper); }" in off
+    assert ":root[data-clear] { background: transparent; color-scheme: normal; }" in off
+    assert "html { background: var(--paper); }" in graphite_feature.BASE
+    assert ":root[data-clear] { background: transparent; color-scheme: normal; }" in graphite_feature.BASE
 
 
-def test_template_wears_graphite_s_tokens_and_loads_nothing():
+def test_template_with_graphite_on_links_ech0_s_graphite_and_nothing_else():
+    """2.12.0, the default: Graphite comes from ECH0's stable address on this computer, its first stylesheet; the page
+    holds no colour of its own and reaches nothing on the internet."""
+    html = artifact_template.render("T")["index.html"]
+    assert html.count("<link") == 1 and '<link rel="stylesheet" href="/.ech0/graphite/graphite.css">' in html
+    assert "<style>" not in html and "--paper:" not in html and "@import" not in html and "src=" not in html
+    assert "http://" not in html and "https://" not in html
+    for never in ("fetch(", "XMLHttpRequest", "import(", "url("):
+        assert never not in html, never
+    assert len(html.encode()) < 3000
+
+
+def test_template_with_graphite_off_wears_graphite_s_tokens_and_loads_nothing():
     """start-r4-03: ECH0's look from the vendored tokens (only the ones it uses), no colour of its own, nothing loaded."""
     from ech0_plugin.platform.plain_page import TOKENS
+    from backend.domain.graphite import OFF_CHOICE
 
-    html = artifact_template.render("T")["index.html"]
+    html = artifact_template.render("T", "es", OFF_CHOICE)["index.html"]
     style = html.split("<style>", 1)[1].split("</style>", 1)[0]
     for name in artifact_template.USED_TOKENS:
         assert f"--{name}:" in style, name
@@ -1265,7 +1286,7 @@ def test_template_wears_graphite_s_tokens_and_loads_nothing():
     assert "#1d4ed8" not in html and "-apple-system" not in html and "border-radius: 8px" not in html
     declared = re.findall(r"(#[0-9a-fA-F]{3,8}|rgba?\([^)]*\))", style)
     assert set(declared) <= set(re.findall(r"(#[0-9a-fA-F]{3,8}|rgba?\([^)]*\))", TOKENS)), "a colour that is not Graphite's"
-    assert "<link" not in html and "@import" not in html and "src=" not in html
+    assert "<link" not in html and "@import" not in html and "src=" not in html and "/.ech0/" not in html
     for never in ("fetch(", "XMLHttpRequest", "import(", "url("):
         assert never not in html, never
     assert len(html.encode()) < 6000

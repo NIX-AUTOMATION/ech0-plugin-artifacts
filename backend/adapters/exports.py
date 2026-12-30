@@ -1,6 +1,6 @@
 """Clean exports of a folder artifact handed to another plugin as a folder on disk (`store.committed_files`), never as
 bytes inside JSON. Each export is a fresh folder under the plugin's data folder; the caller reads it and deletes it,
-and what is left is swept after `MAX_AGE_S`."""
+and what is left is swept after `MAX_AGE_S`. A standalone copy for the person (`keep`, 2.12.0) is kept instead."""
 
 from __future__ import annotations
 
@@ -23,6 +23,27 @@ def write(base: Path, files: dict[str, bytes]) -> Path:
     sweep(base)
     folder = base / f"export-{int(time.time())}-{secrets.token_hex(8)}"
     folder.mkdir(mode=0o700)
+    _fill(folder, files)
+    return folder
+
+
+def keep(base: Path, name: str, files: dict[str, bytes]) -> Path:
+    """A standalone copy for the person (2.12.0, the `artifacts` tool's export): a new folder
+    `<base>/<name>-<UTC stamp>` holding `files`, kept (`sweep` never looks at it: it is no `export-*`). ValueError for
+    a path that would leave it."""
+    base = Path(base)
+    base.mkdir(parents=True, exist_ok=True)
+    stamp = time.strftime("%Y%m%d-%H%M%S", time.gmtime())
+    folder = base / f"{name}-{stamp}"
+    if os.path.lexists(folder):
+        folder = base / f"{name}-{stamp}-{secrets.token_hex(3)}"
+    folder.mkdir(mode=0o755)
+    _fill(folder, files)
+    return folder
+
+
+def _fill(folder: Path, files: dict[str, bytes]) -> None:
+    """`files` written into the new, empty `folder`; on any failure the folder is removed and the error raised."""
     try:
         root = folder.resolve()
         for rel, data in files.items():
@@ -36,7 +57,6 @@ def write(base: Path, files: dict[str, bytes]) -> Path:
     except BaseException:
         shutil.rmtree(folder, ignore_errors=True)
         raise
-    return folder
 
 
 def sweep(base: Path, now: float | None = None) -> None:

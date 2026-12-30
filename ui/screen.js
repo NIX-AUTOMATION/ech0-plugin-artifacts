@@ -744,7 +744,7 @@
   // One picture at a time, and only while its page is on screen and visible: the shell's hide and leave, a hidden tab
   // or a locked phone stop it, so nothing downloads in the background.
   const SCREEN = ["nix.screen", 1];
-  const REMOTE = "/plugins/ui/artifacts/ui/remote.js?v=2.11.0";
+  const REMOTE = "/plugins/ui/artifacts/ui/remote.js?v=2.12.0";
   let pantalla = null; // the Computer Screen page drawn last: {group, picture, foot, where, local, fit}
   let onScreen = null; // the picture whose page is on screen: it streams while the page is visible
   document.addEventListener("visibilitychange", () => {

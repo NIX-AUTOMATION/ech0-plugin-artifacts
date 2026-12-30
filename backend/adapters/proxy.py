@@ -153,6 +153,7 @@ from ..domain import rules as artifact_rules
 from ..features.address import handler as bridge
 from ..features.layer import handler as vcp
 from ..features.owner_handoff import handler as owner_handoff
+from ..features.graphite import handler as graphite
 from ..features.panel import helper as panel_helper
 from .git import folders as artifact_folders
 from . import proxy_http as _proxy_http
@@ -454,6 +455,9 @@ class Proxy(LayerEndpoints, Forwarding):
         if path == panel_helper.SCRIPT_PATH:
             await self._panel_script(writer, method)
             return
+        if path.startswith(graphite.PREFIX):
+            await self._graphite(writer, method, path, pairs, host, zones)
+            return
         if self.manager is not None and self.artifacts_root is not None:
             zone_hit = bridge.parse_host(host, zones)
             if zone_hit is not None:
@@ -691,6 +695,17 @@ class Proxy(LayerEndpoints, Forwarding):
         body = panel_helper.script()
         await self._reply(writer, bridge.Reply("200 OK", panel_helper.script_headers(len(body)),
                                                body if method == "GET" else b""))
+
+    async def _graphite(self, writer, method: str, path: str, headers, host: str, zones) -> None:
+        """ECH0's Graphite (2.12.0, features/graphite): in every tier and both modes, as the panel's helper. On an
+        artifact's own address its artifact.json says which release answers (read off the loop)."""
+        hit = bridge.parse_host(host, zones) if zones is not None else None
+        label = hit[0] if hit else None
+        etag = next((v for n, v in headers if n.lower() == "if-none-match"), None)
+        served = await self._off_loop(graphite.answer, path, method, etag, self.artifacts_root, label)
+        status = {200: "200 OK", 304: "304 Not Modified", 404: "404 Not Found",
+                  405: "405 Method Not Allowed"}.get(served.status, f"{served.status} Error")
+        await self._reply(writer, bridge.Reply(status, served.headers, served.body))
 
     def _panel_hosts(self, label: str) -> tuple | None:
         """`panel_hosts(label)`, in the lookup threads. A lookup that breaks serves the page as one with permissions and

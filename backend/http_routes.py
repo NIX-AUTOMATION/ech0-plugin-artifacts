@@ -26,13 +26,15 @@ from ech0_plugin.errors import Refused
 from .adapters.files import loose_files
 from .adapters.proxy_http import package_csp
 from .domain.model import Busy, RemoveFailed
+from .features.graphite import handler as graphite
 from .features.layer import handler as vcp
 from .features.panel import helper as panel_helper
 from .features.preview import handler as preview
 
 Response = tuple[int, Mapping[str, str], Any]
 
-PREFIXES = ("/artifacts", "/apps", "/canvas", "/lan", "/.ech0/vcp.js", "/.ech0/vcp", "/.ech0/panel.js")
+PREFIXES = ("/artifacts", "/apps", "/canvas", "/lan", "/.ech0/vcp.js", "/.ech0/vcp", "/.ech0/panel.js",
+            "/.ech0/graphite")
 _ACTIONS = {"start": "apps.start", "stop": "apps.stop", "remove": "apps.remove"}
 
 
@@ -112,6 +114,8 @@ class Routes:
             return self.vcp_script(method)
         if path == panel_helper.SCRIPT_PATH:
             return self.panel_script(method)
+        if path.startswith(graphite.PREFIX):
+            return self.graphite(path, method, request)
         who = self.who(request)
         if not who.forwarded:
             return _missing()
@@ -308,6 +312,12 @@ class Routes:
             return _missing()
         body = panel_helper.script()
         return 200, dict(panel_helper.script_headers(len(body))), body
+
+    def graphite(self, path: str, method: str, request: Any) -> Response:
+        """ECH0's Graphite (2.12.0): public and static, as the panel's helper. On the panel's own address no artifact
+        is behind it, so the latest answers unless the path names a release."""
+        served = graphite.answer(path, method, request.header("if-none-match", None))
+        return served.status, dict(served.headers), served.body
 
     @staticmethod
     def _vcp_gate(request: Any, who: Who, cap: int) -> tuple[str, str, bytes] | None:

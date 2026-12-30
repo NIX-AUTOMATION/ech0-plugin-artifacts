@@ -1,7 +1,7 @@
 {
   "format": 1,
   "name": "artifacts",
-  "version": "2.11.0",
+  "version": "2.12.0",
   "repository": "https://github.com/NIX-AUTOMATION/ech0-plugin-artifacts",
   "author": "nix",
   "type": "plugin",
@@ -118,6 +118,10 @@
     },
     {
       "prefix": "/.ech0/panel.js",
+      "gate": "public"
+    },
+    {
+      "prefix": "/.ech0/graphite",
       "gate": "public"
     },
     {
