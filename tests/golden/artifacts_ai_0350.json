@@ -88,7 +88,7 @@
   {
    "name": "artifacts_create",
    "title": null,
-   "description": "Create an ECH0 folder artifact: a folder in the artifacts folder, born from the ECH0 template, with its manifest (artifact.json) and its own git history (one first commit); its first page is in `language` (es or en). `artifacts_write` changes it. A name a deleted artifact still holds (until the panel's next start) is refused.",
+   "description": "Create an ECH0 folder artifact: a folder in the artifacts folder with its manifest (artifact.json) and its own git history (one first commit). Its index.html is a blank Graphite base with nothing on it: ECH0's colours, type and measures for day and night, a clear background beside the chat, and an empty <main> for you to fill with `artifacts_write` (keep its <head>). `language` (es or en) is the page's language. A name a deleted artifact still holds (until the panel's next start) is refused.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -106,7 +106,7 @@
        "es",
        "en"
       ],
-      "description": "The user's language, for the page's first words: es or en (default es)"
+      "description": "The user's language, for the page's lang: es or en (default es)"
      }
     },
     "required": [
@@ -329,7 +329,7 @@
    "content": [
     {
      "type": "text",
-     "text": "Created plan from the ECH0 template (commit <commit>). Change it with `artifacts_write` and show it with `artifacts_show`."
+     "text": "Created plan, a blank Graphite page (commit <commit>). Fill its <main> with `artifacts_write` and show it with `artifacts_show`."
     }
    ],
    "is_error": false

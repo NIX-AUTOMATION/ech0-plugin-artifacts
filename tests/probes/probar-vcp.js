@@ -141,7 +141,6 @@ const settle = () => new Promise((resolve) => setImmediate(resolve));
   await testTheLabelForwarding();
   await testThePingSeparators();
   await testTheFramePortIsKeptOnlyAfterFit();
-  await testTheTemplateActions();
   testTheGoAddresses();
   testTheUrlCharsAgreeWithNode();
   await testTheFollower();
@@ -1865,93 +1864,6 @@ async function testTheFramePortIsKeptOnlyAfterFit() {
   for (const [name, row] of Object.entries(rows)) {
     await row();
     console.log("ok: testTheFramePortIsKeptOnlyAfterFit: " + name);
-  }
-}
-
-// ECH0's own artifact template (artifacts/ui/index_template.html), as a fake page: its
-// controls are built from the real template HTML (tag, attributes, whether
-// they sit inside the form), and its own script runs against them. The
-// template is born with its actions marked to be used by voice, so `do`
-// must be able to run them.
-function templatePage() {
-  const page = require("fs").readFileSync(
-    require("path").join(__dirname, "../../backend/adapters/files/ui/index_template.html"), "utf8");
-  const html = page
-    .replace(/\{\{/g, "{").replace(/\}\}/g, "}").replace(/\{title\}/g, "Notes");
-  const attrsOf = (text) => {
-    const attrs = {};
-    // Double-quoted, single-quoted and unquoted values, as a browser reads them.
-    for (const [, name, dq, sq, bare] of text.matchAll(/([\w:-]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/g)) {
-      attrs[name.toLowerCase()] = dq ?? sq ?? bare ?? "";
-    }
-    return attrs;
-  };
-  const formStart = html.search(/<form\b/i);
-  const formEnd = html.search(/<\/form>/i);
-  let theForm = null;
-  const labels = {};
-  for (const [, rawAttrs, text] of html.matchAll(/<label\b([^>]*)>([^<]*)<\/label>/gi)) labels[attrsOf(rawAttrs).for] = text;
-  const all = [];
-  for (const m of html.matchAll(/<(form|input|button|ul)\b([^>]*)>(?:([^<]*)<\/\1>)?/gi)) {
-    const [, rawTag, rawAttrs, text = ""] = m;
-    const tag = rawTag.toLowerCase();
-    const attrs = attrsOf(rawAttrs);
-    const inForm = m.index > formStart && m.index < formEnd;
-    const e = el({tag, attrs, text, type: (attrs.type ?? "text").toLowerCase(), label: labels[attrs.id] ?? null,
-                  parent: inForm ? theForm : null, form: inForm && tag !== "ul" ? theForm : null,
-                  onclick: (target) => ((target._listeners || {}).click || []).forEach(
-                    (fn) => fn({type: "click", target, preventDefault() {}}))});
-    if (tag === "form") theForm = e;
-    if (tag === "ul") {
-      e.children = [];
-      e.appendChild = (child) => e.children.push(child);
-      e.replaceChildren = () => { e.children = []; };
-    }
-    all.push(e);
-  }
-  const byId = (id) => all.find((e) => e.attrs.id === id) ?? null;
-  const pageDocument = {
-    getElementById: byId,
-    querySelector(selector) {
-      const name = selector.match(/^\[data-vcp-action=([\w-]+)\]$/)[1];
-      return all.find((e) => e.attrs["data-vcp-action"] === name) ?? null;
-    },
-    createElement: (tag) => ({tag, textContent: ""}),
-  };
-  const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
-  require("vm").runInNewContext(script, {document: pageDocument});
-  return {controls: all.filter((e) => ["input", "button"].includes(e.tag)), byId, form: theForm};
-}
-
-async function testTheTemplateActions() {
-  const rows = {
-    "do action add-note is done on the template page and adds the note": async () => {
-      const t = templatePage();
-      const note = t.byId("note");
-      const {answer} = await doOn(t.controls, {op: "action", name: "add-note"}, () => { note.value = "Buy milk"; });
-      assert.deepStrictEqual(doneOf(answer), {done: true, error: undefined}, JSON.stringify(answer));
-      assert.deepStrictEqual(t.byId("notes").children.map((li) => li.textContent), ["Buy milk"]);
-      assert.strictEqual(note.value, "", "the field is cleared");
-      assert.strictEqual(t.form.submitted, 0, "no form is submitted");
-    },
-    "do action clear-notes empties the list": async () => {
-      const t = templatePage();
-      t.byId("notes").appendChild({tag: "li", textContent: "old"});
-      const {answer} = await doOn(t.controls, {op: "action", name: "clear-notes"});
-      assert.strictEqual(answer.done, true, JSON.stringify(answer));
-      assert.deepStrictEqual(t.byId("notes").children, []);
-    },
-    "Enter in #note is still refused (its input has a form)": async () => {
-      const t = templatePage();
-      const note = t.byId("note");
-      const {answer} = await doOn(t.controls, {op: "type", list: "field", index: 0, text: "Buy milk", enter: true});
-      assert.strictEqual(answer.error, NO_SUBMIT, JSON.stringify(answer));
-      assert.deepStrictEqual([note.value, note.events, t.byId("notes").children], ["", [], []]);
-    },
-  };
-  for (const [name, row] of Object.entries(rows)) {
-    await row();
-    console.log("ok: testTheTemplateActions: " + name);
   }
 }
 

@@ -1,19 +1,23 @@
-"""The template every new folder artifact is born from.
+"""The template every new folder artifact is born from: an invisible base, no content.
 
 The page is `ui/index_template.html`, read once when this module is imported
 so a bundle that lacks it fails at start. The specs ship that folder with a
 `Tree`.
 
-Every control carries its VCP marks: `data-vcp-action` on what does
-something, `data-vcp-field` on what holds a value, and `data-vcp-label` on
-both, in words a person would say. The VCP layer reads those marks to act on
-the page by voice. The visible text speaks as ECH0, in the owner's language
-(Spanish or English), and the page loads nothing from outside: it works
-offline and in the canvas sandbox.
+It shows nothing (Hector, 30-dec): no title on the page, no text, no buttons,
+only an empty `<main>` for the AI to fill. What it keeps is ECH0's look, so
+whatever the AI writes there reads like ECH0: the Graphite tokens it uses
+(colours, type and measures), taken from the vendored tokens file at import so
+an update of Graphite reaches it, inline, and a base typography on them.
 
-It wears ECH0's look: the few Graphite tokens it uses (colours, type and
-measures), taken from the vendored tokens file at import so an update of
-Graphite reaches it, and inline. The AI replaces the page, so it stays tiny.
+Beside the chat or on the Canvas it has no fill and takes ECH0's day or night
+theme: the same look script as ECH0's viewer pages (features/address/ui/look.js),
+inline in its <head>. Opened alone it keeps Graphite's paper.
+
+It carries no VCP marks (data-vcp-*): an artifact that wants the AI to act on
+it declares `actions` in artifact.json and registers them with WebMCP after
+/.ech0/panel.js, which the AI adds when it writes them. The page loads nothing
+from outside: it works offline and in the canvas sandbox.
 """
 
 from __future__ import annotations
@@ -24,11 +28,16 @@ from pathlib import Path
 from ech0_plugin.platform.plain_page import TOKENS
 from ...domain.model import Template
 
-_PAGE = (Path(__file__).resolve().parent / "ui" / "index_template.html").read_text(encoding="utf-8")
+_HERE = Path(__file__).resolve().parent
+_PAGE = (_HERE / "ui" / "index_template.html").read_text(encoding="utf-8")
+# One look script for ECH0's viewer pages and new artifacts: clear in a frame, ECH0's theme from the frame's word.
+# Its whole-line comments stay out of the page (they speak of the viewer); its code is the same.
+LOOK = "\n".join(line for line in (_HERE.parents[1] / "features" / "address" / "ui" / "look.js")
+                 .read_text(encoding="utf-8").splitlines() if not line.lstrip().startswith("//"))
 
 # The Graphite tokens the page uses; every other custom property of the tokens file is left out.
-USED_TOKENS = ("paper", "text", "text-soft", "on-ink", "line", "lead-width", "radius-pill", "font-sans",
-               "focus-ring", "focus-offset")
+USED_TOKENS = ("paper", "text", "text-soft", "on-ink", "line", "fill", "main-width", "radius-row", "radius-pill",
+               "font-sans", "font-mono", "focus-ring", "focus-offset")
 _PROPERTY = re.compile(r"^\s*--([\w-]+)\s*:")
 _DECLARATION = re.compile(r"^\s*-?[a-z][\w-]*\s*:[^{]*;\s*$")
 
@@ -50,18 +59,17 @@ def tokens(css: str) -> str:
     return "\n".join(line for line in text.splitlines() if line.strip())
 
 
-# The style goes in now, as text: str.format reads braces only in the template, never in what it puts in.
-_INDEX = _PAGE.replace("{style}", tokens(TOKENS).replace("{", "{{").replace("}", "}}"))
+def _literal(text: str) -> str:
+    """`text` as a literal inside the str.format page: its braces doubled."""
+    return text.replace("{", "{{").replace("}", "}}")
 
-# The page's words in each language: its lead, the note's field and the two buttons (and what a person says for them).
-WORDS = {
-    "es": {"lang": "es", "lead": "ECH0 hizo esta página. Pídele a tu IA que la cambie como quieras.",
-           "label": "Nota", "placeholder": "Escribe una nota", "add": "Añadir", "add_label": "Añadir nota",
-           "clear": "Borrar todo", "clear_label": "Borrar las notas"},
-    "en": {"lang": "en", "lead": "ECH0 made this page. Ask your AI to change it any way you like.",
-           "label": "Note", "placeholder": "Write a note", "add": "Add", "add_label": "Add note",
-           "clear": "Clear all", "clear_label": "Clear the notes"},
-}
+
+# The style and the look script go in now, as text: str.format reads braces only in the template, never in what it
+# puts in.
+_INDEX = _PAGE.replace("{style}", _literal(tokens(TOKENS))).replace("{look}", _literal(LOOK))
+
+# The page's only word: its language, for <html lang>. It shows no text.
+WORDS = {"es": {"lang": "es"}, "en": {"lang": "en"}}
 
 # The files a new artifact gets, by path. The manifest is not here: the
 # store writes it (artifact_store.create).
@@ -69,5 +77,5 @@ FILES = ("index.html",)
 
 
 def render(title: str, lang: str = "es") -> dict[str, str]:
-    """{path: content} for a new artifact titled `title` (escaped), in `lang` ("en", else Spanish)."""
+    """{path: content} for a new artifact titled `title` (escaped, only in <title>), in `lang` ("en", else Spanish)."""
     return Template(_INDEX).render(title, WORDS["en" if lang == "en" else "es"])

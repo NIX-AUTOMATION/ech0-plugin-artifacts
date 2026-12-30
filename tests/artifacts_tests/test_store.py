@@ -1212,51 +1212,41 @@ class _Page(HTMLParser):
             self.text.append(data)
 
 
-def test_template_marks_every_action_and_says_ech0():
+def test_template_is_an_empty_page_with_no_vcp_marks():
+    """Hector, 30-dec: a new artifact starts blank: no title, lead, buttons or placeholder on the page, and no
+    data-vcp-* marks (actions go in artifact.json and WebMCP now); only an empty <main> for the AI to fill."""
     files = artifact_template.render("Title here")
+    html = files["index.html"]
     page = _Page()
-    page.feed(files["index.html"])
-    assert page.controls, "the template has no controls to mark"
-    for tag, attrs in page.controls:
-        assert "data-vcp-action" in attrs or "data-vcp-field" in attrs, (tag, attrs)
-        assert attrs.get("data-vcp-label"), (tag, attrs)
-    text = " ".join(page.text)
-    assert "ECH0" in text and "Agent Base" not in text
+    page.feed(html)
+    assert page.controls == []
+    assert " ".join(page.text).split() == ["Title", "here"], "only <title> holds words"
+    assert "<body>\n<main></main>\n</body>" in html
+    assert "data-vcp" not in html and "placeholder" not in html and "<h1" not in html
     for content in files.values():
         assert "http://" not in content and "https://" not in content and "Agent Base" not in content
 
 
-def test_template_buttons_never_submit():
-    # S-021-h: `do` refuses a click on a submit button that has a form, so
-    # every button of the template, "add-note" included, says type="button"
-    # (a button with no type is a submit button).
-    page = _Page()
-    page.feed(artifact_template.render("Title here")["index.html"])
-    buttons = [attrs for tag, attrs in page.controls if tag == "button"]
-    assert [b["data-vcp-action"] for b in buttons] == ["add-note", "clear-notes"]
-    for attrs in buttons:
-        assert attrs.get("type") == "button", attrs
-    assert not [attrs for tag, attrs in page.controls
-                if tag == "input" and attrs.get("type") in ("submit", "image")]
-
-
-@pytest.mark.parametrize("lang, says, absent", [
-    ("es", ["ECH0 hizo esta página. Pídele a tu IA que la cambie", "Nota", "Añadir", "Borrar todo"], ["Ask your AI", "Add"]),
-    ("en", ["ECH0 made this page. Ask your AI to change it", "Note", "Add", "Clear all"], ["Pídele", "Añadir"]),
-])
-def test_template_speaks_the_owner_s_language(lang, says, absent):
-    """start-r4-03: a new artifact's first page is in the owner's language, never English for everyone."""
+@pytest.mark.parametrize("lang", ["es", "en"])
+def test_template_says_the_owner_s_language_and_nothing_else(lang):
     html = artifact_template.render("Mi página", lang)["index.html"]
-    page = _Page()
-    page.feed(html)
-    text = " ".join(page.text)
     assert f'<html lang="{lang}">' in html
-    for word in says:
-        assert word in text, word
-    for word in absent:
-        assert word not in text.split(), word
-    labels = [attrs["data-vcp-label"] for _, attrs in page.controls]
-    assert labels == ([*map(artifact_template.WORDS[lang].get, ("label", "add_label", "clear_label"))])
+    for word in ("ECH0 hizo", "ECH0 made", "Nota", "Note", "Añadir", "Clear all"):
+        assert word not in html, word
+
+
+def test_template_is_clear_in_a_frame_and_takes_ech0_s_theme():
+    """Beside the chat ECH0's gradient shows through and its day/night word is taken, like the viewer pages: the same
+    look script (features/address/ui/look.js, its code), inline in <head>; opened alone it keeps Graphite's paper."""
+    from backend.features.address import handler as bridge
+
+    html = artifact_template.render("T")["index.html"]
+    head = html.split("</head>", 1)[0]
+    assert f"<script>{artifact_template.LOOK}</script>" in head and html.count("<script") == 1
+    code = [line for line in bridge.VIEWER_LOOK_SCRIPT.splitlines() if not line.lstrip().startswith("//")]
+    assert artifact_template.LOOK.splitlines() == code
+    assert "html {{ background: var(--paper); }}" not in html and "html { background: var(--paper); }" in html
+    assert ":root[data-clear] { background: transparent; color-scheme: normal; }" in html
 
 
 def test_template_wears_graphite_s_tokens_and_loads_nothing():
@@ -1268,11 +1258,16 @@ def test_template_wears_graphite_s_tokens_and_loads_nothing():
     for name in artifact_template.USED_TOKENS:
         assert f"--{name}:" in style, name
         assert f"--{name}:" in TOKENS, name
+        assert f"var(--{name})" in style, f"--{name} is kept but never used"
+    used = set(re.findall(r"var\(--([\w-]+)\)", style))
+    assert used <= set(artifact_template.USED_TOKENS), used - set(artifact_template.USED_TOKENS)
     assert "--seam:" not in style and "--backdrop-base:" not in style
     assert "#1d4ed8" not in html and "-apple-system" not in html and "border-radius: 8px" not in html
     declared = re.findall(r"(#[0-9a-fA-F]{3,8}|rgba?\([^)]*\))", style)
     assert set(declared) <= set(re.findall(r"(#[0-9a-fA-F]{3,8}|rgba?\([^)]*\))", TOKENS)), "a colour that is not Graphite's"
     assert "<link" not in html and "@import" not in html and "src=" not in html
+    for never in ("fetch(", "XMLHttpRequest", "import(", "url("):
+        assert never not in html, never
     assert len(html.encode()) < 6000
 
 

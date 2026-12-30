@@ -75,7 +75,7 @@ def text_of(r):
 def test_create_write_and_history_through_the_tools(lugar):
     folder = lugar[0]
     r = llamar(lugar, action="create", name="sales-board", title="Sales board")
-    assert not r.is_error and "ECH0 template" in text_of(r)
+    assert not r.is_error and "a blank Graphite page" in text_of(r)
     assert (folder / "sales-board" / "artifact.json").is_file()
     r = llamar(lugar, action="write", name="sales-board",
                files=[{"path": "index.html", "content": "<h1>v2</h1>"}], message="New heading")
@@ -171,7 +171,7 @@ def test_create_writes_the_first_page_in_the_user_s_language(lugar):
     assert '<html lang="en">' in (folder / "board-en" / "index.html").read_text()
     r = lienzo.ejecutar("artifacts_create", {"name": "tablero", "title": "Tablero"}, folder, canvas)
     assert not r.is_error
-    assert "Pídele a tu IA" in (folder / "tablero" / "index.html").read_text()
+    assert '<html lang="es">' in (folder / "tablero" / "index.html").read_text()
     schema = {t.name: t.input_schema for t in lienzo.TOOLS}["artifacts_create"]
     assert schema["properties"]["language"]["enum"] == ["es", "en"]
 

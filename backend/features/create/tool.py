@@ -14,9 +14,11 @@ from . import handler
 TOOL = types.Tool(
     name="artifacts_create",
     description=(
-        "Create an ECH0 folder artifact: a folder in the artifacts folder, born from the ECH0 "
-        "template, with its manifest (artifact.json) and its own git history (one first "
-        "commit); its first page is in `language` (es or en). `artifacts_write` changes it. "
+        "Create an ECH0 folder artifact: a folder in the artifacts folder with its manifest "
+        "(artifact.json) and its own git history (one first commit). Its index.html is a blank "
+        "Graphite base with nothing on it: ECH0's colours, type and measures for day and night, "
+        "a clear background beside the chat, and an empty <main> for you to fill with "
+        "`artifacts_write` (keep its <head>). `language` (es or en) is the page's language. "
         "A name a deleted artifact still holds (until the panel's next start) is refused."
     ),
     inputSchema={
@@ -25,7 +27,7 @@ TOOL = types.Tool(
             "name": _SLUG_ARG,
             "title": {"type": "string", "description": "What the page is called, 1 to 80 characters"},
             "language": {"type": "string", "enum": ["es", "en"],
-                         "description": "The user's language, for the page's first words: es or en (default es)"},
+                         "description": "The user's language, for the page's lang: es or en (default es)"},
         },
         "required": ["name", "title"],
     },
@@ -50,6 +52,6 @@ def run(arguments: dict, name: str, root: Path, owner: str | None,
     except ValueError as err:
         return text_result(str(err), error=True)
     return text_result(
-        f"Created {made.name} from the ECH0 template (commit {made.sha[:12]}). "
-        f"Change it with `artifacts_write` and show it with `artifacts_show`."
+        f"Created {made.name}, a blank Graphite page (commit {made.sha[:12]}). "
+        f"Fill its <main> with `artifacts_write` and show it with `artifacts_show`."
     )
